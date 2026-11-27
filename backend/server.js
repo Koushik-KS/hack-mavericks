@@ -2,6 +2,7 @@ import { getEnv, validateEnv } from './config/env.js';
 import { connectDatabase, disconnectDatabase } from './config/database.js';
 import { ensureStorageDirectories } from './services/storageService.js';
 import { recoverInterruptedDocuments } from './services/documentService.js';
+import { recoverInterruptedAnswerPapers } from './services/answerPaperService.js';
 import { createApp } from './app.js';
 
 async function startServer() {
@@ -13,7 +14,7 @@ async function startServer() {
     await connectDatabase(mongodbUri);
     console.log('[Database] Connected to MongoDB.');
 
-    await recoverInterruptedDocuments();
+    await Promise.all([recoverInterruptedDocuments(), recoverInterruptedAnswerPapers()]);
 
     const app = createApp();
     const server = app.listen(port, () => {

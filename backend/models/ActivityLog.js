@@ -18,6 +18,10 @@ const activityLogSchema = new mongoose.Schema(
         'learning_path_generated',
         'lesson_completed',
         'chat_session_created',
+        'quiz_generated',
+        'quiz_completed',
+        'answer_paper_evaluated',
+        'answer_paper_failed',
       ],
       required: true,
     },
@@ -32,7 +36,14 @@ const activityLogSchema = new mongoose.Schema(
     },
     resourceType: {
       type: String,
-      enum: ['document', 'knowledge_map', 'learning_path', 'chat_session'],
+      enum: [
+        'document',
+        'knowledge_map',
+        'learning_path',
+        'chat_session',
+        'quiz',
+        'answer_paper',
+      ],
       default: 'document',
     },
     documentTitle: {

@@ -2,7 +2,9 @@ import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   FiArrowRight,
+  FiCheckSquare,
   FiClock,
+  FiEdit3,
   FiFileText,
   FiFolder,
   FiMap,
@@ -14,6 +16,8 @@ import { listDocumentsRequest } from '../services/documentService.js';
 import { listKnowledgeMapsRequest } from '../services/knowledgeMapService.js';
 import { listLearningPathsRequest } from '../services/learningPathService.js';
 import { listChatSessionsRequest } from '../services/chatService.js';
+import { listQuizzesRequest } from '../services/quizService.js';
+import { listAnswerPapersRequest } from '../services/answerPaperService.js';
 import { extractApiError } from '../services/api.js';
 import { AlertBanner } from '../components/common/AlertBanner.jsx';
 import { LoadingSpinner } from '../components/common/LoadingSpinner.jsx';
@@ -30,6 +34,8 @@ export function Library() {
   const [maps, setMaps] = useState([]);
   const [paths, setPaths] = useState([]);
   const [chats, setChats] = useState([]);
+  const [quizzes, setQuizzes] = useState([]);
+  const [answerPapers, setAnswerPapers] = useState([]);
 
   const [search, setSearch] = useState('');
   const [isLoading, setIsLoading] = useState(true);
@@ -39,16 +45,20 @@ export function Library() {
     setIsLoading(true);
     setError('');
     try {
-      const [docsRes, mapsRes, pathsRes, chatsRes] = await Promise.all([
+      const [docsRes, mapsRes, pathsRes, chatsRes, quizzesRes, papersRes] = await Promise.all([
         listDocumentsRequest({ q: search, sort: 'newest' }),
         listKnowledgeMapsRequest(),
         listLearningPathsRequest(),
         listChatSessionsRequest(),
+        listQuizzesRequest(),
+        listAnswerPapersRequest(),
       ]);
       setDocuments(docsRes?.data?.documents || []);
       setMaps(mapsRes?.data?.knowledgeMaps || []);
       setPaths(pathsRes?.data?.learningPaths || []);
       setChats(chatsRes?.data?.sessions || []);
+      setQuizzes(quizzesRes?.data?.quizzes || []);
+      setAnswerPapers(papersRes?.data?.sessions || []);
     } catch (err) {
       const parsed = extractApiError(err, 'Failed to load library items.');
       setError(parsed.message);
@@ -74,6 +84,12 @@ export function Library() {
   const filteredChats = query
     ? chats.filter((c) => (c.title || '').toLowerCase().includes(query))
     : chats;
+  const filteredQuizzes = query
+    ? quizzes.filter((q) => (q.title || '').toLowerCase().includes(query))
+    : quizzes;
+  const filteredPapers = query
+    ? answerPapers.filter((p) => (p.title || '').toLowerCase().includes(query))
+    : answerPapers;
 
   return (
     <div className="space-y-6">
@@ -81,11 +97,12 @@ export function Library() {
         <div>
           <div className="inline-flex items-center gap-1.5 rounded-full border border-blue-500/25 bg-blue-500/10 px-2.5 py-0.5 text-[11px] font-medium text-blue-300">
             <FiClock className="h-3 w-3" aria-hidden="true" />
-            <span>Phase 2–3 Groundwork • Full Collections in Phase 6</span>
+            <span>Phase 2–4 Saved Assets • Full Collections in Phase 6</span>
           </div>
           <h2 className="mt-2 text-xl font-semibold text-white">My Library</h2>
           <p className="mt-1 text-sm text-slate-400">
-            Access your saved PDFs, Knowledge Maps, Learning Paths, and AI Chat sessions.
+            Access your saved PDFs, Knowledge Maps, Learning Paths, AI Chats, Quizzes, and Answer
+            Paper Reports.
           </p>
         </div>
 
@@ -105,6 +122,8 @@ export function Library() {
             { id: 'maps', label: `Knowledge Maps (${filteredMaps.length})` },
             { id: 'paths', label: `Learning Paths (${filteredPaths.length})` },
             { id: 'chats', label: `AI Chats (${filteredChats.length})` },
+            { id: 'quizzes', label: `Quizzes (${filteredQuizzes.length})` },
+            { id: 'papers', label: `Answer Papers (${filteredPapers.length})` },
           ].map((tab) => (
             <button
               key={tab.id}
@@ -256,32 +275,106 @@ export function Library() {
             ))}
           </div>
         )
-      ) : filteredChats.length === 0 ? (
+      ) : activeTab === 'chats' ? (
+        filteredChats.length === 0 ? (
+          <div className="rounded-2xl border border-slate-800/90 bg-[#0d1224] p-10 text-center text-xs text-slate-400">
+            No saved AI Chat sessions found.
+          </div>
+        ) : (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredChats.map((c) => (
+              <div
+                key={c.id}
+                className="flex flex-col justify-between rounded-2xl border border-slate-800/90 bg-[#0d1224] p-4"
+              >
+                <div>
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-teal-500/20 bg-teal-500/10 text-teal-300">
+                    <FiMessageSquare className="h-4 w-4" />
+                  </div>
+                  <h3 className="mt-3 line-clamp-1 text-sm font-semibold text-white">{c.title}</h3>
+                  <p className="mt-1 text-[11px] text-slate-400">
+                    {c.documentSnapshots?.length || 0} doc(s) • {c.messageCount || 0} message(s)
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => navigate(`/ai-chat?session=${c.id}`)}
+                  className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-[#121933] px-3 py-2 text-xs font-medium text-slate-200 hover:border-violet-500/40"
+                >
+                  <span>Resume Chat</span>
+                  <FiArrowRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            ))}
+          </div>
+        )
+      ) : activeTab === 'quizzes' ? (
+        filteredQuizzes.length === 0 ? (
+          <div className="rounded-2xl border border-slate-800/90 bg-[#0d1224] p-10 text-center text-xs text-slate-400">
+            No saved quizzes found.
+          </div>
+        ) : (
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+            {filteredQuizzes.map((q) => (
+              <div
+                key={q.id}
+                className="flex flex-col justify-between rounded-2xl border border-slate-800/90 bg-[#0d1224] p-4"
+              >
+                <div>
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-teal-500/20 bg-teal-500/10 text-teal-300">
+                    <FiCheckSquare className="h-4 w-4" />
+                  </div>
+                  <h3 className="mt-3 line-clamp-1 text-sm font-semibold text-white">{q.title}</h3>
+                  <p className="mt-1 text-[11px] capitalize text-slate-400">
+                    {q.difficulty} • {q.generationMeta?.questionCount || 0} questions •{' '}
+                    {q.attemptCount || 0} attempt(s)
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => navigate(`/quiz-practice?quiz=${q.id}`)}
+                  className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-[#121933] px-3 py-2 text-xs font-medium text-slate-200 hover:border-violet-500/40"
+                >
+                  <span>Open Quiz</span>
+                  <FiArrowRight className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            ))}
+          </div>
+        )
+      ) : filteredPapers.length === 0 ? (
         <div className="rounded-2xl border border-slate-800/90 bg-[#0d1224] p-10 text-center text-xs text-slate-400">
-          No saved AI Chat sessions found.
+          No saved Answer Paper evaluation reports found.
         </div>
       ) : (
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredChats.map((c) => (
+          {filteredPapers.map((p) => (
             <div
-              key={c.id}
+              key={p.id}
               className="flex flex-col justify-between rounded-2xl border border-slate-800/90 bg-[#0d1224] p-4"
             >
               <div>
-                <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-teal-500/20 bg-teal-500/10 text-teal-300">
-                  <FiMessageSquare className="h-4 w-4" />
+                <div className="flex items-start justify-between gap-2">
+                  <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-violet-500/20 bg-violet-500/10 text-violet-300">
+                    <FiEdit3 className="h-4 w-4" />
+                  </div>
+                  <StatusBadge status={p.status} />
                 </div>
-                <h3 className="mt-3 line-clamp-1 text-sm font-semibold text-white">{c.title}</h3>
+                <h3 className="mt-3 line-clamp-1 text-sm font-semibold text-white">{p.title}</h3>
                 <p className="mt-1 text-[11px] text-slate-400">
-                  {c.documentSnapshots?.length || 0} doc(s) • {c.messageCount || 0} message(s)
+                  {p.status === 'completed'
+                    ? `${p.evaluation?.totalMarksAwarded ?? 0}/${
+                        p.evaluation?.totalMaxMarks ?? 0
+                      } marks (${p.evaluation?.percentage ?? 0}%)`
+                    : `${p.answerSheets?.length || 0} sheet(s) uploaded`}
                 </p>
               </div>
               <button
                 type="button"
-                onClick={() => navigate(`/ai-chat?session=${c.id}`)}
+                onClick={() => navigate(`/answer-paper-analyzer?session=${p.id}`)}
                 className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-[#121933] px-3 py-2 text-xs font-medium text-slate-200 hover:border-violet-500/40"
               >
-                <span>Resume Chat</span>
+                <span>Open Evaluation Report</span>
                 <FiArrowRight className="h-3.5 w-3.5" />
               </button>
             </div>

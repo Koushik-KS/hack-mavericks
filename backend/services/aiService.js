@@ -563,6 +563,7 @@ async function generateWithTimeout(
  */
 export async function requestGeminiJson({
   prompt,
+  contents = null,
   temperature = 0.2,
   aiClientOverride = null,
 }) {
@@ -584,10 +585,12 @@ export async function requestGeminiJson({
     aiClientOverride ||
     new GoogleGenAI({ apiKey: geminiApiKey });
 
+  const payloadContents = contents || prompt;
+
   const { text, modelUsed } = await generateWithTimeout(
     ai,
     geminiModel,
-    prompt,
+    payloadContents,
     aiTimeoutMs,
     temperature
   );

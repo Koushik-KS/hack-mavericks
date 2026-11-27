@@ -8,6 +8,8 @@ import { DocumentAnalysis } from './pages/DocumentAnalysis.jsx';
 import { KnowledgeMap } from './pages/KnowledgeMap.jsx';
 import { LearningPath } from './pages/LearningPath.jsx';
 import { AiChat } from './pages/AiChat.jsx';
+import { QuizPractice } from './pages/QuizPractice.jsx';
+import { AnswerPaperAnalyzer } from './pages/AnswerPaperAnalyzer.jsx';
 import { Library } from './pages/Library.jsx';
 import { ComingSoon } from './pages/ComingSoon.jsx';
 import { Login } from './pages/Login.jsx';
@@ -51,6 +53,8 @@ export function App() {
             <Route path="/knowledge-map" element={<KnowledgeMap />} />
             <Route path="/learning-path" element={<LearningPath />} />
             <Route path="/ai-chat" element={<AiChat />} />
+            <Route path="/quiz-practice" element={<QuizPractice />} />
+            <Route path="/answer-paper-analyzer" element={<AnswerPaperAnalyzer />} />
             <Route path="/library" element={<Library />} />
             {FUTURE_SIDEBAR_ITEMS.map((feature) => (
               <Route

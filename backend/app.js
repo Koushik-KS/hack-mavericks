@@ -10,6 +10,8 @@ import documentRoutes from './routes/documentRoutes.js';
 import knowledgeMapRoutes from './routes/knowledgeMapRoutes.js';
 import learningPathRoutes from './routes/learningPathRoutes.js';
 import chatRoutes from './routes/chatRoutes.js';
+import quizRoutes from './routes/quizRoutes.js';
+import answerPaperRoutes from './routes/answerPaperRoutes.js';
 import { errorHandler, notFoundHandler } from './middleware/errorMiddleware.js';
 
 export function createApp() {
@@ -48,6 +50,8 @@ export function createApp() {
   app.use('/api/knowledge-map', knowledgeMapRoutes);
   app.use('/api/learning-path', learningPathRoutes);
   app.use('/api/chat', chatRoutes);
+  app.use('/api/quizzes', quizRoutes);
+  app.use('/api/answer-papers', answerPaperRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

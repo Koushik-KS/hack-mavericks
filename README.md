@@ -4,7 +4,7 @@
 
 KNOWORA is an AI-powered learning, knowledge discovery, and evaluation platform built to help students and researchers turn complex study materials into structured understanding.
 
-> **Current Stage:** Phase 3 — Knowledge & Learning System (Knowledge Map, Learning Path & AI Chat)
+> **Current Stage:** Phase 4 — Quiz & Practice + Answer Paper Analyzer
 
 ---
 
@@ -202,6 +202,24 @@ npm run test:backend
 | `POST` | `/api/chat/sessions/:sessionId/messages` | Protected | Send a message and receive cited AI Tutor response |
 | `PATCH` | `/api/chat/sessions/:sessionId` | Protected | Rename session or update selected document context |
 | `DELETE` | `/api/chat/sessions/:sessionId` | Protected | Delete AI Chat session |
+
+### Quiz & Practice and Answer Paper Analyzer (Phase 4)
+| Method | Endpoint | Auth | Description |
+| --- | --- | --- | --- |
+| `POST` | `/api/quizzes/generate` | Protected | Generate a source-grounded MCQ / short-answer quiz from selected analyzed PDFs |
+| `GET` | `/api/quizzes` | Protected | List saved quizzes with attempt summary |
+| `GET` | `/api/quizzes/attempts/history` | Protected | List user's quiz attempt history |
+| `GET` | `/api/quizzes/attempts/:attemptId` | Protected | Get full attempt breakdown, explanations, and weak topics |
+| `GET` | `/api/quizzes/:quizId` | Protected | Get quiz questions (answers stripped before submission) |
+| `POST` | `/api/quizzes/:quizId/submit` | Protected | Evaluate MCQ & short answers, compute topic performance, and save attempt |
+| `GET` | `/api/quizzes/:quizId/attempts` | Protected | List attempts for a specific quiz |
+| `DELETE` | `/api/quizzes/:quizId` | Protected | Delete quiz and its attempt history |
+| `POST` | `/api/answer-papers/analyze` | Protected | Upload question paper PDF + handwritten answer sheets (PDF/images) for multimodal evaluation |
+| `GET` | `/api/answer-papers` | Protected | List saved answer paper evaluation sessions |
+| `GET` | `/api/answer-papers/:sessionId` | Protected | Get full question-wise evaluation report, rubrics, and marks |
+| `GET` | `/api/answer-papers/:sessionId/export` | Protected | Export report as Markdown (`format=markdown`) or JSON (`format=json`) |
+| `POST` | `/api/answer-papers/:sessionId/re-evaluate` | Protected | Re-run question extraction and multimodal handwriting evaluation |
+| `DELETE` | `/api/answer-papers/:sessionId` | Protected | Delete evaluation report and stored question paper / answer sheet files |
 
 ---
 

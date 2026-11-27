@@ -8,6 +8,7 @@ import {
   FiCheckCircle,
   FiCheckSquare,
   FiCompass,
+  FiEdit3,
   FiFileText,
   FiLayers,
   FiMap,
@@ -68,6 +69,15 @@ function getActivityMeta(type) {
   if (type === 'chat_session_created') {
     return { icon: FiMessageSquare, color: 'text-indigo-400' };
   }
+  if (type === 'quiz_generated' || type === 'quiz_completed') {
+    return { icon: FiCheckSquare, color: 'text-teal-400' };
+  }
+  if (type === 'answer_paper_evaluated') {
+    return { icon: FiEdit3, color: 'text-violet-400' };
+  }
+  if (type === 'answer_paper_failed') {
+    return { icon: FiAlertCircle, color: 'text-rose-400' };
+  }
   return { icon: FiUpload, color: 'text-violet-400' };
 }
 
@@ -80,6 +90,12 @@ function getActivityTarget(item) {
   }
   if (item.resourceType === 'chat_session' && item.resourceId) {
     return `/ai-chat?session=${item.resourceId}`;
+  }
+  if (item.resourceType === 'quiz' && item.resourceId) {
+    return `/quiz-practice?quiz=${item.resourceId}`;
+  }
+  if (item.resourceType === 'answer_paper' && item.resourceId) {
+    return `/answer-paper-analyzer?session=${item.resourceId}`;
   }
   if (item.documentId) {
     return `/document-analysis?doc=${item.documentId}`;
@@ -145,6 +161,7 @@ export function Dashboard() {
     processingDocuments: 0,
     learningSessions: 0,
     quizzesCompleted: 0,
+    answerPapersEvaluated: 0,
     learningProgress: 0,
     knowledgeMapsCount: 0,
     learningPathsCount: 0,
@@ -171,9 +188,9 @@ export function Dashboard() {
       accent: 'text-blue-400 bg-blue-500/10 border-blue-500/20',
     },
     {
-      label: 'Quizzes completed',
-      value: String(stats.quizzesCompleted),
-      hint: 'Unlocks in Phase 4',
+      label: 'Quizzes & papers',
+      value: String((stats.quizzesCompleted || 0) + (stats.answerPapersEvaluated || 0)),
+      hint: `${stats.quizzesCompleted || 0} quiz attempt(s) • ${stats.answerPapersEvaluated || 0} answer paper(s)`,
       icon: FiCheckSquare,
       accent: 'text-teal-400 bg-teal-500/10 border-teal-500/20',
     },
@@ -198,18 +215,18 @@ export function Dashboard() {
       icon: FiUpload,
     },
     {
-      label: 'Start learning',
-      description: 'Guided step-by-step path',
-      phase: null,
-      path: '/learning-path',
-      icon: FiMap,
-    },
-    {
       label: 'Practice quiz',
-      description: 'Check conceptual retention',
-      phase: 'Phase 4',
+      description: 'Source-based MCQs & short answers',
+      phase: null,
       path: '/quiz-practice',
       icon: FiCheckSquare,
+    },
+    {
+      label: 'Answer paper analyzer',
+      description: 'Grade handwritten answer sheets',
+      phase: null,
+      path: '/answer-paper-analyzer',
+      icon: FiEdit3,
     },
   ];
 
@@ -221,7 +238,7 @@ export function Dashboard() {
           <div className="space-y-1.5 min-w-0">
             <div className="inline-flex items-center gap-2 rounded-full border border-violet-500/25 bg-violet-500/10 px-2.5 py-0.5 text-xs font-medium text-violet-300">
               <FiCompass className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Phase 3 • Knowledge & Learning Active</span>
+              <span>Phase 4 • Quiz &amp; Answer Evaluation Active</span>
             </div>
             <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
               Welcome back, {displayUser?.name || 'Learner'}
@@ -230,8 +247,8 @@ export function Dashboard() {
               <span className="font-medium text-slate-200">
                 From information overload to real understanding.
               </span>{' '}
-              Analyze PDFs, explore interactive Knowledge Maps, study progressive Learning Paths,
-              and converse with your citation-grounded AI Tutor.
+              Analyze PDFs, study with Knowledge Maps, Learning Paths &amp; AI Chat, test mastery
+              with source quizzes, and evaluate handwritten answer sheets.
             </p>
           </div>
           <div className="shrink-0 rounded-xl border border-slate-800 bg-[#090d1b] px-4 py-3 text-xs text-slate-400">
@@ -375,7 +392,9 @@ export function Dashboard() {
             <span className="text-xs text-slate-400">{stats.learningProgress}% overall</span>
           </div>
 
-          {stats.learningPathsCount === 0 ? (
+          {stats.learningPathsCount === 0 &&
+          (stats.quizzesCompleted || 0) === 0 &&
+          (stats.answerPapersEvaluated || 0) === 0 ? (
             <div className="flex flex-col items-center justify-center py-10 text-center">
               <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-800 bg-[#090d1b] text-slate-400">
                 <FiTrendingUp className="h-5 w-5" aria-hidden="true" />
@@ -387,12 +406,12 @@ export function Dashboard() {
                 {stats.documentsAnalyzed > 0
                   ? `${stats.documentsAnalyzed} document${
                       stats.documentsAnalyzed === 1 ? '' : 's'
-                    } analyzed and ready. Generate a Learning Path to track lesson completion.`
-                  : 'Analyze a PDF document first, then start a Learning Path or Knowledge Map.'}
+                    } analyzed and ready. Start a Learning Path, Quiz, or Answer Paper evaluation.`
+                  : 'Analyze a PDF document first, or evaluate an Answer Paper to track progress.'}
               </p>
             </div>
           ) : (
-            <div className="py-6 space-y-5">
+            <div className="py-5 space-y-4">
               <div className="space-y-2">
                 <div className="flex items-center justify-between text-xs">
                   <span className="text-slate-300">Overall Learning Path Completion</span>
@@ -406,7 +425,7 @@ export function Dashboard() {
                 </div>
               </div>
 
-              <div className="grid grid-cols-3 gap-3 text-center">
+              <div className="grid grid-cols-3 gap-2.5 text-center">
                 <button
                   type="button"
                   onClick={() => navigate('/knowledge-map')}
@@ -430,6 +449,27 @@ export function Dashboard() {
                 >
                   <p className="text-lg font-semibold text-white">{stats.chatSessionsCount || 0}</p>
                   <p className="text-[11px] text-slate-400">AI Chats</p>
+                </button>
+              </div>
+
+              <div className="grid grid-cols-2 gap-2.5 text-center">
+                <button
+                  type="button"
+                  onClick={() => navigate('/quiz-practice')}
+                  className="rounded-xl border border-slate-800 bg-[#090d1b] p-3 hover:border-teal-500/40"
+                >
+                  <p className="text-lg font-semibold text-white">{stats.quizzesCompleted || 0}</p>
+                  <p className="text-[11px] text-slate-400">Quiz Attempts</p>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('/answer-paper-analyzer')}
+                  className="rounded-xl border border-slate-800 bg-[#090d1b] p-3 hover:border-teal-500/40"
+                >
+                  <p className="text-lg font-semibold text-white">
+                    {stats.answerPapersEvaluated || 0}
+                  </p>
+                  <p className="text-[11px] text-slate-400">Answer Papers Graded</p>
                 </button>
               </div>
             </div>

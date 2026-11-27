@@ -72,29 +72,19 @@ export const SIDEBAR_ITEMS = [
     path: '/quiz-practice',
     icon: FiCheckSquare,
     phase: 4,
-    implemented: false,
+    implemented: true,
     description:
-      'Test your comprehension with adaptive multiple-choice, conceptual, and short-answer practice sessions.',
-    highlights: [
-      'Topic-targeted quizzes from your documents',
-      'Immediate explanations for every answer',
-      'Track accuracy and weak areas over time',
-    ],
+      'Test your comprehension with source-grounded multiple-choice and short-answer practice sessions.',
   },
   {
     key: 'answerPaperAnalyzer',
     label: 'Answer Paper Analyzer',
     path: '/answer-paper-analyzer',
     icon: FiEdit3,
-    phase: 5,
-    implemented: false,
+    phase: 4,
+    implemented: true,
     description:
-      'Submit written responses or exam answers for rubric-aligned feedback, missing-point detection, and improvement tips.',
-    highlights: [
-      'Structured evaluation against key concepts',
-      'Highlight strengths and conceptual gaps',
-      'Actionable suggestions to refine answers',
-    ],
+      'Upload a question paper PDF and handwritten answer sheets for multimodal grading, partial marks, and rubric feedback.',
   },
   {
     key: 'keyInsights',

@@ -161,6 +161,7 @@ describe('KNOWORA Phase 1 Backend API', () => {
       processingDocuments: 0,
       learningSessions: 0,
       quizzesCompleted: 0,
+      answerPapersEvaluated: 0,
       learningProgress: 0,
       knowledgeMapsCount: 0,
       learningPathsCount: 0,
@@ -171,6 +172,8 @@ describe('KNOWORA Phase 1 Backend API', () => {
     assert.equal(dashBody.data.featureAvailability.knowledgeMap, true);
     assert.equal(dashBody.data.featureAvailability.learningPath, true);
     assert.equal(dashBody.data.featureAvailability.aiChat, true);
+    assert.equal(dashBody.data.featureAvailability.quizPractice, true);
+    assert.equal(dashBody.data.featureAvailability.answerPaperAnalyzer, true);
   });
 
   it('POST /api/auth/login fails with wrong password and succeeds with valid credentials', async () => {
