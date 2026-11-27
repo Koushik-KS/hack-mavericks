@@ -30,6 +30,53 @@ const userSchema = new mongoose.Schema(
       enum: ['student', 'researcher', 'educator'],
       default: 'student',
     },
+    learningPreferences: {
+      defaultQuizDifficulty: {
+        type: String,
+        enum: ['easy', 'medium', 'hard'],
+        default: 'medium',
+      },
+      defaultQuizQuestionCount: {
+        type: Number,
+        min: 3,
+        max: 15,
+        default: 6,
+      },
+      defaultQuizTypes: {
+        type: String,
+        enum: ['mixed', 'mcq', 'short_answer'],
+        default: 'mixed',
+      },
+      studyFocus: {
+        type: String,
+        trim: true,
+        maxlength: 120,
+        default: '',
+      },
+    },
+    studyGoals: {
+      weeklyQuizTarget: {
+        type: Number,
+        min: 0,
+        max: 50,
+        default: 0,
+      },
+      targetAverageScore: {
+        type: Number,
+        min: 0,
+        max: 100,
+        default: 0,
+      },
+      items: [
+        {
+          goalId: { type: String, required: true, trim: true },
+          title: { type: String, required: true, trim: true, maxlength: 160 },
+          targetDate: { type: Date, default: null },
+          completed: { type: Boolean, default: false },
+          createdAt: { type: Date, default: Date.now },
+        },
+      ],
+    },
   },
   {
     timestamps: true,
@@ -59,11 +106,32 @@ userSchema.methods.comparePassword = async function comparePassword(candidatePas
 };
 
 userSchema.methods.toSafeObject = function toSafeObject() {
+  const prefs = this.learningPreferences || {};
+  const goals = this.studyGoals || {};
   return {
     id: String(this._id),
     name: this.name,
     email: this.email,
     role: this.role,
+    learningPreferences: {
+      defaultQuizDifficulty: prefs.defaultQuizDifficulty || 'medium',
+      defaultQuizQuestionCount: Number(prefs.defaultQuizQuestionCount) || 6,
+      defaultQuizTypes: prefs.defaultQuizTypes || 'mixed',
+      studyFocus: prefs.studyFocus || '',
+    },
+    studyGoals: {
+      weeklyQuizTarget: Number(goals.weeklyQuizTarget) || 0,
+      targetAverageScore: Number(goals.targetAverageScore) || 0,
+      items: Array.isArray(goals.items)
+        ? goals.items.map((g) => ({
+            goalId: g.goalId,
+            title: g.title,
+            targetDate: g.targetDate || null,
+            completed: Boolean(g.completed),
+            createdAt: g.createdAt,
+          }))
+        : [],
+    },
     createdAt: this.createdAt,
     updatedAt: this.updatedAt,
   };

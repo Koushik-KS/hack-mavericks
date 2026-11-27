@@ -27,6 +27,7 @@ import {
   submitQuizRequest,
 } from '../services/quizService.js';
 import { extractApiError } from '../services/api.js';
+import { useAuth } from '../hooks/useAuth.js';
 import { AlertBanner } from '../components/common/AlertBanner.jsx';
 import { ConfirmModal } from '../components/common/ConfirmModal.jsx';
 import { DocumentContextSelector } from '../components/common/DocumentContextSelector.jsx';
@@ -58,6 +59,7 @@ function getScoreBadgeClasses(percentage) {
 }
 
 export function QuizPractice() {
+  const { user } = useAuth();
   const [searchParams, setSearchParams] = useSearchParams();
   const initialQuizId = searchParams.get('quiz') || '';
   const initialAttemptId = searchParams.get('attempt') || '';
@@ -68,9 +70,15 @@ export function QuizPractice() {
   const [listTab, setListTab] = useState('quizzes');
 
   const [selectedDocIds, setSelectedDocIds] = useState([]);
-  const [difficulty, setDifficulty] = useState('medium');
-  const [questionTypes, setQuestionTypes] = useState('mixed');
-  const [questionCount, setQuestionCount] = useState(6);
+  const [difficulty, setDifficulty] = useState(
+    () => user?.learningPreferences?.defaultQuizDifficulty || 'medium'
+  );
+  const [questionTypes, setQuestionTypes] = useState(
+    () => user?.learningPreferences?.defaultQuizTypes || 'mixed'
+  );
+  const [questionCount, setQuestionCount] = useState(
+    () => Number(user?.learningPreferences?.defaultQuizQuestionCount) || 6
+  );
   const [customTitle, setCustomTitle] = useState('');
 
   const [activeQuiz, setActiveQuiz] = useState(null);

@@ -4,7 +4,7 @@
 
 KNOWORA is an AI-powered learning, knowledge discovery, and evaluation platform built to help students and researchers turn complex study materials into structured understanding.
 
-> **Current Stage:** Phase 5 — Key Insights & Learning Evaluation
+> **Current Stage:** Phase 6 — My Library, Settings & Final Integration (All 6 Phases Complete)
 
 ---
 
@@ -231,6 +231,17 @@ npm run test:backend
 | `DELETE` | `/api/insights/:insightId` | Protected | Delete saved Key Insights session |
 | `GET` | `/api/evaluation` | Protected | Compute verified performance analytics, topic mastery, strengths/weaknesses, trends & recommendations |
 | `POST` | `/api/evaluation/ai-summary` | Protected | Generate optional AI pattern interpretation strictly grounded in backend-calculated metrics |
+
+### My Library & Settings (Phase 6)
+| Method | Endpoint | Auth | Description |
+| --- | --- | --- | --- |
+| `GET` | `/api/library` | Protected | Unified search, category/status filtering, sorting & pagination across saved learning materials |
+| `DELETE` | `/api/library/:category/:itemId` | Protected | Safely remove a library item (`?force=true` when deleting referenced source PDFs) |
+| `GET` | `/api/settings` | Protected | Get user profile, learning preferences, study goals & security summary |
+| `PATCH` | `/api/settings/profile` | Protected | Update user profile name and role |
+| `PATCH` | `/api/settings/preferences` | Protected | Update saved quiz difficulty, question format, question count & study focus |
+| `PATCH` | `/api/settings/goals` | Protected | Update weekly quiz target, target average score & personal study milestones |
+| `PATCH` | `/api/settings/password` | Protected | Verify current password and securely update password hash |
 
 ---
 

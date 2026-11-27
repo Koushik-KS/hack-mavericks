@@ -13,11 +13,10 @@ import { AnswerPaperAnalyzer } from './pages/AnswerPaperAnalyzer.jsx';
 import { KeyInsights } from './pages/KeyInsights.jsx';
 import { Evaluation } from './pages/Evaluation.jsx';
 import { Library } from './pages/Library.jsx';
-import { ComingSoon } from './pages/ComingSoon.jsx';
+import { Settings } from './pages/Settings.jsx';
 import { Login } from './pages/Login.jsx';
 import { Register } from './pages/Register.jsx';
 import { NotFound } from './pages/NotFound.jsx';
-import { FUTURE_SIDEBAR_ITEMS } from './utils/navigation.js';
 
 export function App() {
   return (
@@ -60,13 +59,7 @@ export function App() {
             <Route path="/key-insights" element={<KeyInsights />} />
             <Route path="/evaluation" element={<Evaluation />} />
             <Route path="/library" element={<Library />} />
-            {FUTURE_SIDEBAR_ITEMS.map((feature) => (
-              <Route
-                key={feature.key}
-                path={feature.path}
-                element={<ComingSoon feature={feature} />}
-              />
-            ))}
+            <Route path="/settings" element={<Settings />} />
           </Route>
 
           <Route path="*" element={<NotFound />} />

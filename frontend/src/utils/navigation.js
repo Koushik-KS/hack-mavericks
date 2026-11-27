@@ -113,9 +113,8 @@ export const SIDEBAR_ITEMS = [
     icon: FiFolder,
     phase: 6,
     implemented: true,
-    badge: 'P2',
     description:
-      'Access your uploaded PDFs and saved analyses. Full collections, tagging, and cross-document organization arrive in Phase 6.',
+      'Browse, search, filter, and manage your uploaded PDFs and saved learning assets across KNOWORA.',
   },
   {
     key: 'settings',
@@ -123,14 +122,9 @@ export const SIDEBAR_ITEMS = [
     path: '/settings',
     icon: FiSettings,
     phase: 6,
-    implemented: false,
+    implemented: true,
     description:
-      'Configure your account preferences, study goals, notification controls, and workspace defaults.',
-    highlights: [
-      'Manage profile and learning preferences',
-      'Customize study goals and difficulty defaults',
-      'Security and session controls',
-    ],
+      'Manage your profile, learning preferences, personal study goals, and account security.',
   },
 ];
 

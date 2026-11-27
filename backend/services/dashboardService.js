@@ -77,7 +77,7 @@ export async function getUserDashboardData(user) {
       keyInsights: true,
       evaluation: true,
       library: true,
-      settings: false,
+      settings: true,
     },
   };
 }
