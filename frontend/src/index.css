@@ -1,0 +1,39 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    color-scheme: dark;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  }
+
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: #070913;
+    color: #e2e8f0;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+}
+
+/* Subtle custom scrollbar for dark UI */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b0f1d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #232b45;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #354166;
+}

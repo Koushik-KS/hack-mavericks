@@ -1,0 +1,13 @@
+{
+  "name": "knowora",
+  "version": "1.0.0",
+  "private": true,
+  "description": "KNOWORA — AI-powered learning, knowledge discovery, and evaluation platform",
+  "scripts": {
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:frontend": "npm --prefix frontend run dev",
+    "start:backend": "npm --prefix backend start",
+    "build:frontend": "npm --prefix frontend run build",
+    "test:backend": "npm --prefix backend test"
+  }
+}
