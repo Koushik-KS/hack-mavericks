@@ -7,6 +7,9 @@ import { getDatabaseStatus } from './config/database.js';
 import authRoutes from './routes/authRoutes.js';
 import dashboardRoutes from './routes/dashboardRoutes.js';
 import documentRoutes from './routes/documentRoutes.js';
+import knowledgeMapRoutes from './routes/knowledgeMapRoutes.js';
+import learningPathRoutes from './routes/learningPathRoutes.js';
+import chatRoutes from './routes/chatRoutes.js';
 import { errorHandler, notFoundHandler } from './middleware/errorMiddleware.js';
 
 export function createApp() {
@@ -42,6 +45,9 @@ export function createApp() {
   app.use('/api/auth', authRoutes);
   app.use('/api/dashboard', dashboardRoutes);
   app.use('/api/documents', documentRoutes);
+  app.use('/api/knowledge-map', knowledgeMapRoutes);
+  app.use('/api/learning-path', learningPathRoutes);
+  app.use('/api/chat', chatRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

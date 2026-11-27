@@ -38,7 +38,7 @@ function splitPagesIntoChunks(pages) {
   return chunks;
 }
 
-function stripMarkdownFences(raw = '') {
+export function stripMarkdownFences(raw = '') {
   return String(raw)
     .trim()
     .replace(/^```json\s*/i, '')
@@ -239,7 +239,7 @@ function mapGeminiError(error, modelUsed = '') {
   );
 }
 
-async function callModelOnce(ai, model, prompt, timeoutMs) {
+async function callModelOnce(ai, model, prompt, timeoutMs, temperature = 0.2) {
   let timer;
   const timeoutPromise = new Promise((_, reject) => {
     timer = setTimeout(() => {
@@ -254,7 +254,7 @@ async function callModelOnce(ai, model, prompt, timeoutMs) {
         contents: prompt,
         config: {
           responseMimeType: 'application/json',
-          temperature: 0.2,
+          temperature,
         },
       }),
       timeoutPromise,
@@ -265,7 +265,7 @@ async function callModelOnce(ai, model, prompt, timeoutMs) {
   }
 }
 
-async function generateWithTimeout(ai, model, prompt, timeoutMs) {
+async function generateWithTimeout(ai, model, prompt, timeoutMs, temperature = 0.2) {
   let activeModels = [model];
   if (model === 'gemini-2.5-flash') {
     activeModels = ['gemini-2.5-flash', 'gemini-3.8-flash', 'gemini-3.1-flash-lite'];
@@ -280,7 +280,13 @@ async function generateWithTimeout(ai, model, prompt, timeoutMs) {
 
     for (let attempt = 0; attempt < 2; attempt += 1) {
       try {
-        const text = await callModelOnce(ai, currentModel, prompt, attemptTimeoutMs);
+        const text = await callModelOnce(
+          ai,
+          currentModel,
+          prompt,
+          attemptTimeoutMs,
+          temperature
+        );
         return { text, modelUsed: currentModel };
       } catch (error) {
         const status = error?.status || error?.statusCode;
@@ -314,6 +320,52 @@ async function generateWithTimeout(ai, model, prompt, timeoutMs) {
   }
 
   throw mapGeminiError(new Error('AI request failed'), model);
+}
+
+/**
+ * Shared backend Gemini JSON generator reused across Phase 2 and Phase 3 services.
+ */
+export async function requestGeminiJson({ prompt, temperature = 0.2, aiClientOverride = null }) {
+  const { geminiApiKey, geminiModel, aiTimeoutMs } = getEnv();
+
+  if (!aiClientOverride && !geminiApiKey) {
+    throw new AppError(
+      'Gemini AI is not configured. Please set GEMINI_API_KEY in backend/.env and retry.',
+      503,
+      'AI_NOT_CONFIGURED'
+    );
+  }
+
+  const ai = aiClientOverride || new GoogleGenAI({ apiKey: geminiApiKey });
+  const { text, modelUsed } = await generateWithTimeout(
+    ai,
+    geminiModel,
+    prompt,
+    aiTimeoutMs,
+    temperature
+  );
+
+  const cleaned = stripMarkdownFences(text);
+  if (!cleaned) {
+    throw new AppError('AI returned an empty response. Please retry.', 502, 'AI_EMPTY_RESPONSE');
+  }
+
+  let parsed;
+  try {
+    parsed = JSON.parse(cleaned);
+  } catch {
+    throw new AppError(
+      'AI returned malformed structured data. Please retry.',
+      502,
+      'AI_INVALID_JSON'
+    );
+  }
+
+  if (!parsed || typeof parsed !== 'object') {
+    throw new AppError('AI response format was invalid.', 502, 'AI_INVALID_SCHEMA');
+  }
+
+  return { data: parsed, modelUsed };
 }
 
 function buildFinalAnalysisPrompt({ filename, pageCount, directOutline, taggedContent, isChunkSynthesis }) {

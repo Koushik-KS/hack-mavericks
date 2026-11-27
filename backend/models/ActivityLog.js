@@ -10,13 +10,30 @@ const activityLogSchema = new mongoose.Schema(
     },
     type: {
       type: String,
-      enum: ['document_uploaded', 'analysis_completed', 'analysis_failed'],
+      enum: [
+        'document_uploaded',
+        'analysis_completed',
+        'analysis_failed',
+        'knowledge_map_generated',
+        'learning_path_generated',
+        'lesson_completed',
+        'chat_session_created',
+      ],
       required: true,
     },
     documentId: {
       type: mongoose.Schema.Types.ObjectId,
       ref: 'Document',
       default: null,
+    },
+    resourceId: {
+      type: mongoose.Schema.Types.ObjectId,
+      default: null,
+    },
+    resourceType: {
+      type: String,
+      enum: ['document', 'knowledge_map', 'learning_path', 'chat_session'],
+      default: 'document',
     },
     documentTitle: {
       type: String,

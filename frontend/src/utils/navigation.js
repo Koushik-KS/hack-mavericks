@@ -42,14 +42,9 @@ export const SIDEBAR_ITEMS = [
     path: '/knowledge-map',
     icon: FiShare2,
     phase: 3,
-    implemented: false,
+    implemented: true,
     description:
       'Explore an interactive concept graph showing how ideas, definitions, and topics across your documents connect together.',
-    highlights: [
-      'Visual relationship graphs across topics',
-      'Prerequisite and dependency discovery',
-      'Click any concept node to inspect definitions',
-    ],
   },
   {
     key: 'learningPath',
@@ -57,29 +52,19 @@ export const SIDEBAR_ITEMS = [
     path: '/learning-path',
     icon: FiMap,
     phase: 3,
-    implemented: false,
+    implemented: true,
     description:
       'Follow a progressive, step-by-step study sequence tailored from foundational concepts to advanced mastery.',
-    highlights: [
-      'Ordered modules generated from your materials',
-      'Prerequisite-aware study checkpoints',
-      'Session completion tracking',
-    ],
   },
   {
     key: 'aiChat',
     label: 'AI Chat',
     path: '/ai-chat',
     icon: FiMessageSquare,
-    phase: 4,
-    implemented: false,
+    phase: 3,
+    implemented: true,
     description:
       'Ask targeted questions grounded in your uploaded study materials with citation-aware AI tutoring.',
-    highlights: [
-      'Document-grounded Q&A with source references',
-      'Adaptive explanations at beginner or research depth',
-      'Clarify formulas, arguments, and edge cases',
-    ],
   },
   {
     key: 'quizPractice',

@@ -11,7 +11,9 @@ import {
   FiFileText,
   FiLayers,
   FiMap,
+  FiMessageSquare,
   FiRefreshCw,
+  FiShare2,
   FiTrendingUp,
   FiUpload,
 } from 'react-icons/fi';
@@ -51,13 +53,38 @@ const GETTING_STARTED_STEPS = [
 ];
 
 function getActivityMeta(type) {
-  if (type === 'analysis_completed') {
+  if (type === 'analysis_completed' || type === 'lesson_completed') {
     return { icon: FiCheckCircle, color: 'text-teal-400' };
   }
   if (type === 'analysis_failed') {
     return { icon: FiAlertCircle, color: 'text-rose-400' };
   }
+  if (type === 'knowledge_map_generated') {
+    return { icon: FiShare2, color: 'text-violet-400' };
+  }
+  if (type === 'learning_path_generated') {
+    return { icon: FiMap, color: 'text-blue-400' };
+  }
+  if (type === 'chat_session_created') {
+    return { icon: FiMessageSquare, color: 'text-indigo-400' };
+  }
   return { icon: FiUpload, color: 'text-violet-400' };
+}
+
+function getActivityTarget(item) {
+  if (item.resourceType === 'knowledge_map' && item.resourceId) {
+    return `/knowledge-map?id=${item.resourceId}`;
+  }
+  if (item.resourceType === 'learning_path' && item.resourceId) {
+    return `/learning-path?id=${item.resourceId}`;
+  }
+  if (item.resourceType === 'chat_session' && item.resourceId) {
+    return `/ai-chat?session=${item.resourceId}`;
+  }
+  if (item.documentId) {
+    return `/document-analysis?doc=${item.documentId}`;
+  }
+  return '';
 }
 
 export function Dashboard() {
@@ -119,6 +146,9 @@ export function Dashboard() {
     learningSessions: 0,
     quizzesCompleted: 0,
     learningProgress: 0,
+    knowledgeMapsCount: 0,
+    learningPathsCount: 0,
+    chatSessionsCount: 0,
   };
   const recentActivity = dashboard?.recentActivity || [];
 
@@ -136,7 +166,7 @@ export function Dashboard() {
     {
       label: 'Learning sessions',
       value: String(stats.learningSessions),
-      hint: 'Unlocks in Phase 3',
+      hint: `${stats.learningPathsCount || 0} path(s) • ${stats.knowledgeMapsCount || 0} map(s) • ${stats.chatSessionsCount || 0} chat(s)`,
       icon: FiBookOpen,
       accent: 'text-blue-400 bg-blue-500/10 border-blue-500/20',
     },
@@ -150,7 +180,10 @@ export function Dashboard() {
     {
       label: 'Overall learning progress',
       value: stats.learningProgress > 0 ? `${stats.learningProgress}%` : 'Not started',
-      hint: 'Updates as you learn',
+      hint:
+        stats.learningPathsCount > 0
+          ? 'Based on completed learning path lessons'
+          : 'Start a Learning Path to track progress',
       icon: FiTrendingUp,
       accent: 'text-indigo-400 bg-indigo-500/10 border-indigo-500/20',
     },
@@ -167,7 +200,7 @@ export function Dashboard() {
     {
       label: 'Start learning',
       description: 'Guided step-by-step path',
-      phase: 'Phase 3',
+      phase: null,
       path: '/learning-path',
       icon: FiMap,
     },
@@ -188,7 +221,7 @@ export function Dashboard() {
           <div className="space-y-1.5 min-w-0">
             <div className="inline-flex items-center gap-2 rounded-full border border-violet-500/25 bg-violet-500/10 px-2.5 py-0.5 text-xs font-medium text-violet-300">
               <FiCompass className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Phase 2 • Document Analysis Active</span>
+              <span>Phase 3 • Knowledge & Learning Active</span>
             </div>
             <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
               Welcome back, {displayUser?.name || 'Learner'}
@@ -197,8 +230,8 @@ export function Dashboard() {
               <span className="font-medium text-slate-200">
                 From information overload to real understanding.
               </span>{' '}
-              Upload PDF study materials to analyze summaries, concepts, and outlines in Document
-              Analysis. Knowledge mapping, learning paths, and quizzes roll out in Phases 3–6.
+              Analyze PDFs, explore interactive Knowledge Maps, study progressive Learning Paths,
+              and converse with your citation-grounded AI Tutor.
             </p>
           </div>
           <div className="shrink-0 rounded-xl border border-slate-800 bg-[#090d1b] px-4 py-3 text-xs text-slate-400">
@@ -296,7 +329,8 @@ export function Dashboard() {
               </div>
               <p className="mt-3 text-sm font-medium text-slate-200">No activity recorded yet</p>
               <p className="mt-1 max-w-sm text-xs leading-relaxed text-slate-400">
-                Upload a PDF in Document Analysis to see upload and AI analysis events appear here.
+                Upload a PDF in Document Analysis or start a Learning Path to see real activity
+                appear here.
               </p>
             </div>
           ) : (
@@ -304,6 +338,7 @@ export function Dashboard() {
               {recentActivity.map((item) => {
                 const meta = getActivityMeta(item.type);
                 const Icon = meta.icon;
+                const targetUrl = getActivityTarget(item);
                 return (
                   <li key={item.id} className="flex items-start justify-between gap-3 py-3">
                     <div className="flex items-start gap-2.5 min-w-0">
@@ -315,10 +350,10 @@ export function Dashboard() {
                         </p>
                       </div>
                     </div>
-                    {item.documentId && (
+                    {targetUrl && (
                       <button
                         type="button"
-                        onClick={() => navigate(`/document-analysis?doc=${item.documentId}`)}
+                        onClick={() => navigate(targetUrl)}
                         className="shrink-0 text-[11px] font-medium text-violet-400 hover:text-violet-300"
                       >
                         Open
@@ -337,24 +372,68 @@ export function Dashboard() {
               <FiLayers className="h-4 w-4 text-teal-400" aria-hidden="true" />
               <h3 className="text-sm font-semibold text-white">Learning Progress</h3>
             </div>
-            <span className="text-xs text-slate-500">0% baseline</span>
+            <span className="text-xs text-slate-400">{stats.learningProgress}% overall</span>
           </div>
 
-          <div className="flex flex-col items-center justify-center py-10 text-center">
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-800 bg-[#090d1b] text-slate-400">
-              <FiTrendingUp className="h-5 w-5" aria-hidden="true" />
+          {stats.learningPathsCount === 0 ? (
+            <div className="flex flex-col items-center justify-center py-10 text-center">
+              <div className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-800 bg-[#090d1b] text-slate-400">
+                <FiTrendingUp className="h-5 w-5" aria-hidden="true" />
+              </div>
+              <p className="mt-3 text-sm font-medium text-slate-200">
+                Learning tracking has not started
+              </p>
+              <p className="mt-1 max-w-sm text-xs leading-relaxed text-slate-400">
+                {stats.documentsAnalyzed > 0
+                  ? `${stats.documentsAnalyzed} document${
+                      stats.documentsAnalyzed === 1 ? '' : 's'
+                    } analyzed and ready. Generate a Learning Path to track lesson completion.`
+                  : 'Analyze a PDF document first, then start a Learning Path or Knowledge Map.'}
+              </p>
             </div>
-            <p className="mt-3 text-sm font-medium text-slate-200">
-              Learning tracking has not started
-            </p>
-            <p className="mt-1 max-w-sm text-xs leading-relaxed text-slate-400">
-              {stats.documentsAnalyzed > 0
-                ? `${stats.documentsAnalyzed} document${
-                    stats.documentsAnalyzed === 1 ? '' : 's'
-                  } analyzed and ready. Guided Learning Paths (Phase 3) and Quizzes (Phase 4) will track mastery here.`
-                : 'Progress metrics activate when Learning Paths (Phase 3) and Quiz Evaluation (Phases 4–5) become available.'}
-            </p>
-          </div>
+          ) : (
+            <div className="py-6 space-y-5">
+              <div className="space-y-2">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="text-slate-300">Overall Learning Path Completion</span>
+                  <span className="font-semibold text-teal-300">{stats.learningProgress}%</span>
+                </div>
+                <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
+                  <div
+                    className="h-full bg-gradient-to-r from-violet-500 to-teal-400 transition-all duration-300"
+                    style={{ width: `${stats.learningProgress}%` }}
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-3 gap-3 text-center">
+                <button
+                  type="button"
+                  onClick={() => navigate('/knowledge-map')}
+                  className="rounded-xl border border-slate-800 bg-[#090d1b] p-3 hover:border-violet-500/40"
+                >
+                  <p className="text-lg font-semibold text-white">{stats.knowledgeMapsCount || 0}</p>
+                  <p className="text-[11px] text-slate-400">Knowledge Maps</p>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('/learning-path')}
+                  className="rounded-xl border border-slate-800 bg-[#090d1b] p-3 hover:border-violet-500/40"
+                >
+                  <p className="text-lg font-semibold text-white">{stats.learningPathsCount || 0}</p>
+                  <p className="text-[11px] text-slate-400">Learning Paths</p>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigate('/ai-chat')}
+                  className="rounded-xl border border-slate-800 bg-[#090d1b] p-3 hover:border-violet-500/40"
+                >
+                  <p className="text-lg font-semibold text-white">{stats.chatSessionsCount || 0}</p>
+                  <p className="text-[11px] text-slate-400">AI Chats</p>
+                </button>
+              </div>
+            </div>
+          )}
         </section>
       </div>
 

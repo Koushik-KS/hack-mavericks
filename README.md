@@ -4,13 +4,13 @@
 
 KNOWORA is an AI-powered learning, knowledge discovery, and evaluation platform built to help students and researchers turn complex study materials into structured understanding.
 
-> **Current Stage:** Phase 2 — Document Analysis Engine (building on Phase 1 Foundation, UI & Authentication)
+> **Current Stage:** Phase 3 — Knowledge & Learning System (Knowledge Map, Learning Path & AI Chat)
 
 ---
 
 ## Tech Stack
 
-- **Frontend:** React, Vite, JavaScript, React Router DOM, Axios, Tailwind CSS, React Icons, `react-pdf` (`pdfjs-dist`)
+- **Frontend:** React, Vite, JavaScript, React Router DOM, Axios, Tailwind CSS, React Icons, `react-pdf` (`pdfjs-dist`), `@xyflow/react`
 - **Backend:** Node.js, Express.js, JavaScript (REST API), Multer, `pdfjs-dist`, `@google/genai` (Gemini AI)
 - **Database:** MongoDB Atlas with Mongoose
 - **Security & Auth:** JWT (HttpOnly cookies), bcryptjs, Helmet, CORS, express-rate-limit, dotenv
@@ -181,6 +181,27 @@ npm run test:backend
 | `GET` | `/api/documents/:documentId/pdf` | Protected | Stream original PDF securely to its authenticated owner |
 | `POST` | `/api/documents/:documentId/reanalyze` | Protected | Re-run text extraction and Gemini AI analysis |
 | `DELETE` | `/api/documents/:documentId` | Protected | Permanently delete document record, content, activity logs, and stored file |
+
+### Knowledge Map, Learning Path & AI Chat (Phase 3)
+| Method | Endpoint | Auth | Description |
+| --- | --- | --- | --- |
+| `POST` | `/api/knowledge-map/generate` | Protected | Generate or load cached Knowledge Map from selected analyzed PDFs |
+| `GET` | `/api/knowledge-map` | Protected | List saved Knowledge Maps |
+| `GET` | `/api/knowledge-map/:mapId` | Protected | Get saved Knowledge Map graph & details |
+| `POST` | `/api/knowledge-map/:mapId/regenerate` | Protected | Regenerate saved Knowledge Map from source PDFs |
+| `DELETE` | `/api/knowledge-map/:mapId` | Protected | Delete Knowledge Map |
+| `POST` | `/api/learning-path/generate` | Protected | Generate or load cached 4-stage Learning Path |
+| `GET` | `/api/learning-path` | Protected | List saved Learning Paths |
+| `GET` | `/api/learning-path/:pathId` | Protected | Get Learning Path stages, lessons & progress |
+| `PATCH` | `/api/learning-path/:pathId/progress` | Protected | Update lesson status (`not_started`, `in_progress`, `completed`) |
+| `POST` | `/api/learning-path/:pathId/regenerate` | Protected | Regenerate Learning Path and reset progress |
+| `DELETE` | `/api/learning-path/:pathId` | Protected | Delete Learning Path |
+| `POST` | `/api/chat/sessions` | Protected | Create a document-grounded AI Chat session |
+| `GET` | `/api/chat/sessions` | Protected | List saved AI Chat sessions |
+| `GET` | `/api/chat/sessions/:sessionId` | Protected | Get session details and message history |
+| `POST` | `/api/chat/sessions/:sessionId/messages` | Protected | Send a message and receive cited AI Tutor response |
+| `PATCH` | `/api/chat/sessions/:sessionId` | Protected | Rename session or update selected document context |
+| `DELETE` | `/api/chat/sessions/:sessionId` | Protected | Delete AI Chat session |
 
 ---
 

@@ -5,6 +5,9 @@ import { PublicOnlyRoute } from './routes/PublicOnlyRoute.jsx';
 import { AppLayout } from './components/layout/AppLayout.jsx';
 import { Dashboard } from './pages/Dashboard.jsx';
 import { DocumentAnalysis } from './pages/DocumentAnalysis.jsx';
+import { KnowledgeMap } from './pages/KnowledgeMap.jsx';
+import { LearningPath } from './pages/LearningPath.jsx';
+import { AiChat } from './pages/AiChat.jsx';
 import { Library } from './pages/Library.jsx';
 import { ComingSoon } from './pages/ComingSoon.jsx';
 import { Login } from './pages/Login.jsx';
@@ -45,6 +48,9 @@ export function App() {
           >
             <Route path="/dashboard" element={<Dashboard />} />
             <Route path="/document-analysis" element={<DocumentAnalysis />} />
+            <Route path="/knowledge-map" element={<KnowledgeMap />} />
+            <Route path="/learning-path" element={<LearningPath />} />
+            <Route path="/ai-chat" element={<AiChat />} />
             <Route path="/library" element={<Library />} />
             {FUTURE_SIDEBAR_ITEMS.map((feature) => (
               <Route
