@@ -256,6 +256,7 @@ export async function generateUserQuiz(
   const { data: rawAiData, modelUsed } = await requestGeminiJson({
     prompt,
     temperature: 0.25,
+    userId,
     aiClientOverride,
   });
 
@@ -418,6 +419,7 @@ export async function submitUserQuizAttempt(
     const { data: aiGradeData, modelUsed } = await requestGeminiJson({
       prompt: buildShortAnswerGradingPrompt(shortAnswersToGrade),
       temperature: 0.1,
+      userId,
       aiClientOverride,
     });
     evaluationModelUsed = modelUsed;

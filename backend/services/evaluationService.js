@@ -769,6 +769,7 @@ Return ONE valid JSON object matching this exact schema:
   const { data: rawAiData, modelUsed } = await requestGeminiJson({
     prompt,
     temperature: 0.2,
+    userId,
     aiClientOverride,
   });
 

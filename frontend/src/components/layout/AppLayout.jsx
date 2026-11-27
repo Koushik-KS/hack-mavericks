@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import { Outlet, useLocation, useNavigate } from 'react-router-dom';
-import { FiMenu } from 'react-icons/fi';
+import { FiCpu, FiMenu } from 'react-icons/fi';
 import { useAuth } from '../../hooks/useAuth.js';
 import { SIDEBAR_ITEMS } from '../../utils/navigation.js';
 import { Sidebar } from './Sidebar.jsx';
+import { SystemLlmSettingsModal } from '../settings/SystemLlmSettingsModal.jsx';
 
 export function AppLayout() {
   const { user, logout } = useAuth();
@@ -12,6 +13,7 @@ export function AppLayout() {
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const [llmModalOpen, setLlmModalOpen] = useState(false);
 
   const currentNavItem = SIDEBAR_ITEMS.find((item) => item.path === location.pathname);
 
@@ -57,6 +59,17 @@ export function AppLayout() {
           </div>
 
           <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setLlmModalOpen(true)}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-800 bg-[#0e1326] px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-violet-500/50 hover:text-white"
+            >
+              <FiCpu className="h-3.5 w-3.5 text-violet-400" aria-hidden="true" />
+              <span>System &amp; LLM</span>
+              {user?.llmSettings?.hasCustomKey && (
+                <span className="h-2 w-2 rounded-full bg-teal-400" title="Custom API Key Active" />
+              )}
+            </button>
             <span className="hidden rounded-full border border-teal-500/25 bg-teal-500/10 px-2.5 py-1 text-xs font-medium text-teal-300 sm:inline-flex">
               Workspace Active
             </span>
@@ -70,6 +83,8 @@ export function AppLayout() {
           </div>
         </main>
       </div>
+
+      <SystemLlmSettingsModal open={llmModalOpen} onClose={() => setLlmModalOpen(false)} />
     </div>
   );
 }

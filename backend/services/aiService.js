@@ -1,7 +1,9 @@
 
 import { GoogleGenAI } from '@google/genai';
+import User from '../models/User.js';
 import { getEnv } from '../config/env.js';
 import { AppError } from '../utils/AppError.js';
+import { decryptSecret } from '../utils/cryptoUtil.js';
 
 const SINGLE_PASS_CHAR_LIMIT = 150000;
 const CHUNK_CHAR_LIMIT = 95000;
@@ -314,13 +316,14 @@ export function parseAndValidateAiJson(
 /* GEMINI ERROR MAPPING                                                      */
 /* -------------------------------------------------------------------------- */
 
-function mapGeminiError(error, modelUsed = '') {
+function mapGeminiError(error, modelUsed = '', keySource = 'server_default') {
   if (error instanceof AppError) {
     return error;
   }
 
   const status = error?.status || error?.statusCode;
   const message = (error?.message || '').toLowerCase();
+  const isCustomKey = keySource === 'user_custom';
 
   if (
     error?.name === 'AbortError' ||
@@ -331,6 +334,38 @@ function mapGeminiError(error, modelUsed = '') {
       'AI analysis request timed out. Please retry.',
       504,
       'AI_TIMEOUT'
+    );
+  }
+
+  if (
+    status === 401 ||
+    status === 403 ||
+    message.includes('api key') ||
+    message.includes('api_key_invalid') ||
+    message.includes('unauthorized') ||
+    message.includes('permission_denied')
+  ) {
+    return new AppError(
+      isCustomKey
+        ? 'Your custom Gemini API key failed authentication. Please test, update, or remove it in System & LLM Settings.'
+        : 'Server Gemini AI authentication failed. Check GEMINI_API_KEY in backend/.env or configure a custom Gemini API key in System & LLM Settings.',
+      502,
+      'AI_AUTH_ERROR'
+    );
+  }
+
+  if (
+    status === 429 ||
+    message.includes('rate limit') ||
+    message.includes('quota') ||
+    message.includes('resource_exhausted')
+  ) {
+    return new AppError(
+      isCustomKey
+        ? 'Your custom Gemini API key reached its rate limit or quota. Wait briefly, update your key, or remove it in System & LLM Settings.'
+        : 'Server Gemini AI rate limit or quota reached. Wait and retry, or add your own custom Gemini API key in System & LLM Settings.',
+      429,
+      'AI_RATE_LIMITED'
     );
   }
 
@@ -360,31 +395,6 @@ function mapGeminiError(error, modelUsed = '') {
   }
 
   if (
-    status === 429 ||
-    message.includes('rate limit') ||
-    message.includes('quota')
-  ) {
-    return new AppError(
-      'Gemini AI rate limit or quota reached. Please wait and retry.',
-      429,
-      'AI_RATE_LIMITED'
-    );
-  }
-
-  if (
-    status === 401 ||
-    status === 403 ||
-    message.includes('api key') ||
-    message.includes('unauthorized')
-  ) {
-    return new AppError(
-      'Gemini AI authentication failed. Check GEMINI_API_KEY in backend/.env.',
-      502,
-      'AI_AUTH_ERROR'
-    );
-  }
-
-  if (
     status === 400 &&
     (message.includes('token') || message.includes('too large'))
   ) {
@@ -395,11 +405,59 @@ function mapGeminiError(error, modelUsed = '') {
     );
   }
 
+  if (
+    message.includes('enotfound') ||
+    message.includes('econnrefused') ||
+    message.includes('econnreset') ||
+    message.includes('fetch failed') ||
+    message.includes('network')
+  ) {
+    return new AppError(
+      'Network failure while connecting to Gemini AI. Please check connectivity and retry.',
+      502,
+      'AI_NETWORK_ERROR'
+    );
+  }
+
   return new AppError(
     `AI provider request failed (${status || 'error'}). Please retry shortly.`,
     502,
     'AI_PROVIDER_ERROR'
   );
+}
+
+/**
+ * Resolves which Gemini API key to use strictly according to priority:
+ * 1. Authenticated user's encrypted custom key (if configured)
+ * 2. Default server GEMINI_API_KEY from backend/.env
+ */
+export async function resolveGeminiConfigForUser(userId = null) {
+  const { geminiApiKey, geminiModel, aiTimeoutMs } = getEnv();
+
+  if (userId) {
+    const user = await User.findById(userId)
+      .select('+llmSettings.customGeminiKeyEncrypted')
+      .lean();
+    const encrypted = user?.llmSettings?.customGeminiKeyEncrypted;
+    if (encrypted) {
+      const decryptedKey = decryptSecret(encrypted).trim();
+      if (decryptedKey) {
+        return {
+          apiKey: decryptedKey,
+          keySource: 'user_custom',
+          geminiModel,
+          aiTimeoutMs,
+        };
+      }
+    }
+  }
+
+  return {
+    apiKey: geminiApiKey,
+    keySource: 'server_default',
+    geminiModel,
+    aiTimeoutMs,
+  };
 }
 
 /* -------------------------------------------------------------------------- */
@@ -455,7 +513,8 @@ async function generateWithTimeout(
   model,
   prompt,
   timeoutMs,
-  temperature = 0.2
+  temperature = 0.2,
+  keySource = 'server_default'
 ) {
   /*
    * Primary model comes from .env.
@@ -500,13 +559,24 @@ async function generateWithTimeout(
           error instanceof AppError &&
           error.code === 'AI_TIMEOUT';
 
+        const isAuthOrQuota =
+          status === 401 ||
+          status === 403 ||
+          status === 429 ||
+          message.includes('api key') ||
+          message.includes('api_key_invalid') ||
+          message.includes('quota') ||
+          message.includes('rate limit') ||
+          message.includes('resource_exhausted');
+
         const isUnavailable =
-          status === 404 ||
-          status === 503 ||
-          message.includes('not found') ||
-          message.includes('no longer available') ||
-          message.includes('unavailable') ||
-          message.includes('high demand');
+          !isAuthOrQuota &&
+          (status === 404 ||
+            status === 503 ||
+            message.includes('not found') ||
+            message.includes('no longer available') ||
+            message.includes('unavailable') ||
+            message.includes('high demand'));
 
         /*
          * 404: model unavailable
@@ -531,6 +601,7 @@ async function generateWithTimeout(
          * fallback is immediately available.
          */
         if (
+          !isAuthOrQuota &&
           (status === 503 || message.includes('high demand')) &&
           attempt === 0
         ) {
@@ -541,7 +612,7 @@ async function generateWithTimeout(
           continue;
         }
 
-        throw mapGeminiError(error, currentModel);
+        throw mapGeminiError(error, currentModel, keySource);
       }
     }
   }
@@ -565,17 +636,21 @@ export async function requestGeminiJson({
   prompt,
   contents = null,
   temperature = 0.2,
+  userId = null,
   aiClientOverride = null,
 }) {
   const {
-    geminiApiKey,
+    apiKey,
+    keySource,
     geminiModel,
     aiTimeoutMs,
-  } = getEnv();
+  } = aiClientOverride
+    ? { ...getEnv(), apiKey: 'override', keySource: 'override' }
+    : await resolveGeminiConfigForUser(userId);
 
-  if (!aiClientOverride && !geminiApiKey) {
+  if (!aiClientOverride && !apiKey) {
     throw new AppError(
-      'Gemini AI is not configured. Set GEMINI_API_KEY in backend/.env.',
+      'Gemini AI is not configured. Set GEMINI_API_KEY in backend/.env or add a custom Gemini API key in System & LLM Settings.',
       503,
       'AI_NOT_CONFIGURED'
     );
@@ -583,7 +658,7 @@ export async function requestGeminiJson({
 
   const ai =
     aiClientOverride ||
-    new GoogleGenAI({ apiKey: geminiApiKey });
+    new GoogleGenAI({ apiKey });
 
   const payloadContents = contents || prompt;
 
@@ -592,7 +667,8 @@ export async function requestGeminiJson({
     geminiModel,
     payloadContents,
     aiTimeoutMs,
-    temperature
+    temperature,
+    keySource
   );
 
   const cleaned = stripMarkdownFences(text);
@@ -726,6 +802,103 @@ Important rules:
 `;
 }
 
+export async function testGeminiConnection({
+  apiKey = '',
+  userId = null,
+  aiClientOverride = null,
+} = {}) {
+  const env = getEnv();
+  let resolvedKey = typeof apiKey === 'string' ? apiKey.trim() : '';
+  let testedTarget = 'entered_key';
+
+  if (!resolvedKey && !aiClientOverride) {
+    const resolved = await resolveGeminiConfigForUser(userId);
+    resolvedKey = resolved.apiKey;
+    testedTarget = resolved.keySource;
+  }
+
+  if (!resolvedKey && !aiClientOverride) {
+    return {
+      ok: false,
+      status: 'not_configured',
+      code: 'AI_NOT_CONFIGURED',
+      model: env.geminiModel,
+      testedTarget,
+      message: 'No Gemini API key provided or configured on the server.',
+    };
+  }
+
+  const ai = aiClientOverride || new GoogleGenAI({ apiKey: resolvedKey });
+  let timer;
+
+  try {
+    const timeoutMs = Math.min(env.aiTimeoutMs || 15000, 15000);
+    const timeoutPromise = new Promise((_, reject) => {
+      timer = setTimeout(() => {
+        reject(new AppError('Connection test timed out reaching Gemini.', 504, 'AI_TIMEOUT'));
+      }, timeoutMs);
+    });
+
+    const response = await Promise.race([
+      ai.models.generateContent({
+        model: env.geminiModel,
+        contents: 'Reply with OK.',
+        config: {
+          maxOutputTokens: 8,
+          temperature: 0,
+        },
+      }),
+      timeoutPromise,
+    ]);
+
+    if (typeof response?.text === 'string' || response) {
+      return {
+        ok: true,
+        status: 'connected',
+        code: 'OK',
+        model: env.geminiModel,
+        testedTarget,
+        message: `Connection successful with Gemini (${env.geminiModel}).`,
+      };
+    }
+
+    return {
+      ok: false,
+      status: 'model_unavailable',
+      code: 'AI_EMPTY_RESPONSE',
+      model: env.geminiModel,
+      testedTarget,
+      message: `Model "${env.geminiModel}" returned an empty test response.`,
+    };
+  } catch (error) {
+    const mapped = mapGeminiError(
+      error,
+      env.geminiModel,
+      testedTarget === 'server_default' ? 'server_default' : 'user_custom'
+    );
+
+    let statusCategory = 'model_unavailable';
+    if (mapped.code === 'AI_AUTH_ERROR') statusCategory = 'invalid_key';
+    else if (mapped.code === 'AI_RATE_LIMITED') statusCategory = 'quota_exceeded';
+    else if (mapped.code === 'AI_NETWORK_ERROR' || mapped.code === 'AI_TIMEOUT') {
+      statusCategory = 'network_failure';
+    } else if (mapped.code === 'AI_MODEL_NOT_FOUND' || mapped.code === 'AI_UNAVAILABLE') {
+      statusCategory = 'model_unavailable';
+    }
+
+    return {
+      ok: false,
+      status: statusCategory,
+      code: mapped.code,
+      model: env.geminiModel,
+      testedTarget,
+      message: mapped.message,
+    };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 /* -------------------------------------------------------------------------- */
 /* MAIN DOCUMENT ANALYSIS                                                     */
 /* -------------------------------------------------------------------------- */
@@ -738,18 +911,22 @@ export async function analyzeDocumentWithGemini(
     directOutline = [],
     isPartialExtraction = false,
     extractionWarnings = [],
+    userId = null,
   },
   aiClientOverride = null
 ) {
   const {
-    geminiApiKey,
+    apiKey,
+    keySource,
     geminiModel,
     aiTimeoutMs,
-  } = getEnv();
+  } = aiClientOverride
+    ? { ...getEnv(), apiKey: 'override', keySource: 'override' }
+    : await resolveGeminiConfigForUser(userId);
 
-  if (!aiClientOverride && !geminiApiKey) {
+  if (!aiClientOverride && !apiKey) {
     throw new AppError(
-      'Gemini AI is not configured. Set GEMINI_API_KEY in backend/.env and retry analysis.',
+      'Gemini AI is not configured. Set GEMINI_API_KEY in backend/.env or add a custom Gemini API key in System & LLM Settings.',
       503,
       'AI_NOT_CONFIGURED'
     );
@@ -757,7 +934,7 @@ export async function analyzeDocumentWithGemini(
 
   const ai =
     aiClientOverride ||
-    new GoogleGenAI({ apiKey: geminiApiKey });
+    new GoogleGenAI({ apiKey });
 
   const warnings = [...extractionWarnings];
   const fullTaggedText = buildTaggedPagesText(pages);
@@ -777,7 +954,9 @@ export async function analyzeDocumentWithGemini(
       ai,
       geminiModel,
       prompt,
-      aiTimeoutMs
+      aiTimeoutMs,
+      0.2,
+      keySource
     );
 
     return parseAndValidateAiJson(
@@ -857,7 +1036,9 @@ ${buildTaggedPagesText(chunkPages)}`;
         ai,
         geminiModel,
         chunkPrompt,
-        aiTimeoutMs
+        aiTimeoutMs,
+        0.2,
+        keySource
       );
 
     digests.push(
@@ -880,7 +1061,9 @@ ${buildTaggedPagesText(chunkPages)}`;
       ai,
       geminiModel,
       synthesisPrompt,
-      aiTimeoutMs
+      aiTimeoutMs,
+      0.2,
+      keySource
     );
 
   return parseAndValidateAiJson(

@@ -256,6 +256,7 @@ async function generatePathFromDocuments(userId, loadedContext, customTitle, aiC
   const { data: rawAiData, modelUsed } = await requestGeminiJson({
     prompt,
     temperature: 0.25,
+    userId,
     aiClientOverride,
   });
 

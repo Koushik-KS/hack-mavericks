@@ -77,6 +77,26 @@ const userSchema = new mongoose.Schema(
         },
       ],
     },
+    llmSettings: {
+      provider: {
+        type: String,
+        enum: ['gemini'],
+        default: 'gemini',
+      },
+      customGeminiKeyEncrypted: {
+        type: String,
+        default: '',
+        select: false,
+      },
+      customGeminiKeyLast4: {
+        type: String,
+        default: '',
+      },
+      customGeminiKeyUpdatedAt: {
+        type: Date,
+        default: null,
+      },
+    },
   },
   {
     timestamps: true,
@@ -86,6 +106,9 @@ const userSchema = new mongoose.Schema(
         delete ret._id;
         delete ret.__v;
         delete ret.password;
+        if (ret.llmSettings) {
+          delete ret.llmSettings.customGeminiKeyEncrypted;
+        }
         return ret;
       },
     },
@@ -134,6 +157,12 @@ userSchema.methods.toSafeObject = function toSafeObject() {
     },
     createdAt: this.createdAt,
     updatedAt: this.updatedAt,
+    llmSettings: {
+      provider: this.llmSettings?.provider || 'gemini',
+      hasCustomKey: Boolean(this.llmSettings?.customGeminiKeyUpdatedAt),
+      customKeyLast4: this.llmSettings?.customGeminiKeyLast4 || '',
+      customKeyUpdatedAt: this.llmSettings?.customGeminiKeyUpdatedAt || null,
+    },
   };
 };
 

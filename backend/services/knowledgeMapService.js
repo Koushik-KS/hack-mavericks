@@ -226,6 +226,7 @@ async function generateMapFromDocuments(userId, loadedContext, customTitle, aiCl
   const { data: rawAiData, modelUsed } = await requestGeminiJson({
     prompt,
     temperature: 0.2,
+    userId,
     aiClientOverride,
   });
 

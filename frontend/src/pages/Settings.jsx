@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from 'react';
 import {
   FiCheck,
   FiCheckCircle,
+  FiCpu,
   FiEye,
   FiEyeOff,
   FiLoader,
@@ -27,12 +28,14 @@ import {
 } from '../services/settingsService.js';
 import { AlertBanner } from '../components/common/AlertBanner.jsx';
 import { LoadingSpinner } from '../components/common/LoadingSpinner.jsx';
+import { SystemLlmSettingsPanel } from '../components/settings/SystemLlmSettingsPanel.jsx';
 import { formatDateTime } from '../components/documents/StatusBadge.jsx';
 
 const TABS = [
   { id: 'profile', label: 'Profile', icon: FiUser },
   { id: 'preferences', label: 'Learning Preferences', icon: FiSliders },
   { id: 'goals', label: 'Study Goals', icon: FiTarget },
+  { id: 'llm', label: 'System & LLM', icon: FiCpu },
   { id: 'security', label: 'Security & Session', icon: FiShield },
 ];
 
@@ -789,6 +792,19 @@ export function Settings() {
             </button>
           </div>
         </form>
+      )}
+
+      {activeTab === 'llm' && (
+        <section className="max-w-3xl rounded-2xl border border-slate-800/90 bg-[#0d1224] p-5 sm:p-6 space-y-4">
+          <div className="border-b border-slate-800 pb-3">
+            <h3 className="text-base font-semibold text-white">System &amp; LLM Settings</h3>
+            <p className="mt-0.5 text-xs text-slate-400">
+              Monitor backend AI status and configure your encrypted personal Gemini API key
+              override.
+            </p>
+          </div>
+          <SystemLlmSettingsPanel />
+        </section>
       )}
 
       {activeTab === 'security' && (

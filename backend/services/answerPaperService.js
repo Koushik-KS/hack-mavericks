@@ -350,6 +350,7 @@ export async function evaluateAnswerPaperSession(sessionId, aiClientOverride = n
     const qpAiRes = await requestGeminiJson({
       contents: qpContents,
       temperature: 0.1,
+      userId: session.userId,
       aiClientOverride,
     });
 
@@ -379,6 +380,7 @@ export async function evaluateAnswerPaperSession(sessionId, aiClientOverride = n
     const evalAiRes = await requestGeminiJson({
       contents: [{ text: buildAnswerEvaluationPrompt(questions) }, ...sheetParts],
       temperature: 0.15,
+      userId: session.userId,
       aiClientOverride,
     });
 

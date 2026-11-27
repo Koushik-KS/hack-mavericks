@@ -180,6 +180,7 @@ async function generateInsightPayload(userId, loadedContext, customTitle, aiClie
   const { data: rawAiData, modelUsed } = await requestGeminiJson({
     prompt,
     temperature: 0.2,
+    userId,
     aiClientOverride,
   });
 

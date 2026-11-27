@@ -139,6 +139,7 @@ export async function processDocumentPipeline(documentId, aiClientOverride = nul
         directOutline: extraction.directOutline,
         isPartialExtraction: extraction.isPartial,
         extractionWarnings: extraction.warnings,
+        userId: doc.userId,
       },
       aiClientOverride
     );

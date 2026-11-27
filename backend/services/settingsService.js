@@ -1,10 +1,15 @@
 import crypto from 'node:crypto';
 import User from '../models/User.js';
+import { getDatabaseStatus } from '../config/database.js';
+import { getEnv } from '../config/env.js';
 import { AppError } from '../utils/AppError.js';
+import { encryptSecret } from '../utils/cryptoUtil.js';
+import { testGeminiConnection } from './aiService.js';
 
 const VALID_ROLES = new Set(['student', 'researcher', 'educator']);
 const VALID_DIFFICULTIES = new Set(['easy', 'medium', 'hard']);
 const VALID_QUESTION_TYPES = new Set(['mixed', 'mcq', 'short_answer']);
+const VALID_PROVIDERS = new Set(['gemini']);
 
 export function buildSettingsSnapshot(user) {
   const safe = user.toSafeObject();
@@ -237,4 +242,137 @@ export async function changeUserPassword(userId, payload = {}) {
   await user.save();
 
   return buildSettingsSnapshot(user);
+}
+
+export function buildLlmSettingsSnapshot(user) {
+  const env = getEnv();
+  const safe = user.toSafeObject();
+  const llm = safe.llmSettings || {};
+  const hasCustomKey = Boolean(llm.hasCustomKey);
+  const hasServerDefaultKey = Boolean(env.geminiApiKey);
+
+  return {
+    user: safe,
+    infrastructure: {
+      apiStatus: 'online',
+      databaseStatus: getDatabaseStatus(),
+      nodeEnv: env.nodeEnv,
+    },
+    llm: {
+      provider: llm.provider || 'gemini',
+      supportedProviders: [{ id: 'gemini', label: 'Google Gemini' }],
+      backendModel: env.geminiModel,
+      fallbackModels: ['gemini-3.8-flash', 'gemini-3.1-flash-lite'].filter(
+        (m, idx, arr) => m !== env.geminiModel && arr.indexOf(m) === idx
+      ),
+      hasServerDefaultKey,
+      hasCustomKey,
+      customKeyHint: hasCustomKey
+        ? llm.customKeyLast4
+          ? `Configured (ends in ••••${llm.customKeyLast4})`
+          : 'Configured (encrypted)'
+        : '',
+      customKeyUpdatedAt: llm.customKeyUpdatedAt || null,
+      activeKeySource: hasCustomKey
+        ? 'user_custom'
+        : hasServerDefaultKey
+          ? 'server_default'
+          : 'none',
+    },
+  };
+}
+
+export async function getUserLlmSettings(userId) {
+  const user = await User.findById(userId);
+  if (!user) {
+    throw new AppError('Account not found.', 404, 'USER_NOT_FOUND');
+  }
+  return buildLlmSettingsSnapshot(user);
+}
+
+export async function updateUserLlmSettings(userId, payload = {}) {
+  const provider =
+    typeof payload.provider === 'string' ? payload.provider.trim().toLowerCase() : 'gemini';
+  if (!VALID_PROVIDERS.has(provider)) {
+    throw new AppError(
+      'Unsupported LLM provider. Only Google Gemini ("gemini") is currently supported.',
+      400,
+      'INVALID_PROVIDER',
+      { provider: 'Only Google Gemini is currently supported by this backend.' }
+    );
+  }
+
+  const user = await User.findById(userId).select('+llmSettings.customGeminiKeyEncrypted');
+  if (!user) {
+    throw new AppError('Account not found.', 404, 'USER_NOT_FOUND');
+  }
+
+  const nextLlm = {
+    provider,
+    customGeminiKeyEncrypted: user.llmSettings?.customGeminiKeyEncrypted || '',
+    customGeminiKeyLast4: user.llmSettings?.customGeminiKeyLast4 || '',
+    customGeminiKeyUpdatedAt: user.llmSettings?.customGeminiKeyUpdatedAt || null,
+  };
+
+  if (payload.customApiKey !== undefined && payload.customApiKey !== null) {
+    const cleanKey = typeof payload.customApiKey === 'string' ? payload.customApiKey.trim() : '';
+    if (cleanKey) {
+      if (cleanKey.length < 10 || cleanKey.length > 300 || /\s/.test(cleanKey)) {
+        throw new AppError(
+          'Invalid Gemini API key format. Keys must be 10-300 non-whitespace characters.',
+          400,
+          'INVALID_API_KEY_FORMAT',
+          { customApiKey: 'Please enter a valid Gemini API key without spaces.' }
+        );
+      }
+      nextLlm.customGeminiKeyEncrypted = encryptSecret(cleanKey);
+      nextLlm.customGeminiKeyLast4 = cleanKey.length >= 12 ? cleanKey.slice(-4) : '';
+      nextLlm.customGeminiKeyUpdatedAt = new Date();
+    }
+  }
+
+  user.llmSettings = nextLlm;
+  await user.save();
+
+  return buildLlmSettingsSnapshot(user);
+}
+
+export async function testUserLlmKey(
+  userId,
+  { apiKey = '' } = {},
+  aiClientOverride = null
+) {
+  const cleanKey = typeof apiKey === 'string' ? apiKey.trim() : '';
+
+  if (cleanKey && (cleanKey.length < 10 || cleanKey.length > 300 || /\s/.test(cleanKey))) {
+    throw new AppError(
+      'Invalid Gemini API key format. Keys must be 10-300 non-whitespace characters.',
+      400,
+      'INVALID_API_KEY_FORMAT',
+      { customApiKey: 'Please enter a valid Gemini API key without spaces.' }
+    );
+  }
+
+  return testGeminiConnection({
+    apiKey: cleanKey,
+    userId: cleanKey ? null : userId,
+    aiClientOverride,
+  });
+}
+
+export async function removeUserCustomGeminiKey(userId) {
+  const user = await User.findById(userId).select('+llmSettings.customGeminiKeyEncrypted');
+  if (!user) {
+    throw new AppError('Account not found.', 404, 'USER_NOT_FOUND');
+  }
+
+  user.llmSettings = {
+    provider: user.llmSettings?.provider || 'gemini',
+    customGeminiKeyEncrypted: '',
+    customGeminiKeyLast4: '',
+    customGeminiKeyUpdatedAt: null,
+  };
+  await user.save();
+
+  return buildLlmSettingsSnapshot(user);
 }
