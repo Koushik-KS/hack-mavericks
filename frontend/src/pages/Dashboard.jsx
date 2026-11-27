@@ -2,8 +2,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
   FiActivity,
+  FiAlertCircle,
   FiArrowRight,
   FiBookOpen,
+  FiCheckCircle,
   FiCheckSquare,
   FiCompass,
   FiFileText,
@@ -18,6 +20,7 @@ import { extractApiError } from '../services/api.js';
 import { getDashboardRequest } from '../services/dashboardService.js';
 import { AlertBanner } from '../components/common/AlertBanner.jsx';
 import { LoadingSpinner } from '../components/common/LoadingSpinner.jsx';
+import { formatDateTime } from '../components/documents/StatusBadge.jsx';
 
 const GETTING_STARTED_STEPS = [
   {
@@ -46,6 +49,16 @@ const GETTING_STARTED_STEPS = [
     description: 'Verify retention with adaptive quizzes and answer evaluations.',
   },
 ];
+
+function getActivityMeta(type) {
+  if (type === 'analysis_completed') {
+    return { icon: FiCheckCircle, color: 'text-teal-400' };
+  }
+  if (type === 'analysis_failed') {
+    return { icon: FiAlertCircle, color: 'text-rose-400' };
+  }
+  return { icon: FiUpload, color: 'text-violet-400' };
+}
 
 export function Dashboard() {
   const { user: authUser } = useAuth();
@@ -101,6 +114,8 @@ export function Dashboard() {
   const displayUser = dashboard?.user || authUser;
   const stats = dashboard?.stats || {
     documentsAnalyzed: 0,
+    totalDocuments: 0,
+    processingDocuments: 0,
     learningSessions: 0,
     quizzesCompleted: 0,
     learningProgress: 0,
@@ -111,7 +126,10 @@ export function Dashboard() {
     {
       label: 'Documents analyzed',
       value: String(stats.documentsAnalyzed),
-      hint: 'Unlocks in Phase 2',
+      hint:
+        stats.processingDocuments > 0
+          ? `${stats.processingDocuments} currently processing`
+          : `${stats.totalDocuments || 0} total uploaded`,
       icon: FiFileText,
       accent: 'text-violet-400 bg-violet-500/10 border-violet-500/20',
     },
@@ -141,8 +159,8 @@ export function Dashboard() {
   const quickActions = [
     {
       label: 'Upload document',
-      description: 'AI breakdown & key insights',
-      phase: 'Phase 2',
+      description: 'AI breakdown & key concepts',
+      phase: null,
       path: '/document-analysis',
       icon: FiUpload,
     },
@@ -170,7 +188,7 @@ export function Dashboard() {
           <div className="space-y-1.5 min-w-0">
             <div className="inline-flex items-center gap-2 rounded-full border border-violet-500/25 bg-violet-500/10 px-2.5 py-0.5 text-xs font-medium text-violet-300">
               <FiCompass className="h-3.5 w-3.5" aria-hidden="true" />
-              <span>Phase 1 Foundation</span>
+              <span>Phase 2 • Document Analysis Active</span>
             </div>
             <h2 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">
               Welcome back, {displayUser?.name || 'Learner'}
@@ -179,9 +197,8 @@ export function Dashboard() {
               <span className="font-medium text-slate-200">
                 From information overload to real understanding.
               </span>{' '}
-              Your KNOWORA workspace is ready. As document analysis, knowledge mapping, and adaptive
-              evaluation modules roll out across Phases 2–6, your real activity and progress will
-              appear here.
+              Upload PDF study materials to analyze summaries, concepts, and outlines in Document
+              Analysis. Knowledge mapping, learning paths, and quizzes roll out in Phases 3–6.
             </p>
           </div>
           <div className="shrink-0 rounded-xl border border-slate-800 bg-[#090d1b] px-4 py-3 text-xs text-slate-400">
@@ -210,9 +227,15 @@ export function Dashboard() {
                       <span className="truncate text-sm font-medium text-slate-100">
                         {action.label}
                       </span>
-                      <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-medium text-slate-400">
-                        {action.phase}
-                      </span>
+                      {action.phase ? (
+                        <span className="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] font-medium text-slate-400">
+                          {action.phase}
+                        </span>
+                      ) : (
+                        <span className="rounded border border-teal-500/25 bg-teal-500/10 px-1.5 py-0.5 text-[10px] font-medium text-teal-300">
+                          Ready
+                        </span>
+                      )}
                     </div>
                     <p className="truncate text-xs text-slate-400">{action.description}</p>
                   </div>
@@ -227,7 +250,7 @@ export function Dashboard() {
         </div>
       </section>
 
-      {/* Truthful Zero-State Overview Cards */}
+      {/* Truthful Overview Cards */}
       <section aria-label="Workspace overview">
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
           {statCards.map((card) => {
@@ -255,7 +278,7 @@ export function Dashboard() {
         </div>
       </section>
 
-      {/* Recent Activity & Learning Progress Empty States */}
+      {/* Recent Activity & Learning Progress */}
       <div className="grid gap-6 lg:grid-cols-2">
         <section className="rounded-2xl border border-slate-800/90 bg-[#0d1224] p-5 sm:p-6">
           <div className="flex items-center justify-between gap-3 border-b border-slate-800/80 pb-3.5">
@@ -273,11 +296,39 @@ export function Dashboard() {
               </div>
               <p className="mt-3 text-sm font-medium text-slate-200">No activity recorded yet</p>
               <p className="mt-1 max-w-sm text-xs leading-relaxed text-slate-400">
-                Your recent document analyses, study sessions, and practice results will appear here
-                once you begin analyzing and learning in upcoming phases.
+                Upload a PDF in Document Analysis to see upload and AI analysis events appear here.
               </p>
             </div>
-          ) : null}
+          ) : (
+            <ul className="mt-3 divide-y divide-slate-800/70">
+              {recentActivity.map((item) => {
+                const meta = getActivityMeta(item.type);
+                const Icon = meta.icon;
+                return (
+                  <li key={item.id} className="flex items-start justify-between gap-3 py-3">
+                    <div className="flex items-start gap-2.5 min-w-0">
+                      <Icon className={`mt-0.5 h-4 w-4 shrink-0 ${meta.color}`} aria-hidden="true" />
+                      <div className="min-w-0">
+                        <p className="text-xs leading-relaxed text-slate-200">{item.message}</p>
+                        <p className="mt-0.5 text-[11px] text-slate-500">
+                          {formatDateTime(item.createdAt)}
+                        </p>
+                      </div>
+                    </div>
+                    {item.documentId && (
+                      <button
+                        type="button"
+                        onClick={() => navigate(`/document-analysis?doc=${item.documentId}`)}
+                        className="shrink-0 text-[11px] font-medium text-violet-400 hover:text-violet-300"
+                      >
+                        Open
+                      </button>
+                    )}
+                  </li>
+                );
+              })}
+            </ul>
+          )}
         </section>
 
         <section className="rounded-2xl border border-slate-800/90 bg-[#0d1224] p-5 sm:p-6">
@@ -297,8 +348,11 @@ export function Dashboard() {
               Learning tracking has not started
             </p>
             <p className="mt-1 max-w-sm text-xs leading-relaxed text-slate-400">
-              Progress metrics activate when Document Analysis (Phase 2), Learning Paths (Phase 3),
-              and Quiz Evaluation (Phases 4–5) become available.
+              {stats.documentsAnalyzed > 0
+                ? `${stats.documentsAnalyzed} document${
+                    stats.documentsAnalyzed === 1 ? '' : 's'
+                  } analyzed and ready. Guided Learning Paths (Phase 3) and Quizzes (Phase 4) will track mastery here.`
+                : 'Progress metrics activate when Learning Paths (Phase 3) and Quiz Evaluation (Phases 4–5) become available.'}
             </p>
           </div>
         </section>

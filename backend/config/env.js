@@ -1,6 +1,11 @@
 import dotenv from 'dotenv';
+import path from 'path';
+import { fileURLToPath } from 'url';
 
-dotenv.config();
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const backendRoot = path.resolve(__dirname, '..');
+
+dotenv.config({ path: path.join(backendRoot, '.env') });
 
 const requiredEnvVars = ['MONGODB_URI', 'JWT_SECRET'];
 
@@ -18,6 +23,11 @@ export function validateEnv() {
 }
 
 export function getEnv() {
+  const uploadDirSetting = process.env.UPLOAD_DIR || 'uploads';
+  const uploadRoot = path.isAbsolute(uploadDirSetting)
+    ? uploadDirSetting
+    : path.resolve(backendRoot, uploadDirSetting);
+
   return {
     nodeEnv: process.env.NODE_ENV || 'development',
     port: Number(process.env.PORT) || 5000,
@@ -26,5 +36,13 @@ export function getEnv() {
     jwtExpiresIn: process.env.JWT_EXPIRES_IN || '7d',
     frontendOrigin: process.env.FRONTEND_ORIGIN || 'http://localhost:5173',
     cookieSameSite: process.env.COOKIE_SAMESITE || 'lax',
+    geminiApiKey: process.env.GEMINI_API_KEY ? process.env.GEMINI_API_KEY.trim() : '',
+    geminiModel: (process.env.GEMINI_MODEL || 'gemini-2.5-flash').trim(),
+    aiTimeoutMs: Number(process.env.AI_TIMEOUT_MS) || 60000,
+    uploadRoot,
+    maxPdfSizeBytes: (Number(process.env.MAX_PDF_SIZE_MB) || 20) * 1024 * 1024,
+    maxPdfSizeMb: Number(process.env.MAX_PDF_SIZE_MB) || 20,
+    maxUploadFiles: Number(process.env.MAX_UPLOAD_FILES) || 5,
+    maxExtractionPages: Number(process.env.MAX_EXTRACTION_PAGES) || 300,
   };
 }

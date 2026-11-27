@@ -157,12 +157,14 @@ describe('KNOWORA Phase 1 Backend API', () => {
     assert.equal(dashBody.data.user.name, 'Phase One Tester');
     assert.deepEqual(dashBody.data.stats, {
       documentsAnalyzed: 0,
+      totalDocuments: 0,
+      processingDocuments: 0,
       learningSessions: 0,
       quizzesCompleted: 0,
       learningProgress: 0,
     });
     assert.deepEqual(dashBody.data.recentActivity, []);
-    assert.equal(dashBody.data.featureAvailability.documentAnalysis, false);
+    assert.equal(dashBody.data.featureAvailability.documentAnalysis, true);
   });
 
   it('POST /api/auth/login fails with wrong password and succeeds with valid credentials', async () => {

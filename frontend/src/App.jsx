@@ -4,6 +4,8 @@ import { ProtectedRoute } from './routes/ProtectedRoute.jsx';
 import { PublicOnlyRoute } from './routes/PublicOnlyRoute.jsx';
 import { AppLayout } from './components/layout/AppLayout.jsx';
 import { Dashboard } from './pages/Dashboard.jsx';
+import { DocumentAnalysis } from './pages/DocumentAnalysis.jsx';
+import { Library } from './pages/Library.jsx';
 import { ComingSoon } from './pages/ComingSoon.jsx';
 import { Login } from './pages/Login.jsx';
 import { Register } from './pages/Register.jsx';
@@ -42,6 +44,8 @@ export function App() {
             }
           >
             <Route path="/dashboard" element={<Dashboard />} />
+            <Route path="/document-analysis" element={<DocumentAnalysis />} />
+            <Route path="/library" element={<Library />} />
             {FUTURE_SIDEBAR_ITEMS.map((feature) => (
               <Route
                 key={feature.key}

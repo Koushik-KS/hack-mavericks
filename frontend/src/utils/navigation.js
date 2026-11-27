@@ -32,14 +32,9 @@ export const SIDEBAR_ITEMS = [
     path: '/document-analysis',
     icon: FiFileText,
     phase: 2,
-    implemented: false,
+    implemented: true,
     description:
       'Upload PDFs, lecture notes, and research papers to generate structured AI breakdowns, summaries, and clear explanations.',
-    highlights: [
-      'Upload PDF, DOCX, and text study materials',
-      'Section-by-section AI explanation and simplification',
-      'Automated concept extraction for your library',
-    ],
   },
   {
     key: 'knowledgeMap',
@@ -121,7 +116,7 @@ export const SIDEBAR_ITEMS = [
     label: 'Key Insights',
     path: '/key-insights',
     icon: FiZap,
-    phase: 2,
+    phase: 5,
     implemented: false,
     description:
       'Review distilled takeaways, core theorems, definitions, and high-yield revision notes extracted from your sources.',
@@ -151,15 +146,11 @@ export const SIDEBAR_ITEMS = [
     label: 'My Library',
     path: '/library',
     icon: FiFolder,
-    phase: 2,
-    implemented: false,
+    phase: 6,
+    implemented: true,
+    badge: 'P2',
     description:
-      'Organize all your uploaded documents, extracted notes, and study collections in one searchable workspace.',
-    highlights: [
-      'Organize documents by course or research project',
-      'Search across saved analyses and summaries',
-      'Manage study collections cleanly',
-    ],
+      'Access your uploaded PDFs and saved analyses. Full collections, tagging, and cross-document organization arrive in Phase 6.',
   },
   {
     key: 'settings',

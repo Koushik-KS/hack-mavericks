@@ -11,7 +11,7 @@ export function BrandLogo({ compact = false, showTagline = false }) {
           <div className="flex items-center gap-2">
             <span className="text-base font-semibold tracking-tight text-white">KNOWORA</span>
             <span className="rounded-md bg-violet-500/15 px-1.5 py-0.5 text-[10px] font-medium text-violet-300 border border-violet-500/20">
-              Phase 1
+              AI
             </span>
           </div>
           {showTagline && (

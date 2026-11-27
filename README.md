@@ -4,14 +4,14 @@
 
 KNOWORA is an AI-powered learning, knowledge discovery, and evaluation platform built to help students and researchers turn complex study materials into structured understanding.
 
-> **Current Stage:** Phase 1 — Foundation, UI & Authentication
+> **Current Stage:** Phase 2 — Document Analysis Engine (building on Phase 1 Foundation, UI & Authentication)
 
 ---
 
 ## Tech Stack
 
-- **Frontend:** React, Vite, JavaScript, React Router DOM, Axios, Tailwind CSS, React Icons
-- **Backend:** Node.js, Express.js, JavaScript (REST API)
+- **Frontend:** React, Vite, JavaScript, React Router DOM, Axios, Tailwind CSS, React Icons, `react-pdf` (`pdfjs-dist`)
+- **Backend:** Node.js, Express.js, JavaScript (REST API), Multer, `pdfjs-dist`, `@google/genai` (Gemini AI)
 - **Database:** MongoDB Atlas with Mongoose
 - **Security & Auth:** JWT (HttpOnly cookies), bcryptjs, Helmet, CORS, express-rate-limit, dotenv
 
@@ -25,6 +25,7 @@ KNOWORA/
 │   ├── src/
 │   │   ├── components/
 │   │   │   ├── common/
+│   │   │   ├── documents/
 │   │   │   └── layout/
 │   │   ├── context/
 │   │   ├── hooks/
@@ -62,12 +63,13 @@ KNOWORA/
 - **Node.js:** v20.0.0 or higher (tested on Node v24)
 - **npm:** v10+
 - **MongoDB:** A MongoDB Atlas cluster (or local MongoDB server for local development)
+- **Gemini API Key:** Required for AI document analysis in Phase 2 ([Google AI Studio](https://aistudio.google.com/))
 
 ---
 
 ## Setup & Installation
 
-### 1. Clone and install dependencies
+### 1. Install dependencies
 
 ```bash
 npm --prefix backend install
@@ -82,9 +84,9 @@ Copy `backend/.env.example` to `backend/.env` and fill in your values:
 cp backend/.env.example backend/.env
 ```
 
-Required variables in `backend/.env`:
+Environment variables in `backend/.env`:
 
-| Variable | Description | Example |
+| Variable | Description | Example / Default |
 | --- | --- | --- |
 | `NODE_ENV` | Runtime environment (`development` or `production`) | `development` |
 | `PORT` | Port for the Express API server | `5000` |
@@ -93,6 +95,13 @@ Required variables in `backend/.env`:
 | `JWT_EXPIRES_IN` | JWT lifetime | `7d` |
 | `FRONTEND_ORIGIN` | Allowed frontend origin for CORS | `http://localhost:5173` |
 | `COOKIE_SAMESITE` | Cookie SameSite attribute (`lax` locally, `none` if cross-site HTTPS) | `lax` |
+| `GEMINI_API_KEY` | Google Gemini API key (backend only) | `your_gemini_api_key_here` |
+| `GEMINI_MODEL` | Gemini model identifier | `gemini-2.5-flash` |
+| `AI_TIMEOUT_MS` | Timeout per Gemini AI request in milliseconds | `60000` |
+| `UPLOAD_DIR` | Directory for uploaded PDF storage (relative to `backend/` or absolute) | `uploads` |
+| `MAX_PDF_SIZE_MB` | Maximum size per PDF file in MB | `20` |
+| `MAX_UPLOAD_FILES` | Maximum PDF files accepted in a single upload batch | `5` |
+| `MAX_EXTRACTION_PAGES` | Maximum PDF pages extracted per document | `300` |
 
 ### 3. MongoDB Atlas Configuration
 
@@ -149,8 +158,9 @@ npm run test:backend
 
 ---
 
-## Phase 1 API Endpoints
+## Phase 1 & Phase 2 API Endpoints
 
+### Health & Authentication
 | Method | Endpoint | Auth | Description |
 | --- | --- | --- | --- |
 | `GET` | `/api/health` | Public | API and database health status |
@@ -158,12 +168,25 @@ npm run test:backend
 | `POST` | `/api/auth/login` | Public | Authenticate user and issue HttpOnly JWT cookie |
 | `POST` | `/api/auth/logout` | Public | Clear authentication cookie |
 | `GET` | `/api/auth/me` | Protected | Return current authenticated user |
-| `GET` | `/api/dashboard` | Protected | Return Phase 1 user-specific dashboard data |
+| `GET` | `/api/dashboard` | Protected | Return real user dashboard metrics and activity feed |
+
+### Document Analysis (Phase 2)
+| Method | Endpoint | Auth | Description |
+| --- | --- | --- | --- |
+| `POST` | `/api/documents/upload` | Protected | Upload up to 5 PDFs (max 20 MB each), validate & queue independently |
+| `GET` | `/api/documents` | Protected | List authenticated user's documents (`q`, `status`, `sort`, `page`, `limit`) |
+| `GET` | `/api/documents/:documentId` | Protected | Get full document metadata and saved AI analysis |
+| `GET` | `/api/documents/:documentId/analysis` | Protected | Get saved structured AI analysis |
+| `GET` | `/api/documents/:documentId/content` | Protected | Get page-wise extracted text (`q`, `page`, `limit`) |
+| `GET` | `/api/documents/:documentId/pdf` | Protected | Stream original PDF securely to its authenticated owner |
+| `POST` | `/api/documents/:documentId/reanalyze` | Protected | Re-run text extraction and Gemini AI analysis |
+| `DELETE` | `/api/documents/:documentId` | Protected | Permanently delete document record, content, activity logs, and stored file |
 
 ---
 
 ## Troubleshooting
 
 - **Missing environment variable error on startup:** Ensure `backend/.env` exists and defines `MONGODB_URI` and `JWT_SECRET` (at least 16 characters).
+- **Gemini AI error during analysis:** Verify `GEMINI_API_KEY` is set in `backend/.env` and valid for `GEMINI_MODEL` (default `gemini-2.5-flash`). You can click **Retry Analysis / Reanalyze** on a failed document after updating the key.
+- **Scanned PDF message:** If a PDF contains only images without selectable text, KNOWORA reports that OCR is not currently available rather than sending empty text to AI.
 - **MongoDB connection timeout:** Verify your Atlas IP allowlist, database user credentials, and internet connection.
-- **CORS or cookie issues in production:** Ensure `FRONTEND_ORIGIN` matches the exact deployed frontend URL and `COOKIE_SAMESITE` is configured appropriately for HTTPS.

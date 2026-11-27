@@ -6,6 +6,7 @@ import { getEnv } from './config/env.js';
 import { getDatabaseStatus } from './config/database.js';
 import authRoutes from './routes/authRoutes.js';
 import dashboardRoutes from './routes/dashboardRoutes.js';
+import documentRoutes from './routes/documentRoutes.js';
 import { errorHandler, notFoundHandler } from './middleware/errorMiddleware.js';
 
 export function createApp() {
@@ -40,6 +41,7 @@ export function createApp() {
 
   app.use('/api/auth', authRoutes);
   app.use('/api/dashboard', dashboardRoutes);
+  app.use('/api/documents', documentRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

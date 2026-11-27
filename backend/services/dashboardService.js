@@ -1,6 +1,17 @@
+import Document from '../models/Document.js';
+import ActivityLog from '../models/ActivityLog.js';
+
 export async function getUserDashboardData(user) {
-  // Phase 1 returns truthful zero-state metrics and empty activity.
-  // Phases 2-6 will populate these values from real user documents, paths, and evaluations.
+  const [completedCount, totalCount, processingCount, recentLogs] = await Promise.all([
+    Document.countDocuments({ userId: user._id, status: 'completed' }),
+    Document.countDocuments({ userId: user._id }),
+    Document.countDocuments({
+      userId: user._id,
+      status: { $in: ['uploaded', 'extracting', 'analyzing'] },
+    }),
+    ActivityLog.find({ userId: user._id }).sort({ createdAt: -1 }).limit(8),
+  ]);
+
   return {
     user: {
       id: String(user._id),
@@ -10,14 +21,16 @@ export async function getUserDashboardData(user) {
       createdAt: user.createdAt,
     },
     stats: {
-      documentsAnalyzed: 0,
+      documentsAnalyzed: completedCount,
+      totalDocuments: totalCount,
+      processingDocuments: processingCount,
       learningSessions: 0,
       quizzesCompleted: 0,
       learningProgress: 0,
     },
-    recentActivity: [],
+    recentActivity: recentLogs.map((log) => log.toJSON()),
     featureAvailability: {
-      documentAnalysis: false,
+      documentAnalysis: true,
       knowledgeMap: false,
       learningPath: false,
       aiChat: false,
@@ -25,7 +38,7 @@ export async function getUserDashboardData(user) {
       answerPaperAnalyzer: false,
       keyInsights: false,
       evaluation: false,
-      library: false,
+      library: true,
       settings: false,
     },
   };
