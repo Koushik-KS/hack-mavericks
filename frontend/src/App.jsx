@@ -10,6 +10,8 @@ import { LearningPath } from './pages/LearningPath.jsx';
 import { AiChat } from './pages/AiChat.jsx';
 import { QuizPractice } from './pages/QuizPractice.jsx';
 import { AnswerPaperAnalyzer } from './pages/AnswerPaperAnalyzer.jsx';
+import { KeyInsights } from './pages/KeyInsights.jsx';
+import { Evaluation } from './pages/Evaluation.jsx';
 import { Library } from './pages/Library.jsx';
 import { ComingSoon } from './pages/ComingSoon.jsx';
 import { Login } from './pages/Login.jsx';
@@ -55,6 +57,8 @@ export function App() {
             <Route path="/ai-chat" element={<AiChat />} />
             <Route path="/quiz-practice" element={<QuizPractice />} />
             <Route path="/answer-paper-analyzer" element={<AnswerPaperAnalyzer />} />
+            <Route path="/key-insights" element={<KeyInsights />} />
+            <Route path="/evaluation" element={<Evaluation />} />
             <Route path="/library" element={<Library />} />
             {FUTURE_SIDEBAR_ITEMS.map((feature) => (
               <Route

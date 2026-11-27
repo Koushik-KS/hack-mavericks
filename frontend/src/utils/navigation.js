@@ -92,14 +92,9 @@ export const SIDEBAR_ITEMS = [
     path: '/key-insights',
     icon: FiZap,
     phase: 5,
-    implemented: false,
+    implemented: true,
     description:
-      'Review distilled takeaways, core theorems, definitions, and high-yield revision notes extracted from your sources.',
-    highlights: [
-      'High-signal takeaways and revision cards',
-      'Cross-document synthesis of recurring themes',
-      'Quick review before exams or presentations',
-    ],
+      'Review distilled takeaways, core concepts, factual findings, and high-yield exam or research points from your sources.',
   },
   {
     key: 'evaluation',
@@ -107,14 +102,9 @@ export const SIDEBAR_ITEMS = [
     path: '/evaluation',
     icon: FiBarChart2,
     phase: 5,
-    implemented: false,
+    implemented: true,
     description:
-      'Measure true understanding across subjects with mastery scores, retention trends, and readiness diagnostics.',
-    highlights: [
-      'Concept mastery breakdown across topics',
-      'Quiz and answer-paper performance analytics',
-      'Targeted recommendations for revision',
-    ],
+      'Measure understanding across topics with verified performance analytics, trends, strengths, and personalized study recommendations.',
   },
   {
     key: 'library',

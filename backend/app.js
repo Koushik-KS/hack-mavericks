@@ -12,6 +12,8 @@ import learningPathRoutes from './routes/learningPathRoutes.js';
 import chatRoutes from './routes/chatRoutes.js';
 import quizRoutes from './routes/quizRoutes.js';
 import answerPaperRoutes from './routes/answerPaperRoutes.js';
+import insightRoutes from './routes/insightRoutes.js';
+import evaluationRoutes from './routes/evaluationRoutes.js';
 import { errorHandler, notFoundHandler } from './middleware/errorMiddleware.js';
 
 export function createApp() {
@@ -52,6 +54,8 @@ export function createApp() {
   app.use('/api/chat', chatRoutes);
   app.use('/api/quizzes', quizRoutes);
   app.use('/api/answer-papers', answerPaperRoutes);
+  app.use('/api/insights', insightRoutes);
+  app.use('/api/evaluation', evaluationRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

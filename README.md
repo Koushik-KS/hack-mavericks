@@ -4,7 +4,7 @@
 
 KNOWORA is an AI-powered learning, knowledge discovery, and evaluation platform built to help students and researchers turn complex study materials into structured understanding.
 
-> **Current Stage:** Phase 4 — Quiz & Practice + Answer Paper Analyzer
+> **Current Stage:** Phase 5 — Key Insights & Learning Evaluation
 
 ---
 
@@ -220,6 +220,17 @@ npm run test:backend
 | `GET` | `/api/answer-papers/:sessionId/export` | Protected | Export report as Markdown (`format=markdown`) or JSON (`format=json`) |
 | `POST` | `/api/answer-papers/:sessionId/re-evaluate` | Protected | Re-run question extraction and multimodal handwriting evaluation |
 | `DELETE` | `/api/answer-papers/:sessionId` | Protected | Delete evaluation report and stored question paper / answer sheet files |
+
+### Key Insights & Learning Evaluation (Phase 5)
+| Method | Endpoint | Auth | Description |
+| --- | --- | --- | --- |
+| `POST` | `/api/insights/generate` | Protected | Generate or return existing saved Key Insights session from selected analyzed PDFs |
+| `GET` | `/api/insights` | Protected | List saved Key Insights sessions |
+| `GET` | `/api/insights/:insightId` | Protected | Get full structured Key Insights session with source references |
+| `POST` | `/api/insights/:insightId/regenerate` | Protected | Regenerate Key Insights session cleanly from source documents |
+| `DELETE` | `/api/insights/:insightId` | Protected | Delete saved Key Insights session |
+| `GET` | `/api/evaluation` | Protected | Compute verified performance analytics, topic mastery, strengths/weaknesses, trends & recommendations |
+| `POST` | `/api/evaluation/ai-summary` | Protected | Generate optional AI pattern interpretation strictly grounded in backend-calculated metrics |
 
 ---
 
