@@ -16,6 +16,7 @@ import insightRoutes from './routes/insightRoutes.js';
 import evaluationRoutes from './routes/evaluationRoutes.js';
 import libraryRoutes from './routes/libraryRoutes.js';
 import settingsRoutes from './routes/settingsRoutes.js';
+import studioRoutes from './routes/studioRoutes.js';
 import { errorHandler, notFoundHandler } from './middleware/errorMiddleware.js';
 
 export function createApp() {
@@ -60,6 +61,7 @@ export function createApp() {
   app.use('/api/evaluation', evaluationRoutes);
   app.use('/api/library', libraryRoutes);
   app.use('/api/settings', settingsRoutes);
+  app.use('/api/studio', studioRoutes);
 
   app.use(notFoundHandler);
   app.use(errorHandler);

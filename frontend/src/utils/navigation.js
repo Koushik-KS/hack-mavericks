@@ -13,8 +13,8 @@ import {
 } from 'react-icons/fi';
 
 /**
- * Locked KNOWORA sidebar navigation in exact required order (Phases 1-6).
- * Do not reorder these items in future phases.
+ * Locked KNOWORA sidebar navigation order.
+ * Document Analysis serves as the unified learning workspace.
  */
 export const SIDEBAR_ITEMS = [
   {
@@ -34,7 +34,7 @@ export const SIDEBAR_ITEMS = [
     phase: 2,
     implemented: true,
     description:
-      'Upload PDFs, lecture notes, and research papers to generate structured AI breakdowns, summaries, and clear explanations.',
+      'Unified learning workspace for documents, images, text, web links, YouTube, and MP4 videos with AI breakdowns and 7 learning modes.',
   },
   {
     key: 'knowledgeMap',
@@ -127,5 +127,3 @@ export const SIDEBAR_ITEMS = [
       'Manage your profile, learning preferences, personal study goals, and account security.',
   },
 ];
-
-export const FUTURE_SIDEBAR_ITEMS = SIDEBAR_ITEMS.filter((item) => !item.implemented);

@@ -4,7 +4,7 @@
 
 KNOWORA is an AI-powered learning, knowledge discovery, and evaluation platform built to help students and researchers turn complex study materials into structured understanding.
 
-> **Current Stage:** Phase 6 — My Library, Settings & Final Integration (All 6 Phases Complete)
+> **Current Stage:** Phase 7 — Cognitive Learning Studio (Unified Multi-Input Learning Workspace)
 
 ---
 
@@ -242,6 +242,20 @@ npm run test:backend
 | `PATCH` | `/api/settings/preferences` | Protected | Update saved quiz difficulty, question format, question count & study focus |
 | `PATCH` | `/api/settings/goals` | Protected | Update weekly quiz target, target average score & personal study milestones |
 | `PATCH` | `/api/settings/password` | Protected | Verify current password and securely update password hash |
+
+### Cognitive Learning Studio (Phase 7)
+| Method | Endpoint | Auth | Description |
+| --- | --- | --- | --- |
+| `POST` | `/api/studio/sources/upload` | Protected | Upload Document (PDF/DOCX/TXT/PPT/PPTX), Image (JPG/PNG/WebP), or MP4 (<= 50 MB) |
+| `POST` | `/api/studio/sources/text` | Protected | Ingest pasted notes, topic, or questions into Cognitive Learning Studio |
+| `POST` | `/api/studio/sources/url` | Protected | Extract SSRF-safe public webpage content or YouTube metadata/transcript |
+| `POST` | `/api/studio/sources/document` | Protected | Open an existing completed library PDF directly in Cognitive Learning Studio |
+| `GET` | `/api/studio/sessions` | Protected | List saved Cognitive Learning Studio sessions |
+| `GET` | `/api/studio/sessions/:sessionId` | Protected | Get Studio session metadata, cached learning modes, and follow-up messages |
+| `POST` | `/api/studio/sessions/:sessionId/mode` | Protected | Switch or generate any Studio learning mode (Simple, Visual, Analogies, Examples, Revision, Videos) |
+| `POST` | `/api/studio/sessions/:sessionId/messages` | Protected | Send a source-grounded follow-up question scoped strictly to the session |
+| `POST` | `/api/studio/sessions/:sessionId/messages/reset` | Protected | Reset follow-up conversation in the session while keeping active source |
+| `DELETE` | `/api/studio/sessions/:sessionId` | Protected | Delete Cognitive Learning Studio session |
 
 ---
 

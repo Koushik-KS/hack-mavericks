@@ -114,6 +114,71 @@ export function uploadAnswerPaperFiles(req, res, next) {
   });
 }
 
+const STUDIO_ALLOWED_EXTENSIONS = new Set([
+  '.pdf',
+  '.docx',
+  '.txt',
+  '.ppt',
+  '.pptx',
+  '.jpg',
+  '.jpeg',
+  '.png',
+  '.webp',
+  '.mp4',
+]);
+
+const STUDIO_MAX_BYTES = 50 * 1024 * 1024; // 50 MB hard cap for MP4 & Studio files
+
+const studioStorage = multer.diskStorage({
+  destination(_req, _file, cb) {
+    try {
+      cb(null, getTempUploadDir());
+    } catch (error) {
+      cb(error);
+    }
+  },
+  filename(_req, file, cb) {
+    const ext = path.extname(file.originalname || '').toLowerCase();
+    const safeExt = STUDIO_ALLOWED_EXTENSIONS.has(ext) ? ext : '.bin';
+    cb(null, `studio_${crypto.randomUUID()}${safeExt}`);
+  },
+});
+
+export function uploadStudioFile(req, res, next) {
+  const uploader = multer({
+    storage: studioStorage,
+    limits: {
+      files: 1,
+      fileSize: STUDIO_MAX_BYTES,
+    },
+  }).single('file');
+
+  uploader(req, res, async (err) => {
+    if (!err) {
+      return next();
+    }
+
+    if (req.file?.path) {
+      await cleanupTempFile(req.file.path);
+    }
+
+    if (err instanceof multer.MulterError) {
+      if (err.code === 'LIMIT_FILE_SIZE') {
+        return next(
+          new AppError(
+            'Uploaded file exceeds the 50 MB maximum upload limit.',
+            413,
+            'FILE_TOO_LARGE'
+          )
+        );
+      }
+      return next(new AppError(err.message || 'Studio file upload failed.', 400, 'UPLOAD_ERROR'));
+    }
+
+    return next(err);
+  });
+}
+
 export function sanitizeDisplayFilename(originalName = 'document.pdf') {
   const base = path.basename(String(originalName)).replace(/[\r\n\0]/g, '').trim();
   return base.slice(0, 200) || 'document.pdf';

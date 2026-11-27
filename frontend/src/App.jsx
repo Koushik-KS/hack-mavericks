@@ -1,4 +1,4 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext.jsx';
 import { ProtectedRoute } from './routes/ProtectedRoute.jsx';
 import { PublicOnlyRoute } from './routes/PublicOnlyRoute.jsx';
@@ -17,6 +17,11 @@ import { Settings } from './pages/Settings.jsx';
 import { Login } from './pages/Login.jsx';
 import { Register } from './pages/Register.jsx';
 import { NotFound } from './pages/NotFound.jsx';
+
+function CognitiveStudioRedirect() {
+  const { search } = useLocation();
+  return <Navigate to={`/document-analysis${search}`} replace />;
+}
 
 export function App() {
   return (
@@ -60,6 +65,7 @@ export function App() {
             <Route path="/evaluation" element={<Evaluation />} />
             <Route path="/library" element={<Library />} />
             <Route path="/settings" element={<Settings />} />
+            <Route path="/cognitive-studio" element={<CognitiveStudioRedirect />} />
           </Route>
 
           <Route path="*" element={<NotFound />} />
