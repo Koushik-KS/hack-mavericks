@@ -372,6 +372,22 @@ describe('KNOWORA Phase 2 Document Analysis Engine', () => {
     assert.equal(searchContentBody.data.pages.length, 1);
     assert.equal(searchContentBody.data.pages[0].pageNumber, 2);
 
+    // Verify status filters (completed, uploaded, processing, failed) and totalAllDocuments
+    const completedListRes = await fetch(`${baseUrl}/api/documents?status=completed`, {
+      headers: { Cookie: userACookie },
+    });
+    const completedListBody = await completedListRes.json();
+    assert.equal(completedListRes.status, 200);
+    assert.ok(completedListBody.data.documents.some((d) => d.id === docId));
+    assert.ok(completedListBody.data.pagination.totalAllDocuments >= 1);
+
+    const processingListRes = await fetch(`${baseUrl}/api/documents?status=processing`, {
+      headers: { Cookie: userACookie },
+    });
+    const processingListBody = await processingListRes.json();
+    assert.equal(processingListRes.status, 200);
+    assert.equal(processingListBody.data.documents.some((d) => d.id === docId), false);
+
     // Verify User B isolation across all document endpoints
     const userBList = await fetch(`${baseUrl}/api/documents`, { headers: { Cookie: userBCookie } });
     const userBListBody = await userBList.json();

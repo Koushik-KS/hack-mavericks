@@ -37,7 +37,7 @@ export function getEnv() {
     frontendOrigin: process.env.FRONTEND_ORIGIN || 'http://localhost:5173',
     cookieSameSite: process.env.COOKIE_SAMESITE || 'lax',
     geminiApiKey: process.env.GEMINI_API_KEY ? process.env.GEMINI_API_KEY.trim() : '',
-    geminiModel: (process.env.GEMINI_MODEL || 'gemini-2.5-flash').trim(),
+    geminiModel: (process.env.GEMINI_MODEL || 'gemini-3.8-flash').trim(),
     aiTimeoutMs: Number(process.env.AI_TIMEOUT_MS) || 60000,
     uploadRoot,
     maxPdfSizeBytes: (Number(process.env.MAX_PDF_SIZE_MB) || 20) * 1024 * 1024,

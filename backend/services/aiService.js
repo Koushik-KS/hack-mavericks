@@ -176,7 +176,7 @@ export function parseAndValidateAiJson(rawText, pageCount, modelUsed, extraWarni
   };
 }
 
-function mapGeminiError(error) {
+function mapGeminiError(error, modelUsed = '') {
   if (error instanceof AppError) {
     return error;
   }
@@ -189,6 +189,22 @@ function mapGeminiError(error) {
       'AI analysis request timed out. Please retry.',
       504,
       'AI_TIMEOUT'
+    );
+  }
+
+  if (status === 404 || message.includes('not_found') || message.includes('no longer available')) {
+    return new AppError(
+      `Configured Gemini model "${modelUsed}" is unavailable (404). Update GEMINI_MODEL to "gemini-3.8-flash" in backend/.env.`,
+      502,
+      'AI_MODEL_NOT_FOUND'
+    );
+  }
+
+  if (status === 503 || message.includes('high demand') || message.includes('unavailable')) {
+    return new AppError(
+      `Gemini AI model "${modelUsed}" is temporarily experiencing high demand (503). Please retry analysis shortly.`,
+      503,
+      'AI_UNAVAILABLE'
     );
   }
 
@@ -217,13 +233,13 @@ function mapGeminiError(error) {
   }
 
   return new AppError(
-    'AI provider is currently unavailable. Please retry analysis shortly.',
+    `AI provider request failed (${status || 'error'}). Please retry analysis shortly.`,
     502,
     'AI_PROVIDER_ERROR'
   );
 }
 
-async function generateWithTimeout(ai, model, prompt, timeoutMs) {
+async function callModelOnce(ai, model, prompt, timeoutMs) {
   let timer;
   const timeoutPromise = new Promise((_, reject) => {
     timer = setTimeout(() => {
@@ -244,11 +260,60 @@ async function generateWithTimeout(ai, model, prompt, timeoutMs) {
       timeoutPromise,
     ]);
     return response?.text || '';
-  } catch (error) {
-    throw mapGeminiError(error);
   } finally {
     clearTimeout(timer);
   }
+}
+
+async function generateWithTimeout(ai, model, prompt, timeoutMs) {
+  let activeModels = [model];
+  if (model === 'gemini-2.5-flash') {
+    activeModels = ['gemini-2.5-flash', 'gemini-3.8-flash', 'gemini-3.1-flash-lite'];
+  } else if (model === 'gemini-3.8-flash') {
+    activeModels = ['gemini-3.8-flash', 'gemini-3.1-flash-lite'];
+  }
+
+  for (let mIdx = 0; mIdx < activeModels.length; mIdx += 1) {
+    const currentModel = activeModels[mIdx];
+    const hasFallback = mIdx < activeModels.length - 1;
+    const attemptTimeoutMs = hasFallback ? Math.min(timeoutMs, 20000) : timeoutMs;
+
+    for (let attempt = 0; attempt < 2; attempt += 1) {
+      try {
+        const text = await callModelOnce(ai, currentModel, prompt, attemptTimeoutMs);
+        return { text, modelUsed: currentModel };
+      } catch (error) {
+        const status = error?.status || error?.statusCode;
+        const msg = (error?.message || '').toLowerCase();
+        const isTimeout = error instanceof AppError && error.code === 'AI_TIMEOUT';
+
+        // If deprecated model returns 404 and a fallback exists, move immediately to fallback
+        if ((status === 404 || msg.includes('no longer available')) && hasFallback) {
+          console.warn(
+            `[AI] Model "${currentModel}" returned 404 unavailable; trying "${activeModels[mIdx + 1]}".`
+          );
+          break;
+        }
+
+        // If a primary model times out or is overloaded (503), move to fallback when available
+        if ((isTimeout || status === 503 || msg.includes('high demand')) && hasFallback) {
+          console.warn(
+            `[AI] Model "${currentModel}" unavailable (${isTimeout ? 'timeout' : status}); trying "${activeModels[mIdx + 1]}".`
+          );
+          break;
+        }
+
+        if ((status === 503 || msg.includes('high demand')) && attempt === 0) {
+          await new Promise((resolve) => setTimeout(resolve, 1000));
+          continue;
+        }
+
+        throw mapGeminiError(error, currentModel);
+      }
+    }
+  }
+
+  throw mapGeminiError(new Error('AI request failed'), model);
 }
 
 function buildFinalAnalysisPrompt({ filename, pageCount, directOutline, taggedContent, isChunkSynthesis }) {
@@ -334,8 +399,13 @@ export async function analyzeDocumentWithGemini(
       taggedContent: fullTaggedText,
       isChunkSynthesis: false,
     });
-    const raw = await generateWithTimeout(ai, geminiModel, prompt, aiTimeoutMs);
-    return parseAndValidateAiJson(raw, pageCount, geminiModel, warnings, directOutline);
+    const { text: raw, modelUsed } = await generateWithTimeout(
+      ai,
+      geminiModel,
+      prompt,
+      aiTimeoutMs
+    );
+    return parseAndValidateAiJson(raw, pageCount, modelUsed, warnings, directOutline);
   }
 
   // Long document: chunked page-preserving digest followed by unified synthesis
@@ -360,7 +430,7 @@ Return JSON: { "sectionSummary": "", "concepts": [{ "name": "", "definition": ""
 Content:
 ${buildTaggedPagesText(chunkPages)}`;
 
-    const chunkRaw = await generateWithTimeout(ai, geminiModel, chunkPrompt, aiTimeoutMs);
+    const { text: chunkRaw } = await generateWithTimeout(ai, geminiModel, chunkPrompt, aiTimeoutMs);
     digests.push(`--- Chunk Pages ${startPage}-${endPage} ---\n${stripMarkdownFences(chunkRaw)}`);
   }
 
@@ -372,6 +442,11 @@ ${buildTaggedPagesText(chunkPages)}`;
     isChunkSynthesis: true,
   });
 
-  const finalRaw = await generateWithTimeout(ai, geminiModel, synthesisPrompt, aiTimeoutMs);
-  return parseAndValidateAiJson(finalRaw, pageCount, geminiModel, warnings, directOutline);
+  const { text: finalRaw, modelUsed } = await generateWithTimeout(
+    ai,
+    geminiModel,
+    synthesisPrompt,
+    aiTimeoutMs
+  );
+  return parseAndValidateAiJson(finalRaw, pageCount, modelUsed, warnings, directOutline);
 }

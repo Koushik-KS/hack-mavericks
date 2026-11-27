@@ -32,6 +32,36 @@ function validateClientPdf(file) {
   return '';
 }
 
+function getLiveStatusNote(liveDoc, item) {
+  if (!liveDoc) {
+    return item.statusNote || '';
+  }
+  if (liveDoc.status === 'uploaded') {
+    return 'Upload succeeded — queued for PDF text extraction and AI analysis.';
+  }
+  if (liveDoc.status === 'extracting') {
+    return 'Extracting text page by page from your PDF...';
+  }
+  if (liveDoc.status === 'analyzing') {
+    return 'Analyzing extracted text with Gemini AI...';
+  }
+  if (liveDoc.status === 'completed') {
+    return `Analysis completed (${liveDoc.pageCount || 0} pages).`;
+  }
+  if (liveDoc.status === 'failed') {
+    const stage = liveDoc.error?.stage;
+    const msg = liveDoc.error?.message || 'Processing failed.';
+    if (stage === 'extracting') {
+      return `PDF extraction failed: ${msg}`;
+    }
+    if (stage === 'analyzing') {
+      return `AI analysis failed: ${msg}`;
+    }
+    return msg;
+  }
+  return '';
+}
+
 export function DocumentUploader({ documentsById, onUploadCompleted, onSelectDocument }) {
   const inputRef = useRef(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -39,9 +69,11 @@ export function DocumentUploader({ documentsById, onUploadCompleted, onSelectDoc
   const [uploadPercent, setUploadPercent] = useState(0);
   const [isUploading, setIsUploading] = useState(false);
   const [batchError, setBatchError] = useState('');
+  const [batchMessage, setBatchMessage] = useState('');
 
   const addFiles = (fileList) => {
     setBatchError('');
+    setBatchMessage('');
     const incoming = Array.from(fileList || []);
     if (incoming.length === 0) return;
 
@@ -65,6 +97,7 @@ export function DocumentUploader({ documentsById, onUploadCompleted, onSelectDoc
           file,
           status: validationError ? 'failed' : 'queued',
           error: validationError,
+          statusNote: '',
           documentId: null,
         });
         existingKeys.add(key);
@@ -90,6 +123,7 @@ export function DocumentUploader({ documentsById, onUploadCompleted, onSelectDoc
   const handleClearCompleted = () => {
     setQueueItems([]);
     setBatchError('');
+    setBatchMessage('');
     setUploadPercent(0);
   };
 
@@ -101,60 +135,104 @@ export function DocumentUploader({ documentsById, onUploadCompleted, onSelectDoc
     if (validQueuedItems.length === 0 || isUploading) return;
 
     setBatchError('');
+    setBatchMessage('');
     setIsUploading(true);
     setUploadPercent(0);
 
-    const targetIds = new Set(validQueuedItems.map((item) => item.localId));
+    const itemsToUpload = [...validQueuedItems];
+    const targetIds = new Set(itemsToUpload.map((item) => item.localId));
+
     setQueueItems((prev) =>
       prev.map((item) =>
-        targetIds.has(item.localId) ? { ...item, status: 'uploading', error: '' } : item
+        targetIds.has(item.localId)
+          ? { ...item, status: 'uploading', error: '', statusNote: 'Uploading PDF...' }
+          : item
       )
     );
 
     try {
-      const filesToSend = validQueuedItems.map((item) => item.file);
+      const filesToSend = itemsToUpload.map((item) => item.file);
       const response = await uploadDocumentsRequest(filesToSend, (pct) => setUploadPercent(pct));
-      const results = response?.data?.results || [];
+      const results = response?.data?.results;
 
-      let resultCursor = 0;
+      if (!response || !response.data || !Array.isArray(results)) {
+        const invalidMsg =
+          'Invalid upload response received from the server. Please refresh the document list.';
+        setBatchError(invalidMsg);
+        setQueueItems((prev) =>
+          prev.map((item) =>
+            targetIds.has(item.localId)
+              ? { ...item, status: 'failed', error: invalidMsg, statusNote: '' }
+              : item
+          )
+        );
+        return;
+      }
+
+      const updatesByLocalId = new Map();
       const createdDocs = [];
+
+      itemsToUpload.forEach((item, index) => {
+        const result =
+          results[index] ||
+          results.find((entry) => entry?.originalFilename === item.file.name);
+
+        if (!result) {
+          updatesByLocalId.set(item.localId, {
+            status: 'failed',
+            error: 'Invalid upload response: missing file entry from server.',
+            statusNote: '',
+          });
+          return;
+        }
+
+        if (result.success && result.document) {
+          createdDocs.push(result.document);
+          updatesByLocalId.set(item.localId, {
+            status: result.document.status || 'uploaded',
+            documentId: result.document.id,
+            error: '',
+            statusNote: 'Upload succeeded — queued for text extraction and AI analysis.',
+          });
+        } else {
+          updatesByLocalId.set(item.localId, {
+            status: 'failed',
+            error: result.error?.message || 'Upload failed validation on the server.',
+            statusNote: '',
+          });
+        }
+      });
 
       setQueueItems((prev) =>
         prev.map((item) => {
-          if (!targetIds.has(item.localId)) return item;
-          const result = results[resultCursor];
-          resultCursor += 1;
-
-          if (!result) {
-            return { ...item, status: 'failed', error: 'No server response for this file.' };
-          }
-          if (result.success && result.document) {
-            createdDocs.push(result.document);
-            return {
-              ...item,
-              status: result.document.status || 'uploaded',
-              documentId: result.document.id,
-              error: '',
-            };
-          }
-          return {
-            ...item,
-            status: 'failed',
-            error: result.error?.message || 'Upload validation failed.',
-          };
+          const patch = updatesByLocalId.get(item.localId);
+          return patch ? { ...item, ...patch } : item;
         })
       );
+
+      if (createdDocs.length > 0) {
+        setBatchMessage(
+          response.message ||
+            `Uploaded ${createdDocs.length} document(s). Processing queued.`
+        );
+      } else {
+        setBatchError(response.message || 'No valid PDF files were uploaded.');
+      }
 
       if (typeof onUploadCompleted === 'function') {
         onUploadCompleted(createdDocs);
       }
     } catch (error) {
-      const parsed = extractApiError(error, 'Upload failed. Please verify your files and try again.');
-      setBatchError(parsed.message);
+      const parsed = extractApiError(error, 'Upload failed. Please try again.');
+      const displayMessage = parsed.isNetworkError
+        ? `Network request failed: ${parsed.message}`
+        : parsed.message;
+
+      setBatchError(displayMessage);
       setQueueItems((prev) =>
         prev.map((item) =>
           targetIds.has(item.localId)
-            ? { ...item, status: 'failed', error: parsed.message }
+            ? { ...item, status: 'failed', error: displayMessage, statusNote: '' }
             : item
         )
       );
@@ -227,6 +305,7 @@ export function DocumentUploader({ documentsById, onUploadCompleted, onSelectDoc
         </p>
       </div>
 
+      {batchMessage && <AlertBanner variant="success" message={batchMessage} className="mt-4" />}
       {batchError && <AlertBanner variant="error" message={batchError} className="mt-4" />}
 
       {/* Upload Progress */}
@@ -268,7 +347,9 @@ export function DocumentUploader({ documentsById, onUploadCompleted, onSelectDoc
             {queueItems.map((item) => {
               const liveDoc = item.documentId ? documentsById?.[item.documentId] : null;
               const effectiveStatus = liveDoc ? liveDoc.status : item.status;
-              const effectiveError = liveDoc?.error?.message || item.error;
+              const statusNote = getLiveStatusNote(liveDoc, item);
+              const isFailed = effectiveStatus === 'failed';
+              const errorText = isFailed ? statusNote || item.error : '';
 
               return (
                 <div
@@ -281,22 +362,27 @@ export function DocumentUploader({ documentsById, onUploadCompleted, onSelectDoc
                       <p className="truncate text-xs font-medium text-slate-100">
                         {item.file.name}
                       </p>
-                      <p className="text-[11px] text-slate-500">{formatFileSize(item.file.size)}</p>
-                      {effectiveError && (
-                        <p className="mt-1 text-[11px] text-rose-400">{effectiveError}</p>
-                      )}
+                      <p className="text-[11px] text-slate-500">
+                        {formatFileSize(item.file.size)}
+                        {item.documentId ? ` • ID: ${item.documentId}` : ''}
+                      </p>
+                      {errorText ? (
+                        <p className="mt-1 text-[11px] text-rose-400">{errorText}</p>
+                      ) : statusNote ? (
+                        <p className="mt-1 text-[11px] text-slate-400">{statusNote}</p>
+                      ) : null}
                     </div>
                   </div>
 
                   <div className="flex items-center gap-2 shrink-0 self-end sm:self-center">
                     <StatusBadge status={effectiveStatus} />
-                    {liveDoc?.status === 'completed' && typeof onSelectDocument === 'function' && (
+                    {item.documentId && typeof onSelectDocument === 'function' && (
                       <button
                         type="button"
-                        onClick={() => onSelectDocument(liveDoc.id)}
+                        onClick={() => onSelectDocument(item.documentId)}
                         className="rounded-lg border border-teal-500/30 bg-teal-500/10 px-2.5 py-1 text-[11px] font-medium text-teal-200 transition hover:bg-teal-500/20"
                       >
-                        View
+                        Open
                       </button>
                     )}
                     {!isUploading && !item.documentId && (

@@ -168,6 +168,8 @@ export async function processDocumentPipeline(documentId, aiClientOverride = nul
         : 'Document processing failed. Please try reanalyzing.';
     const safeCode = error instanceof AppError ? error.code : 'PROCESSING_FAILED';
 
+    console.error(`[Pipeline] Document ${documentId} failed at ${currentStage}: ${safeCode} - ${safeMessage}`);
+
     doc.status = 'failed';
     doc.error = {
       code: safeCode,
@@ -296,10 +298,20 @@ export async function listUserDocuments(userId, query = {}) {
   const { q = '', status = 'all', sort = 'newest', page = 1, limit = 50 } = query;
 
   const filter = { userId };
+  const validStatuses = new Set(['uploaded', 'extracting', 'analyzing', 'completed', 'failed']);
+
   if (status && status !== 'all') {
     if (status === 'processing') {
-      filter.status = { $in: ['uploaded', 'extracting', 'analyzing'] };
-    } else if (['uploaded', 'extracting', 'analyzing', 'completed', 'failed'].includes(status)) {
+      filter.status = { $in: ['extracting', 'analyzing'] };
+    } else if (status.includes(',')) {
+      const requested = status
+        .split(',')
+        .map((s) => s.trim())
+        .filter((s) => validStatuses.has(s));
+      if (requested.length > 0) {
+        filter.status = { $in: requested };
+      }
+    } else if (validStatuses.has(status)) {
       filter.status = status;
     }
   }
@@ -322,19 +334,21 @@ export async function listUserDocuments(userId, query = {}) {
   const safePage = Math.max(Number(page) || 1, 1);
   const skip = (safePage - 1) * safeLimit;
 
-  const [documents, total] = await Promise.all([
+  const [documents, total, totalAllDocuments] = await Promise.all([
     Document.find(filter)
       .select('-analysis.summary -analysis.overview -analysis.keyConcepts -analysis.topics -analysis.outline')
       .sort(sortOrder)
       .skip(skip)
       .limit(safeLimit),
     Document.countDocuments(filter),
+    Document.countDocuments({ userId }),
   ]);
 
   return {
     documents: documents.map((d) => d.toJSON()),
     pagination: {
       total,
+      totalAllDocuments,
       page: safePage,
       limit: safeLimit,
       totalPages: Math.max(1, Math.ceil(total / safeLimit)),

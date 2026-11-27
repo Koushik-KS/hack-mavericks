@@ -13,6 +13,7 @@ import {
 
 export function DocumentList({
   documents,
+  totalAllDocuments,
   selectedId,
   searchQuery,
   onSearchChange,
@@ -27,6 +28,9 @@ export function DocumentList({
   reanalyzingId,
   onRequestDelete,
 }) {
+  const totalCount =
+    typeof totalAllDocuments === 'number' ? totalAllDocuments : documents.length;
+
   return (
     <section className="flex flex-col rounded-2xl border border-slate-800/90 bg-[#0d1224]">
       <div className="border-b border-slate-800/80 p-4 space-y-3">
@@ -34,7 +38,9 @@ export function DocumentList({
           <div>
             <h3 className="text-sm font-semibold text-white">Your Documents</h3>
             <p className="text-[11px] text-slate-400">
-              {documents.length} document{documents.length === 1 ? '' : 's'} shown
+              {statusFilter !== 'all' || searchQuery
+                ? `${documents.length} of ${totalCount} document${totalCount === 1 ? '' : 's'}`
+                : `${totalCount} document${totalCount === 1 ? '' : 's'}`}
             </p>
           </div>
           <button
@@ -75,6 +81,7 @@ export function DocumentList({
           >
             <option value="all">All statuses</option>
             <option value="completed">Completed</option>
+            <option value="uploaded">Uploaded</option>
             <option value="processing">Processing</option>
             <option value="failed">Failed</option>
           </select>

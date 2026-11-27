@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { FiUploadCloud } from 'react-icons/fi';
 import {
@@ -16,10 +16,11 @@ import { isProcessingStatus } from '../components/documents/StatusBadge.jsx';
 
 export function DocumentAnalysis() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const initialDocParam = searchParams.get('doc') || '';
+  const initialDocRef = useRef(searchParams.get('doc') || '');
 
   const [documents, setDocuments] = useState([]);
-  const [selectedId, setSelectedId] = useState(initialDocParam);
+  const [totalAllDocuments, setTotalAllDocuments] = useState(0);
+  const [selectedId, setSelectedId] = useState(initialDocRef.current);
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState('all');
   const [sortOrder, setSortOrder] = useState('newest');
@@ -33,23 +34,33 @@ export function DocumentAnalysis() {
   const [isDeleting, setIsDeleting] = useState(false);
 
   const fetchDocuments = useCallback(
-    async ({ silent = false } = {}) => {
+    async ({ silent = false, overrideStatus = null } = {}) => {
       if (!silent) {
         setIsRefreshing(true);
       }
       setError('');
       try {
-        const res = await listDocumentsRequest({
-          q: searchQuery,
-          status: statusFilter,
+        const effectiveStatus = overrideStatus ?? statusFilter;
+        const params = {
           sort: sortOrder,
-        });
+        };
+        if (searchQuery.trim()) {
+          params.q = searchQuery.trim();
+        }
+        if (effectiveStatus && effectiveStatus !== 'all') {
+          params.status = effectiveStatus;
+        }
+
+        const res = await listDocumentsRequest(params);
         const list = res?.data?.documents || [];
+        const totalAll = res?.data?.pagination?.totalAllDocuments ?? list.length;
+
         setDocuments(list);
+        setTotalAllDocuments(totalAll);
         setSelectedId((prev) => {
           if (prev && list.some((d) => d.id === prev)) return prev;
-          if (initialDocParam && list.some((d) => d.id === initialDocParam)) {
-            return initialDocParam;
+          if (initialDocRef.current && list.some((d) => d.id === initialDocRef.current)) {
+            return initialDocRef.current;
           }
           return list[0]?.id || '';
         });
@@ -61,7 +72,7 @@ export function DocumentAnalysis() {
         setIsRefreshing(false);
       }
     },
-    [searchQuery, statusFilter, sortOrder, initialDocParam]
+    [searchQuery, statusFilter, sortOrder]
   );
 
   useEffect(() => {
@@ -71,7 +82,7 @@ export function DocumentAnalysis() {
     return () => clearTimeout(timer);
   }, [fetchDocuments]);
 
-  // Poll automatically while any document is processing
+  // Poll automatically while any document is uploaded/extracting/analyzing
   const hasProcessingDocs = useMemo(
     () => documents.some((doc) => isProcessingStatus(doc.status)),
     [documents]
@@ -97,13 +108,19 @@ export function DocumentAnalysis() {
 
   const handleSelectDocument = (docId) => {
     setSelectedId(docId);
+    initialDocRef.current = docId || '';
     setSearchParams(docId ? { doc: docId } : {}, { replace: true });
   };
 
   const handleUploadCompleted = (createdDocs = []) => {
-    fetchDocuments();
     if (createdDocs.length > 0 && createdDocs[0]?.id) {
       handleSelectDocument(createdDocs[0].id);
+    }
+    if (statusFilter !== 'all' && statusFilter !== 'uploaded') {
+      setStatusFilter('all');
+      fetchDocuments({ overrideStatus: 'all' });
+    } else {
+      fetchDocuments();
     }
   };
 
@@ -129,6 +146,7 @@ export function DocumentAnalysis() {
       await deleteDocumentRequest(deleteTarget.id);
       if (selectedId === deleteTarget.id) {
         setSelectedId('');
+        initialDocRef.current = '';
         setSearchParams({}, { replace: true });
       }
       setDeleteTarget(null);
@@ -184,6 +202,7 @@ export function DocumentAnalysis() {
           <div className="lg:col-span-4">
             <DocumentList
               documents={documents}
+              totalAllDocuments={totalAllDocuments}
               selectedId={selectedId}
               searchQuery={searchQuery}
               onSearchChange={setSearchQuery}
