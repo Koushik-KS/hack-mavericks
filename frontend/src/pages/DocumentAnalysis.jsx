@@ -762,10 +762,10 @@ export function DocumentAnalysis() {
   return (
     <div className="space-y-6">
       {/* Unified Page Header */}
-      <section className="flex flex-col gap-4 rounded-2xl border border-slate-800/90 bg-[#0d1224] p-5 sm:flex-row sm:items-center sm:justify-between">
+      <section className="flex flex-col gap-4 rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-5 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
-          <h2 className="text-xl font-semibold tracking-tight text-white">Document Analysis</h2>
-          <p className="text-sm text-slate-400">
+          <h2 className="text-xl font-semibold tracking-tight text-[#171411]">Document Analysis</h2>
+          <p className="text-sm text-[#625644]">
             Bring documents (PDF, DOCX, TXT, PPT, PPTX), images, notes, web links, YouTube lectures,
             MP4 videos, or analyzed library PDFs to generate AI learning modes and structured
             breakdowns.
@@ -789,10 +789,10 @@ export function DocumentAnalysis() {
         <div className="grid gap-5 lg:grid-cols-12 items-start">
           <form
             onSubmit={handleCreateSource}
-            className="lg:col-span-7 rounded-2xl border border-slate-800/90 bg-[#0d1224] p-5 space-y-4"
+            className="lg:col-span-7 rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-5 space-y-4"
           >
             <div>
-              <h3 className="text-sm font-semibold text-white">1. Bring Your Learning Material</h3>
+              <h3 className="text-sm font-semibold text-[#171411]">1. Bring Your Learning Material</h3>
               <div className="mt-2.5 flex flex-wrap gap-1.5">
                 {INPUT_TABS.map((tab) => {
                   const Icon = tab.icon;
@@ -805,8 +805,8 @@ export function DocumentAnalysis() {
                       disabled={isCreatingSource}
                       className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-1.5 text-xs font-medium transition ${
                         active
-                          ? 'border-violet-500/60 bg-violet-600/20 text-violet-200'
-                          : 'border-slate-800 bg-[#090d1b] text-slate-400 hover:text-white'
+                          ? 'border-violet-500/60 bg-violet-600/20 text-violet-800'
+                          : 'border-[#D4BE9D] bg-[#FAEFDD] text-[#625644] hover:text-[#171411]'
                       }`}
                     >
                       <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -818,7 +818,7 @@ export function DocumentAnalysis() {
             </div>
 
             <div>
-              <label htmlFor="studio-title" className="block text-xs font-medium text-slate-300">
+              <label htmlFor="studio-title" className="block text-xs font-medium text-[#2D261E]">
                 Session Title (optional)
               </label>
               <input
@@ -829,7 +829,7 @@ export function DocumentAnalysis() {
                 disabled={isCreatingSource}
                 maxLength={180}
                 placeholder="Auto-detected from source if left blank"
-                className="mt-1.5 w-full rounded-xl border border-slate-800 bg-[#090d1b] px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:border-violet-500/60 focus:outline-none"
+                className="mt-1.5 w-full rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] px-3 py-2 text-xs text-[#171411] placeholder-[#8C7A62] focus:border-violet-500/60 focus:outline-none"
               />
             </div>
 
@@ -845,10 +845,10 @@ export function DocumentAnalysis() {
                 />
                 <label
                   htmlFor="studio-file-input"
-                  className="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-slate-700 bg-[#090d1b] p-5 text-center transition hover:border-violet-500/60"
+                  className="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[#C8AF8A] bg-[#FAEFDD] p-5 text-center transition hover:border-violet-500/60"
                 >
-                  <FiUploadCloud className="h-6 w-6 text-violet-400" aria-hidden="true" />
-                  <span className="mt-2 text-xs font-medium text-slate-200">
+                  <FiUploadCloud className="h-6 w-6 text-violet-700" aria-hidden="true" />
+                  <span className="mt-2 text-xs font-medium text-[#171411]">
                     {selectedFile
                       ? `${selectedFile.name} (${formatFileSize(selectedFile.size)})`
                       : inputTab === 'document'
@@ -858,7 +858,7 @@ export function DocumentAnalysis() {
                           : 'Upload compressed MP4 educational video (max 50 MB)'}
                   </span>
                   {inputTab === 'video_mp4' && (
-                    <span className="mt-1 text-[11px] text-slate-500">
+                    <span className="mt-1 text-[11px] text-[#625644]">
                       Recommended: short compressed MP4 (&le; 15 MB) or MP4 with embedded captions.
                     </span>
                   )}
@@ -866,11 +866,11 @@ export function DocumentAnalysis() {
 
                 {isCreatingSource && uploadProgress > 0 && (
                   <div className="space-y-1">
-                    <div className="flex justify-between text-[11px] text-slate-400">
+                    <div className="flex justify-between text-[11px] text-[#625644]">
                       <span>Uploading &amp; processing...</span>
                       <span>{uploadProgress}%</span>
                     </div>
-                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#E5D3B3]">
                       <div
                         className="h-full bg-violet-500 transition-all"
                         style={{ width: `${uploadProgress}%` }}
@@ -890,9 +890,9 @@ export function DocumentAnalysis() {
                   disabled={isCreatingSource}
                   maxLength={100000}
                   placeholder="Paste lecture notes, concepts, questions, or paragraphs (minimum 10 characters)..."
-                  className="w-full rounded-xl border border-slate-800 bg-[#090d1b] p-3 text-xs leading-relaxed text-slate-100 placeholder-slate-500 focus:border-violet-500/60 focus:outline-none"
+                  className="w-full rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] p-3 text-xs leading-relaxed text-[#171411] placeholder-[#8C7A62] focus:border-violet-500/60 focus:outline-none"
                 />
-                <p className="mt-1 text-right text-[10px] text-slate-500">
+                <p className="mt-1 text-right text-[10px] text-[#625644]">
                   {textInput.length.toLocaleString()} / 100,000 chars
                 </p>
               </div>
@@ -902,7 +902,7 @@ export function DocumentAnalysis() {
               <div>
                 <label
                   htmlFor="studio-url-input"
-                  className="block text-xs font-medium text-slate-300"
+                  className="block text-xs font-medium text-[#2D261E]"
                 >
                   {inputTab === 'youtube' ? 'Public YouTube Video / Shorts URL' : 'Public Webpage URL'}
                 </label>
@@ -917,9 +917,9 @@ export function DocumentAnalysis() {
                       ? 'https://www.youtube.com/watch?v=... or https://youtu.be/...'
                       : 'https://example.org/tutorial-article'
                   }
-                  className="mt-1.5 w-full rounded-xl border border-slate-800 bg-[#090d1b] px-3 py-2.5 text-xs text-slate-100 placeholder-slate-500 focus:border-violet-500/60 focus:outline-none"
+                  className="mt-1.5 w-full rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] px-3 py-2.5 text-xs text-[#171411] placeholder-[#8C7A62] focus:border-violet-500/60 focus:outline-none"
                 />
-                <p className="mt-1 text-[11px] text-slate-500">
+                <p className="mt-1 text-[11px] text-[#625644]">
                   {inputTab === 'youtube'
                     ? 'Extracts accessible video metadata & captions/transcript safely.'
                     : 'Private/local IPs are blocked; login-gated or bot-protected pages are reported honestly.'}
@@ -931,12 +931,12 @@ export function DocumentAnalysis() {
               <div>
                 <label
                   htmlFor="studio-existing-doc"
-                  className="block text-xs font-medium text-slate-300"
+                  className="block text-xs font-medium text-[#2D261E]"
                 >
                   Select an Analyzed PDF from My Library
                 </label>
                 {libraryDocs.length === 0 ? (
-                  <p className="mt-2 rounded-xl border border-slate-800 bg-[#090d1b] p-3 text-xs text-slate-400">
+                  <p className="mt-2 rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] p-3 text-xs text-[#625644]">
                     No completed PDF documents found in My Library yet. Upload a document using the
                     Document tab above first.
                   </p>
@@ -946,7 +946,7 @@ export function DocumentAnalysis() {
                     value={selectedLibraryDocId}
                     onChange={(e) => setSelectedLibraryDocId(e.target.value)}
                     disabled={isCreatingSource}
-                    className="mt-1.5 w-full rounded-xl border border-slate-800 bg-[#090d1b] px-3 py-2.5 text-xs text-slate-100 focus:border-violet-500/60 focus:outline-none"
+                    className="mt-1.5 w-full rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] px-3 py-2.5 text-xs text-[#171411] focus:border-violet-500/60 focus:outline-none"
                   >
                     <option value="">-- Choose an analyzed document --</option>
                     {libraryDocs.map((d) => (
@@ -961,7 +961,7 @@ export function DocumentAnalysis() {
 
             {inputTab === 'voice' && (
               <div className="space-y-3">
-                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800 bg-[#090d1b] p-3.5">
+                <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] p-3.5">
                   <div className="flex items-center gap-3">
                     <button
                       type="button"
@@ -970,18 +970,18 @@ export function DocumentAnalysis() {
                       aria-label={isRecordingVoice ? 'Stop voice recording' : 'Start voice recording'}
                       className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-medium transition disabled:cursor-not-allowed disabled:opacity-45 ${
                         isRecordingVoice
-                          ? 'border-rose-500/60 bg-rose-500/20 text-rose-100 hover:bg-rose-500/30'
-                          : 'border-violet-500/60 bg-violet-600/20 text-violet-100 hover:bg-violet-600/30'
+                          ? 'border-rose-500/60 bg-rose-500/20 text-rose-900 hover:bg-rose-500/30'
+                          : 'border-violet-500/60 bg-violet-600/20 text-violet-900 hover:bg-violet-600/30'
                       }`}
                     >
                       {isRecordingVoice ? (
                         <>
-                          <FiMicOff className="h-4 w-4 text-rose-300" aria-hidden="true" />
+                          <FiMicOff className="h-4 w-4 text-rose-800" aria-hidden="true" />
                           <span>Stop Listening</span>
                         </>
                       ) : (
                         <>
-                          <FiMic className="h-4 w-4 text-teal-300" aria-hidden="true" />
+                          <FiMic className="h-4 w-4 text-teal-800" aria-hidden="true" />
                           <span>Speak Topic</span>
                         </>
                       )}
@@ -990,10 +990,10 @@ export function DocumentAnalysis() {
                     <div className="flex items-center gap-2 text-xs">
                       <span
                         className={`h-2 w-2 rounded-full ${
-                          isRecordingVoice ? 'bg-teal-400 animate-ping' : 'bg-slate-600'
+                          isRecordingVoice ? 'bg-teal-400 animate-ping' : 'bg-[#C4AE8B]'
                         }`}
                       />
-                      <span className={isRecordingVoice ? 'font-medium text-teal-300' : 'text-slate-400'}>
+                      <span className={isRecordingVoice ? 'font-medium text-teal-800' : 'text-[#625644]'}>
                         {!voiceSupported
                           ? 'Speech recognition unavailable in this browser'
                           : isRecordingVoice
@@ -1011,7 +1011,7 @@ export function DocumentAnalysis() {
                 <div>
                   <label
                     htmlFor="studio-voice-transcript"
-                    className="block text-xs font-medium text-slate-300"
+                    className="block text-xs font-medium text-[#2D261E]"
                   >
                     Recognized Speech (review &amp; edit before starting)
                   </label>
@@ -1023,26 +1023,26 @@ export function DocumentAnalysis() {
                     disabled={isCreatingSource}
                     maxLength={100000}
                     placeholder='Speak or edit a request, e.g. "Explain database normalization with examples" (minimum 10 characters)...'
-                    className={`mt-1.5 w-full rounded-xl border bg-[#090d1b] p-3 text-xs leading-relaxed text-slate-100 placeholder-slate-500 focus:outline-none ${
+                    className={`mt-1.5 w-full rounded-xl border bg-[#FAEFDD] p-3 text-xs leading-relaxed text-[#171411] placeholder-[#8C7A62] focus:outline-none ${
                       isRecordingVoice
                         ? 'border-teal-500/60 ring-1 ring-teal-500/30'
-                        : 'border-slate-800 focus:border-violet-500/60'
+                        : 'border-[#D4BE9D] focus:border-violet-500/60'
                     }`}
                   />
-                  <p className="mt-1 text-right text-[10px] text-slate-500">
+                  <p className="mt-1 text-right text-[10px] text-[#625644]">
                     {voiceTextInput.length.toLocaleString()} / 100,000 chars
                   </p>
                 </div>
               </div>
             )}
 
-            <div className="flex flex-wrap items-center justify-end gap-2 border-t border-slate-800/80 pt-3">
+            <div className="flex flex-wrap items-center justify-end gap-2 border-t border-[#D4BE9D] pt-3">
               {inputTab === 'voice' && (
                 <button
                   type="button"
                   onClick={handleResetVoiceInput}
                   disabled={isCreatingSource || (!voiceTextInput && !isRecordingVoice && !voiceInputError)}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-[#090d1b] px-3.5 py-2 text-xs font-medium text-slate-300 transition hover:border-slate-600 hover:text-white disabled:cursor-not-allowed disabled:opacity-45"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#C8AF8A] bg-[#FAEFDD] px-3.5 py-2 text-xs font-medium text-[#2D261E] transition hover:border-[#BEA37B] hover:text-[#171411] disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   <FiRotateCcw className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Reset</span>
@@ -1066,28 +1066,28 @@ export function DocumentAnalysis() {
           </form>
 
           {/* Saved Cognitive Learning Sessions */}
-          <div className="lg:col-span-5 rounded-2xl border border-slate-800/90 bg-[#0d1224] p-4 space-y-3">
+          <div className="lg:col-span-5 rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-4 space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-white">Learning Sessions</h3>
-              <span className="text-[11px] text-slate-400">{sessions.length} saved</span>
+              <h3 className="text-sm font-semibold text-[#171411]">Learning Sessions</h3>
+              <span className="text-[11px] text-[#625644]">{sessions.length} saved</span>
             </div>
 
             {isLoadingSessions ? (
               <LoadingSpinner label="Loading learning sessions..." />
             ) : sessions.length === 0 ? (
-              <div className="rounded-xl border border-slate-800 bg-[#090d1b] p-5 text-center text-xs text-slate-400">
+              <div className="rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] p-5 text-center text-xs text-[#625644]">
                 No learning sessions yet. Bring any document, image, text, link, or video on the
                 left to start.
               </div>
             ) : (
-              <div className="max-h-80 overflow-y-auto divide-y divide-slate-800/70 rounded-xl border border-slate-800 bg-[#090d1b]">
+              <div className="max-h-80 overflow-y-auto divide-y divide-[#D4BE9D]/75 rounded-xl border border-[#D4BE9D] bg-[#FAEFDD]">
                 {sessions.map((s) => {
                   const isActive = workspaceTab === 'studio' && activeSession?.id === s.id;
                   return (
                     <div
                       key={s.id}
                       className={`flex items-center justify-between gap-2 p-3 transition ${
-                        isActive ? 'bg-violet-600/15' : 'hover:bg-slate-800/35'
+                        isActive ? 'bg-violet-600/15' : 'hover:bg-[#EBD9BA]/60'
                       }`}
                     >
                       <button
@@ -1095,8 +1095,8 @@ export function DocumentAnalysis() {
                         onClick={() => openSession(s.id)}
                         className="min-w-0 flex-1 text-left"
                       >
-                        <p className="truncate text-xs font-semibold text-white">{s.title}</p>
-                        <p className="mt-0.5 text-[11px] capitalize text-slate-400">
+                        <p className="truncate text-xs font-semibold text-[#171411]">{s.title}</p>
+                        <p className="mt-0.5 text-[11px] capitalize text-[#625644]">
                           {s.sourceType.replace('_', ' ')} • {formatDateTime(s.updatedAt)}
                         </p>
                       </button>
@@ -1104,7 +1104,7 @@ export function DocumentAnalysis() {
                         type="button"
                         onClick={() => setDeleteSessionTarget(s)}
                         aria-label={`Delete ${s.title}`}
-                        className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-500/10 hover:text-rose-300"
+                        className="rounded-lg p-1.5 text-[#625644] hover:bg-rose-500/10 hover:text-rose-800"
                       >
                         <FiTrash2 className="h-3.5 w-3.5" />
                       </button>
@@ -1118,20 +1118,20 @@ export function DocumentAnalysis() {
       )}
 
       {/* Workspace Mode Switcher */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800/90 bg-[#0d1224] px-4 py-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] px-4 py-3">
         <div className="flex flex-wrap gap-2">
           <button
             type="button"
             onClick={() => handleSwitchWorkspaceTab('studio')}
             className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-medium transition ${
               workspaceTab === 'studio'
-                ? 'border-violet-500/60 bg-violet-600/20 text-white'
-                : 'border-slate-800 bg-[#090d1b] text-slate-400 hover:text-white'
+                ? 'border-violet-500/60 bg-violet-600/20 text-[#171411]'
+                : 'border-[#D4BE9D] bg-[#FAEFDD] text-[#625644] hover:text-[#171411]'
             }`}
           >
             <FiLayers className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Cognitive Learning Modes</span>
-            <span className="rounded-full bg-slate-800 px-2 py-0.5 text-[10px] text-slate-300">
+            <span className="rounded-full bg-[#E5D3B3] px-2 py-0.5 text-[10px] text-[#2D261E]">
               {sessions.length}
             </span>
           </button>
@@ -1141,19 +1141,19 @@ export function DocumentAnalysis() {
             onClick={() => handleSwitchWorkspaceTab('documents')}
             className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-xs font-medium transition ${
               workspaceTab === 'documents'
-                ? 'border-violet-500/60 bg-violet-600/20 text-white'
-                : 'border-slate-800 bg-[#090d1b] text-slate-400 hover:text-white'
+                ? 'border-violet-500/60 bg-violet-600/20 text-[#171411]'
+                : 'border-[#D4BE9D] bg-[#FAEFDD] text-[#625644] hover:text-[#171411]'
             }`}
           >
             <FiFileText className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Analyzed PDF Documents</span>
-            <span className="rounded-full bg-slate-800 px-2 py-0.5 text-[10px] text-slate-300">
+            <span className="rounded-full bg-[#E5D3B3] px-2 py-0.5 text-[10px] text-[#2D261E]">
               {totalAllDocuments}
             </span>
           </button>
         </div>
 
-        <p className="text-[11px] text-slate-400">
+        <p className="text-[11px] text-[#625644]">
           {workspaceTab === 'studio'
             ? '7 interactive AI learning modes grounded in your active source'
             : 'Structured summaries, concepts, outlines & original PDF viewer'}
@@ -1166,7 +1166,7 @@ export function DocumentAnalysis() {
           {isLoadingSession ? (
             <LoadingSpinner label="Loading learning workspace..." />
           ) : sessionError ? (
-            <div className="rounded-2xl border border-rose-500/30 bg-[#0d1224] p-6 space-y-4">
+            <div className="rounded-2xl border border-rose-500/30 bg-[#F8EBD5] p-6 space-y-4">
               <AlertBanner
                 variant="error"
                 message={sessionError}
@@ -1181,7 +1181,7 @@ export function DocumentAnalysis() {
                           switchTab: true,
                         });
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-rose-400/30 bg-rose-500/15 px-3 py-1.5 text-xs font-medium text-rose-100 hover:bg-rose-500/25"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-rose-400/30 bg-rose-500/15 px-3 py-1.5 text-xs font-medium text-rose-900 hover:bg-rose-500/25"
                     >
                       <FiRefreshCw className="h-3.5 w-3.5" aria-hidden="true" />
                       <span>Retry</span>
@@ -1207,7 +1207,7 @@ export function DocumentAnalysis() {
                       setSessionError('');
                       setSearchParams({}, { replace: true });
                     }}
-                    className="rounded-xl border border-slate-700 bg-[#090d1b] px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:border-violet-500/50 hover:text-white"
+                    className="rounded-xl border border-[#C8AF8A] bg-[#FAEFDD] px-3.5 py-2 text-xs font-medium text-[#171411] transition hover:border-violet-500/50 hover:text-[#171411]"
                   >
                     Clear Session Parameter
                   </button>
@@ -1215,12 +1215,12 @@ export function DocumentAnalysis() {
               </div>
             </div>
           ) : !activeSession ? (
-            <div className="flex flex-col items-center justify-center rounded-2xl border border-slate-800/90 bg-[#0d1224] p-12 text-center">
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-violet-500/25 bg-violet-500/10 text-violet-300">
+            <div className="flex flex-col items-center justify-center rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-12 text-center">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-violet-500/25 bg-violet-500/10 text-violet-800">
                 <FiLayers className="h-6 w-6" aria-hidden="true" />
               </div>
-              <h3 className="mt-4 text-base font-semibold text-white">No Active Learning Session</h3>
-              <p className="mt-1 max-w-md text-xs text-slate-400">
+              <h3 className="mt-4 text-base font-semibold text-[#171411]">No Active Learning Session</h3>
+              <p className="mt-1 max-w-md text-xs text-[#625644]">
                 Bring a document, image, text snippet, website, YouTube link, or MP4 video above to
                 unlock Simple Explanation, Visual Learning, Analogies, Practical Examples, Revision
                 Notes, Related Videos, and AI Follow-up Chat.
@@ -1229,7 +1229,7 @@ export function DocumentAnalysis() {
                 <button
                   type="button"
                   onClick={() => handleSwitchWorkspaceTab('documents')}
-                  className="mt-4 rounded-xl border border-slate-700 bg-[#090d1b] px-4 py-2 text-xs font-medium text-slate-200 transition hover:border-violet-500/50 hover:text-white"
+                  className="mt-4 rounded-xl border border-[#C8AF8A] bg-[#FAEFDD] px-4 py-2 text-xs font-medium text-[#171411] transition hover:border-violet-500/50 hover:text-[#171411]"
                 >
                   Browse {totalAllDocuments} Analyzed PDF Document{totalAllDocuments === 1 ? '' : 's'}
                 </button>
@@ -1237,26 +1237,26 @@ export function DocumentAnalysis() {
             </div>
           ) : (
             <section className="space-y-5">
-              <div className="rounded-2xl border border-slate-800/90 bg-[#0d1224] p-5 space-y-3">
+              <div className="rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-5 space-y-3">
                 <div className="flex flex-wrap items-start justify-between gap-3">
                   <div>
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full border border-violet-500/30 bg-violet-500/10 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-violet-300">
+                      <span className="rounded-full border border-violet-500/30 bg-violet-500/10 px-2.5 py-0.5 text-[10px] font-medium uppercase tracking-wider text-violet-800">
                         {activeSession.sourceType.replace('_', ' ')}
                       </span>
                       {activeSession.sourceUnderstanding?.subjectArea && (
-                        <span className="rounded-full border border-blue-500/25 bg-blue-500/10 px-2.5 py-0.5 text-[10px] text-blue-200">
+                        <span className="rounded-full border border-blue-500/25 bg-blue-500/10 px-2.5 py-0.5 text-[10px] text-blue-800">
                           {activeSession.sourceUnderstanding.subjectArea}
                         </span>
                       )}
-                      <span className="text-[11px] text-slate-400">
+                      <span className="text-[11px] text-[#625644]">
                         {activeSession.extractedContent?.charCount?.toLocaleString() || 0} extracted
                         chars
                       </span>
                     </div>
-                    <h3 className="mt-2 text-lg font-semibold text-white">{activeSession.title}</h3>
+                    <h3 className="mt-2 text-lg font-semibold text-[#171411]">{activeSession.title}</h3>
                     {activeSession.sourceUnderstanding?.summary && (
-                      <p className="mt-1 text-xs leading-relaxed text-slate-300">
+                      <p className="mt-1 text-xs leading-relaxed text-[#2D261E]">
                         {activeSession.sourceUnderstanding.summary}
                       </p>
                     )}
@@ -1265,7 +1265,7 @@ export function DocumentAnalysis() {
                   <button
                     type="button"
                     onClick={() => setDeleteSessionTarget(activeSession)}
-                    className="inline-flex items-center gap-1.5 rounded-xl border border-slate-800 bg-[#090d1b] px-3 py-1.5 text-xs font-medium text-slate-300 hover:border-rose-500/40 hover:text-rose-200"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] px-3 py-1.5 text-xs font-medium text-[#2D261E] hover:border-rose-500/40 hover:text-rose-900"
                   >
                     <FiTrash2 className="h-3.5 w-3.5" />
                     <span>Delete Session</span>
@@ -1273,8 +1273,8 @@ export function DocumentAnalysis() {
                 </div>
 
                 {activeSession.sourceMeta?.limitations?.length > 0 && (
-                  <div className="flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200">
-                    <FiAlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+                  <div className="flex items-start gap-2 rounded-xl border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-900">
+                    <FiAlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
                     <div className="space-y-0.5">
                       {activeSession.sourceMeta.limitations.map((lim, idx) => (
                         <p key={idx}>{lim}</p>
@@ -1284,7 +1284,7 @@ export function DocumentAnalysis() {
                 )}
 
                 {/* 7-Mode Navigation Tabs */}
-                <div className="flex flex-wrap gap-2 border-t border-slate-800 pt-3">
+                <div className="flex flex-wrap gap-2 border-t border-[#D4BE9D] pt-3">
                   {LEARNING_MODES.map((m) => {
                     const Icon = m.icon;
                     const isActive = activeMode === m.id;
@@ -1300,8 +1300,8 @@ export function DocumentAnalysis() {
                         disabled={isGeneratingMode}
                         className={`inline-flex items-center gap-1.5 rounded-xl border px-3 py-2 text-xs font-medium transition ${
                           isActive
-                            ? 'border-violet-500/60 bg-violet-600/20 text-white'
-                            : 'border-slate-800 bg-[#090d1b] text-slate-400 hover:text-white'
+                            ? 'border-violet-500/60 bg-violet-600/20 text-[#171411]'
+                            : 'border-[#D4BE9D] bg-[#FAEFDD] text-[#625644] hover:text-[#171411]'
                         } disabled:opacity-60`}
                       >
                         <Icon className="h-3.5 w-3.5" aria-hidden="true" />
@@ -1315,7 +1315,7 @@ export function DocumentAnalysis() {
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-slate-800/90 bg-[#0d1224] p-5 sm:p-6">
+              <div className="rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-5 sm:p-6">
                 <StudioModeRenderer
                   session={activeSession}
                   activeMode={activeMode}
@@ -1342,7 +1342,7 @@ export function DocumentAnalysis() {
       {workspaceTab === 'documents' && (
         <>
           {isLoadingDocs ? (
-            <div className="rounded-2xl border border-slate-800/90 bg-[#0d1224] p-10 text-center text-xs text-slate-400">
+            <div className="rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-10 text-center text-xs text-[#625644]">
               Loading your analyzed documents...
             </div>
           ) : (

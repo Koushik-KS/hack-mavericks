@@ -31,14 +31,14 @@ import {
 } from '../components/documents/StatusBadge.jsx';
 
 const CATEGORY_META = {
-  all: { label: 'All Items', icon: FiFolder, accent: 'text-violet-300 bg-violet-500/10 border-violet-500/20' },
-  documents: { label: 'Documents', icon: FiFileText, accent: 'text-violet-300 bg-violet-500/10 border-violet-500/20' },
-  knowledge_maps: { label: 'Knowledge Maps', icon: FiShare2, accent: 'text-blue-300 bg-blue-500/10 border-blue-500/20' },
-  learning_paths: { label: 'Learning Paths', icon: FiMap, accent: 'text-indigo-300 bg-indigo-500/10 border-indigo-500/20' },
-  ai_chats: { label: 'AI Chats', icon: FiMessageSquare, accent: 'text-teal-300 bg-teal-500/10 border-teal-500/20' },
-  quizzes: { label: 'Quizzes', icon: FiCheckSquare, accent: 'text-emerald-300 bg-emerald-500/10 border-emerald-500/20' },
-  answer_papers: { label: 'Answer Papers', icon: FiEdit3, accent: 'text-amber-300 bg-amber-500/10 border-amber-500/20' },
-  key_insights: { label: 'Key Insights', icon: FiZap, accent: 'text-rose-300 bg-rose-500/10 border-rose-500/20' },
+  all: { label: 'All Items', icon: FiFolder, accent: 'text-violet-800 bg-violet-500/10 border-violet-500/20' },
+  documents: { label: 'Documents', icon: FiFileText, accent: 'text-violet-800 bg-violet-500/10 border-violet-500/20' },
+  knowledge_maps: { label: 'Knowledge Maps', icon: FiShare2, accent: 'text-blue-800 bg-blue-500/10 border-blue-500/20' },
+  learning_paths: { label: 'Learning Paths', icon: FiMap, accent: 'text-indigo-800 bg-indigo-500/10 border-indigo-500/20' },
+  ai_chats: { label: 'AI Chats', icon: FiMessageSquare, accent: 'text-teal-800 bg-teal-500/10 border-teal-500/20' },
+  quizzes: { label: 'Quizzes', icon: FiCheckSquare, accent: 'text-emerald-800 bg-emerald-500/10 border-emerald-500/20' },
+  answer_papers: { label: 'Answer Papers', icon: FiEdit3, accent: 'text-amber-800 bg-amber-500/10 border-amber-500/20' },
+  key_insights: { label: 'Key Insights', icon: FiZap, accent: 'text-rose-800 bg-rose-500/10 border-rose-500/20' },
 };
 
 const CATEGORY_ORDER = [
@@ -179,10 +179,10 @@ export function Library() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <section className="flex flex-col gap-4 rounded-2xl border border-slate-800/90 bg-[#0d1224] p-5 sm:flex-row sm:items-center sm:justify-between">
+      <section className="flex flex-col gap-4 rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-xl font-semibold tracking-tight text-white">My Library</h2>
-          <p className="mt-1 text-sm text-slate-400">
+          <h2 className="text-xl font-semibold tracking-tight text-[#171411]">My Library</h2>
+          <p className="mt-1 text-sm text-[#625644]">
             Browse, search, filter, and manage your uploaded PDFs, Knowledge Maps, Learning Paths,
             AI Chats, Quizzes, Answer Papers, and Key Insights ({totalLibrarySize} total saved).
           </p>
@@ -193,7 +193,7 @@ export function Library() {
             type="button"
             onClick={fetchLibrary}
             disabled={isLoading}
-            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-[#121933] px-3 py-2 text-xs font-medium text-slate-200 hover:border-violet-500/40 disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 rounded-xl border border-[#C8AF8A] bg-[#FAEFDD] px-3 py-2 text-xs font-medium text-[#171411] hover:border-violet-500/40 disabled:opacity-50"
           >
             <FiRefreshCw className={`h-3.5 w-3.5 ${isLoading ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
@@ -209,11 +209,11 @@ export function Library() {
       </section>
 
       {/* Search, Filter & Sort Controls */}
-      <section className="rounded-2xl border border-slate-800/90 bg-[#0d1224] p-4 space-y-4">
+      <section className="rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-4 space-y-4">
         <div className="grid gap-3 md:grid-cols-12">
           <div className="relative md:col-span-6">
             <FiSearch
-              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-500"
+              className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-[#625644]"
               aria-hidden="true"
             />
             <input
@@ -225,7 +225,7 @@ export function Library() {
               }}
               placeholder="Search by title, filename, category, or summary..."
               aria-label="Search library items"
-              className="w-full rounded-xl border border-slate-800 bg-[#090d1b] py-2 pl-9 pr-3 text-xs text-slate-100 placeholder-slate-500 focus:border-violet-500/60 focus:outline-none"
+              className="w-full rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] py-2 pl-9 pr-3 text-xs text-[#171411] placeholder-[#8C7A62] focus:border-violet-500/60 focus:outline-none"
             />
           </div>
 
@@ -237,7 +237,7 @@ export function Library() {
                 setPage(1);
               }}
               aria-label="Filter by status"
-              className="w-full rounded-xl border border-slate-800 bg-[#090d1b] px-3 py-2 text-xs text-slate-100 focus:border-violet-500/60 focus:outline-none"
+              className="w-full rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] px-3 py-2 text-xs text-[#171411] focus:border-violet-500/60 focus:outline-none"
             >
               {STATUS_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -255,7 +255,7 @@ export function Library() {
                 setPage(1);
               }}
               aria-label="Sort library items"
-              className="w-full rounded-xl border border-slate-800 bg-[#090d1b] px-3 py-2 text-xs text-slate-100 focus:border-violet-500/60 focus:outline-none"
+              className="w-full rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] px-3 py-2 text-xs text-[#171411] focus:border-violet-500/60 focus:outline-none"
             >
               {SORT_OPTIONS.map((opt) => (
                 <option key={opt.value} value={opt.value}>
@@ -278,8 +278,8 @@ export function Library() {
                 onClick={() => handleCategoryChange(catKey)}
                 className={`rounded-xl border px-3 py-1.5 text-xs font-medium transition ${
                   active
-                    ? 'border-violet-500/55 bg-violet-600/20 text-violet-200'
-                    : 'border-slate-800 bg-[#090d1b] text-slate-400 hover:text-white'
+                    ? 'border-violet-500/55 bg-violet-600/20 text-violet-800'
+                    : 'border-[#D4BE9D] bg-[#FAEFDD] text-[#625644] hover:text-[#171411]'
                 }`}
               >
                 {meta.label} ({count})
@@ -291,7 +291,7 @@ export function Library() {
             <button
               type="button"
               onClick={handleResetFilters}
-              className="ml-auto inline-flex items-center gap-1 rounded-xl border border-slate-700 px-3 py-1.5 text-[11px] text-slate-300 hover:text-white"
+              className="ml-auto inline-flex items-center gap-1 rounded-xl border border-[#C8AF8A] px-3 py-1.5 text-[11px] text-[#2D261E] hover:text-[#171411]"
             >
               <FiFilter className="h-3 w-3" />
               <span>Clear filters</span>
@@ -321,12 +321,12 @@ export function Library() {
       {isLoading ? (
         <LoadingSpinner label="Loading your KNOWORA library..." />
       ) : totalLibrarySize === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-slate-800/90 bg-[#0d1224] p-12 text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-800 bg-[#090d1b] text-slate-400">
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-12 text-center">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] text-[#625644]">
             <FiFolder className="h-6 w-6" aria-hidden="true" />
           </div>
-          <h3 className="mt-4 text-base font-semibold text-white">Your library is empty</h3>
-          <p className="mt-1 max-w-md text-xs text-slate-400">
+          <h3 className="mt-4 text-base font-semibold text-[#171411]">Your library is empty</h3>
+          <p className="mt-1 max-w-md text-xs text-[#625644]">
             Upload PDFs in Document Analysis or evaluate handwritten answer sheets to build your
             personal knowledge library.
           </p>
@@ -339,19 +339,19 @@ export function Library() {
           </Link>
         </div>
       ) : items.length === 0 ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-slate-800/90 bg-[#0d1224] p-12 text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-slate-800 bg-[#090d1b] text-slate-400">
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-12 text-center">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] text-[#625644]">
             <FiSearch className="h-6 w-6" aria-hidden="true" />
           </div>
-          <h3 className="mt-4 text-base font-semibold text-white">No matching items found</h3>
-          <p className="mt-1 max-w-md text-xs text-slate-400">
+          <h3 className="mt-4 text-base font-semibold text-[#171411]">No matching items found</h3>
+          <p className="mt-1 max-w-md text-xs text-[#625644]">
             Try adjusting your search query, status filter, or category tab.
           </p>
           {hasActiveFilters && (
             <button
               type="button"
               onClick={handleResetFilters}
-              className="mt-4 rounded-xl border border-slate-700 bg-[#121933] px-4 py-2 text-xs font-medium text-slate-200 hover:border-violet-500/40"
+              className="mt-4 rounded-xl border border-[#C8AF8A] bg-[#FAEFDD] px-4 py-2 text-xs font-medium text-[#171411] hover:border-violet-500/40"
             >
               Reset all filters
             </button>
@@ -366,7 +366,7 @@ export function Library() {
               return (
                 <article
                   key={`${item.category}-${item.id}`}
-                  className="flex flex-col justify-between rounded-2xl border border-slate-800/90 bg-[#0d1224] p-4 transition hover:border-slate-700"
+                  className="flex flex-col justify-between rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-4 transition hover:border-[#C8AF8A]"
                 >
                   <div>
                     <div className="flex items-start justify-between gap-2">
@@ -376,7 +376,7 @@ export function Library() {
                         >
                           <Icon className="h-4 w-4" aria-hidden="true" />
                         </span>
-                        <span className="rounded-md border border-slate-800 bg-[#090d1b] px-2 py-0.5 text-[10px] font-medium text-slate-300">
+                        <span className="rounded-md border border-[#D4BE9D] bg-[#FAEFDD] px-2 py-0.5 text-[10px] font-medium text-[#2D261E]">
                           {item.categoryLabel}
                         </span>
                       </div>
@@ -384,20 +384,20 @@ export function Library() {
                       {item.status && item.status !== 'saved' ? (
                         <StatusBadge status={item.status} />
                       ) : (
-                        <span className="rounded-full border border-slate-700 bg-slate-800/70 px-2 py-0.5 text-[10px] font-medium text-slate-300">
+                        <span className="rounded-full border border-[#C8AF8A] bg-[#E5D3B3] px-2 py-0.5 text-[10px] font-medium text-[#2D261E]">
                           Saved
                         </span>
                       )}
                     </div>
 
-                    <h3 className="mt-3 line-clamp-1 text-sm font-semibold text-white">
+                    <h3 className="mt-3 line-clamp-1 text-sm font-semibold text-[#171411]">
                       {item.title}
                     </h3>
                     {item.subtitle && (
-                      <p className="mt-0.5 truncate text-xs text-slate-400">{item.subtitle}</p>
+                      <p className="mt-0.5 truncate text-xs text-[#625644]">{item.subtitle}</p>
                     )}
 
-                    <div className="mt-2.5 space-y-1 text-[11px] text-slate-500">
+                    <div className="mt-2.5 space-y-1 text-[11px] text-[#625644]">
                       <p>
                         {item.fileType}
                         {item.fileSize ? ` • ${formatFileSize(item.fileSize)}` : ''}
@@ -407,11 +407,11 @@ export function Library() {
                     </div>
                   </div>
 
-                  <div className="mt-4 flex items-center gap-2 border-t border-slate-800/80 pt-3">
+                  <div className="mt-4 flex items-center gap-2 border-t border-[#D4BE9D] pt-3">
                     <button
                       type="button"
                       onClick={() => navigate(item.openPath)}
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-slate-700 bg-[#121933] px-3 py-2 text-xs font-medium text-slate-100 transition hover:border-violet-500/45 hover:text-white"
+                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-[#C8AF8A] bg-[#FAEFDD] px-3 py-2 text-xs font-medium text-[#171411] transition hover:border-violet-500/45 hover:text-[#171411]"
                     >
                       <span>Open</span>
                       <FiArrowRight className="h-3.5 w-3.5" aria-hidden="true" />
@@ -422,7 +422,7 @@ export function Library() {
                       onClick={() => setDetailItem(item)}
                       aria-label={`Inspect details for ${item.title}`}
                       title="Inspect details"
-                      className="inline-flex items-center justify-center rounded-xl border border-slate-800 bg-[#090d1b] p-2 text-slate-300 transition hover:border-blue-500/40 hover:text-blue-200"
+                      className="inline-flex items-center justify-center rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] p-2 text-[#2D261E] transition hover:border-blue-500/40 hover:text-blue-800"
                     >
                       <FiInfo className="h-3.5 w-3.5" />
                     </button>
@@ -437,7 +437,7 @@ export function Library() {
                           ? 'Remove from library'
                           : 'Cannot delete while processing'
                       }
-                      className="inline-flex items-center justify-center rounded-xl border border-slate-800 bg-[#090d1b] p-2 text-slate-400 transition hover:border-rose-500/40 hover:text-rose-300 disabled:opacity-40"
+                      className="inline-flex items-center justify-center rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] p-2 text-[#625644] transition hover:border-rose-500/40 hover:text-rose-800 disabled:opacity-40"
                     >
                       <FiTrash2 className="h-3.5 w-3.5" />
                     </button>
@@ -449,10 +449,10 @@ export function Library() {
 
           {/* Pagination */}
           {pagination.totalPages > 1 && (
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-800/90 bg-[#0d1224] px-4 py-3 text-xs">
-              <span className="text-slate-400">
-                Showing page <strong className="text-white">{pagination.page}</strong> of{' '}
-                <strong className="text-white">{pagination.totalPages}</strong> ({pagination.total}{' '}
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] px-4 py-3 text-xs">
+              <span className="text-[#625644]">
+                Showing page <strong className="text-[#171411]">{pagination.page}</strong> of{' '}
+                <strong className="text-[#171411]">{pagination.totalPages}</strong> ({pagination.total}{' '}
                 matching items)
               </span>
               <div className="flex items-center gap-2">
@@ -460,7 +460,7 @@ export function Library() {
                   type="button"
                   onClick={() => setPage((p) => Math.max(1, p - 1))}
                   disabled={pagination.page <= 1}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-[#121933] px-3 py-1.5 text-slate-200 hover:border-violet-500/40 disabled:opacity-40"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#C8AF8A] bg-[#FAEFDD] px-3 py-1.5 text-[#171411] hover:border-violet-500/40 disabled:opacity-40"
                 >
                   <FiChevronLeft className="h-3.5 w-3.5" />
                   <span>Previous</span>
@@ -469,7 +469,7 @@ export function Library() {
                   type="button"
                   onClick={() => setPage((p) => Math.min(pagination.totalPages, p + 1))}
                   disabled={pagination.page >= pagination.totalPages}
-                  className="inline-flex items-center gap-1 rounded-lg border border-slate-700 bg-[#121933] px-3 py-1.5 text-slate-200 hover:border-violet-500/40 disabled:opacity-40"
+                  className="inline-flex items-center gap-1 rounded-lg border border-[#C8AF8A] bg-[#FAEFDD] px-3 py-1.5 text-[#171411] hover:border-violet-500/40 disabled:opacity-40"
                 >
                   <span>Next</span>
                   <FiChevronRight className="h-3.5 w-3.5" />
@@ -483,18 +483,18 @@ export function Library() {
       {/* Item Details Modal */}
       {detailItem && (
         <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-[#171411]/45 p-4 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
           aria-labelledby="library-detail-title"
         >
-          <div className="w-full max-w-lg rounded-2xl border border-slate-800 bg-[#0d1224] p-6 shadow-2xl space-y-4">
+          <div className="w-full max-w-lg rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-6 shadow-2xl space-y-4">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <span className="rounded-md border border-violet-500/25 bg-violet-500/10 px-2 py-0.5 text-[10px] font-medium text-violet-300">
+                <span className="rounded-md border border-violet-500/25 bg-violet-500/10 px-2 py-0.5 text-[10px] font-medium text-violet-800">
                   {detailItem.categoryLabel}
                 </span>
-                <h3 id="library-detail-title" className="mt-2 text-base font-semibold text-white">
+                <h3 id="library-detail-title" className="mt-2 text-base font-semibold text-[#171411]">
                   {detailItem.title}
                 </h3>
               </div>
@@ -502,46 +502,46 @@ export function Library() {
                 type="button"
                 onClick={() => setDetailItem(null)}
                 aria-label="Close details dialog"
-                className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-white"
+                className="rounded-lg p-1 text-[#625644] hover:bg-[#E7D4B5] hover:text-[#171411]"
               >
                 <FiX className="h-4 w-4" />
               </button>
             </div>
 
-            <div className="space-y-2 rounded-xl border border-slate-800 bg-[#090d1b] p-4 text-xs text-slate-300">
+            <div className="space-y-2 rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] p-4 text-xs text-[#2D261E]">
               {detailItem.subtitle && (
                 <p>
-                  <strong className="text-slate-400">Source / File:</strong> {detailItem.subtitle}
+                  <strong className="text-[#625644]">Source / File:</strong> {detailItem.subtitle}
                 </p>
               )}
               <p>
-                <strong className="text-slate-400">Type:</strong> {detailItem.fileType}
+                <strong className="text-[#625644]">Type:</strong> {detailItem.fileType}
               </p>
               {detailItem.pageCount && (
                 <p>
-                  <strong className="text-slate-400">Pages:</strong> {detailItem.pageCount}
+                  <strong className="text-[#625644]">Pages:</strong> {detailItem.pageCount}
                 </p>
               )}
               {detailItem.fileSize && (
                 <p>
-                  <strong className="text-slate-400">File Size:</strong>{' '}
+                  <strong className="text-[#625644]">File Size:</strong>{' '}
                   {formatFileSize(detailItem.fileSize)}
                 </p>
               )}
               {detailItem.metaText && (
                 <p>
-                  <strong className="text-slate-400">Details:</strong> {detailItem.metaText}
+                  <strong className="text-[#625644]">Details:</strong> {detailItem.metaText}
                 </p>
               )}
               <p>
-                <strong className="text-slate-400">Created:</strong>{' '}
+                <strong className="text-[#625644]">Created:</strong>{' '}
                 {formatDateTime(detailItem.createdAt)}
               </p>
               {detailItem.description && (
-                <p className="pt-1 text-slate-200 leading-relaxed">{detailItem.description}</p>
+                <p className="pt-1 text-[#171411] leading-relaxed">{detailItem.description}</p>
               )}
               {detailItem.category === 'documents' && detailItem.referencedBy?.total > 0 && (
-                <p className="pt-1 text-amber-300">
+                <p className="pt-1 text-amber-800">
                   Referenced by {detailItem.referencedBy.total} study resource(s) (Maps:{' '}
                   {detailItem.referencedBy.knowledgeMaps}, Paths:{' '}
                   {detailItem.referencedBy.learningPaths}, Chats:{' '}
@@ -556,7 +556,7 @@ export function Library() {
               <button
                 type="button"
                 onClick={() => setDetailItem(null)}
-                className="rounded-xl border border-slate-700 bg-[#121933] px-4 py-2 text-xs font-medium text-slate-200 hover:bg-slate-800"
+                className="rounded-xl border border-[#C8AF8A] bg-[#FAEFDD] px-4 py-2 text-xs font-medium text-[#171411] hover:bg-[#E7D4B5]"
               >
                 Close
               </button>

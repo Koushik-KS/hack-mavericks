@@ -28,7 +28,7 @@ export function AppLayout() {
   };
 
   return (
-    <div className="flex min-h-screen w-full bg-[#070913] text-slate-100">
+    <div className="flex min-h-screen w-full bg-[#F3E4C8] text-[#171411]">
       <Sidebar
         user={user}
         collapsed={collapsed}
@@ -39,20 +39,24 @@ export function AppLayout() {
         isLoggingOut={isLoggingOut}
       />
 
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div
+        className={`flex min-w-0 flex-1 flex-col transition-all duration-200 ${
+          collapsed ? 'lg:pl-[76px]' : 'lg:pl-64'
+        }`}
+      >
         {/* Top bar */}
-        <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between border-b border-slate-800/80 bg-[#070913]/90 px-4 backdrop-blur-md sm:px-6 lg:px-8">
+        <header className="sticky top-0 z-30 flex h-16 shrink-0 items-center justify-between border-b border-[#D4BE9D] bg-[#F3E4C8]/95 px-4 backdrop-blur-md sm:px-6 lg:px-8">
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}
               aria-label="Open navigation menu"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-800 bg-[#0e1326] text-slate-300 transition hover:border-slate-700 hover:text-white lg:hidden"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] text-[#171411] transition hover:border-[#BBA17B] lg:hidden"
             >
               <FiMenu className="h-4.5 w-4.5" />
             </button>
             <div className="min-w-0">
-              <h1 className="truncate text-base font-semibold text-white sm:text-lg">
+              <h1 className="truncate text-base font-semibold text-[#171411] sm:text-lg">
                 {currentNavItem ? currentNavItem.label : 'KNOWORA'}
               </h1>
             </div>
@@ -62,7 +66,7 @@ export function AppLayout() {
             <button
               type="button"
               onClick={() => setLlmModalOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-slate-800 bg-[#0e1326] px-3 py-1.5 text-xs font-medium text-slate-200 transition hover:border-violet-500/50 hover:text-white"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#2F2842] bg-[#1E192B] px-3 py-1.5 text-xs font-medium text-white shadow-xs transition hover:bg-[#2A233D]"
             >
               <FiCpu className="h-3.5 w-3.5 text-violet-400" aria-hidden="true" />
               <span>System &amp; LLM</span>
@@ -70,7 +74,7 @@ export function AppLayout() {
                 <span className="h-2 w-2 rounded-full bg-teal-400" title="Custom API Key Active" />
               )}
             </button>
-            <span className="hidden rounded-full border border-teal-500/25 bg-teal-500/10 px-2.5 py-1 text-xs font-medium text-teal-300 sm:inline-flex">
+            <span className="hidden rounded-full border border-teal-700/40 bg-[#0B3D35] px-2.5 py-1 text-xs font-medium text-teal-300 sm:inline-flex">
               Workspace Active
             </span>
           </div>

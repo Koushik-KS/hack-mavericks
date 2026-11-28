@@ -14,23 +14,23 @@ import '@xyflow/react/dist/style.css';
 
 function StudioDiagramNode({ data }) {
   return (
-    <div className="w-[210px] rounded-xl border border-violet-500/40 bg-[#0e1428] px-3.5 py-2.5 shadow-lg">
+    <div className="w-[210px] rounded-xl border border-violet-500/45 bg-[#FAEFDD] px-3.5 py-2.5 shadow-md">
       <Handle
         type="target"
         position={Position.Top}
-        className="!h-2 !w-2 !border-violet-400 !bg-[#0a0e1c]"
+        className="!h-2 !w-2 !border-violet-600 !bg-[#F8EBD5]"
       />
 
-      <span className="inline-block rounded border border-teal-500/30 bg-teal-500/10 px-1.5 py-0.5 text-[9px] font-medium uppercase tracking-wider text-teal-300">
+      <span className="inline-block rounded border border-teal-600/35 bg-teal-500/15 px-1.5 py-0.5 text-[9px] font-medium uppercase tracking-wider text-teal-800">
         {data.category || 'Concept'}
       </span>
 
-      <p className="mt-1 line-clamp-2 text-xs font-semibold text-white">
+      <p className="mt-1 line-clamp-2 text-xs font-semibold text-[#171411]">
         {data.label}
       </p>
 
       {data.detail && (
-        <p className="mt-1 line-clamp-3 text-[10px] leading-snug text-slate-400">
+        <p className="mt-1 line-clamp-3 text-[10px] leading-snug text-[#625644]">
           {data.detail}
         </p>
       )}
@@ -38,7 +38,7 @@ function StudioDiagramNode({ data }) {
       <Handle
         type="source"
         position={Position.Bottom}
-        className="!h-2 !w-2 !border-teal-400 !bg-[#0a0e1c]"
+        className="!h-2 !w-2 !border-teal-600 !bg-[#F8EBD5]"
       />
     </div>
   );
@@ -180,21 +180,21 @@ export function StudioVisualDiagram({ visual }) {
         label: edge.label || '',
         animated: false,
         style: {
-          stroke: '#64748b',
+          stroke: '#7c6b53',
           strokeWidth: 1.5,
         },
         labelStyle: {
-          fill: '#cbd5e1',
+          fill: '#171411',
           fontSize: 10,
           fontWeight: 500,
         },
         labelBgStyle: {
-          fill: '#090d1b',
-          fillOpacity: 0.9,
+          fill: '#FAEFDD',
+          fillOpacity: 0.94,
         },
         markerEnd: {
           type: MarkerType.ArrowClosed,
-          color: '#8b5cf6',
+          color: '#7c3aed',
         },
       }));
 
@@ -219,7 +219,7 @@ export function StudioVisualDiagram({ visual }) {
   return (
     <div className="space-y-4">
       {initialNodes.length > 0 && (
-        <div className="h-[360px] w-full overflow-hidden rounded-xl border border-slate-800 bg-[#070a14]">
+        <div className="h-[360px] w-full overflow-hidden rounded-xl border border-[#D4BE9D] bg-[#F3E4C8]">
           <ReactFlow
             nodes={nodes}
             edges={edges}
@@ -232,19 +232,19 @@ export function StudioVisualDiagram({ visual }) {
             maxZoom={1.6}
           >
             <Background
-              color="#1e293b"
+              color="#D4BE9D"
               gap={20}
               size={1}
             />
 
-            <Controls className="!bg-[#0d1224] !border-slate-700 !text-slate-200" />
+            <Controls className="!bg-[#F8EBD5] !border-[#D4BE9D] !text-[#171411]" />
           </ReactFlow>
         </div>
       )}
 
       {visual?.visualSummarySteps?.length > 0 && (
-        <div className="rounded-xl border border-slate-800 bg-[#090d1b] p-4 space-y-3">
-          <h4 className="text-xs font-semibold uppercase tracking-wider text-teal-300">
+        <div className="rounded-xl border border-[#D4BE9D] bg-[#F8EBD5] p-4 space-y-3">
+          <h4 className="text-xs font-semibold uppercase tracking-wider text-teal-800">
             Visual Flow Breakdown
           </h4>
 
@@ -252,20 +252,20 @@ export function StudioVisualDiagram({ visual }) {
             {visual.visualSummarySteps.map((step) => (
               <div
                 key={step.stepNumber}
-                className="rounded-lg border border-slate-800 bg-[#0d1224] p-3 text-xs"
+                className="rounded-lg border border-[#D4BE9D] bg-[#FAEFDD] p-3 text-xs"
               >
                 <div className="flex items-center gap-2">
-                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-violet-600/20 text-[11px] font-semibold text-violet-300 border border-violet-500/30">
+                  <span className="flex h-5 w-5 shrink-0 items-center justify-center rounded-md bg-violet-500/15 text-[11px] font-semibold text-violet-800 border border-violet-500/30">
                     {step.stepNumber}
                   </span>
 
-                  <span className="font-semibold text-white">
+                  <span className="font-semibold text-[#171411]">
                     {step.title}
                   </span>
                 </div>
 
                 {step.description && (
-                  <p className="mt-1.5 text-slate-300 leading-relaxed">
+                  <p className="mt-1.5 text-[#625644] leading-relaxed">
                     {step.description}
                   </p>
                 )}

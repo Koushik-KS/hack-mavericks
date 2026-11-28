@@ -187,40 +187,40 @@ export function SystemLlmSettingsPanel({ onClose = null }) {
     <div className="space-y-5">
       {/* Infrastructure, Database & Backend Model Status */}
       <div className="grid gap-3 sm:grid-cols-3">
-        <div className="rounded-xl border border-slate-800 bg-[#090d1b] p-3.5">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+        <div className="rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] p-3.5">
+          <div className="flex items-center justify-between text-xs text-[#625644]">
             <span>Infrastructure Status</span>
-            <FiServer className="h-3.5 w-3.5 text-teal-400" aria-hidden="true" />
+            <FiServer className="h-3.5 w-3.5 text-teal-700" aria-hidden="true" />
           </div>
-          <p className="mt-1.5 flex items-center gap-1.5 text-xs font-semibold text-teal-300">
+          <p className="mt-1.5 flex items-center gap-1.5 text-xs font-semibold text-teal-800">
             <FiActivity className="h-3.5 w-3.5" aria-hidden="true" />
             <span>API Online ({infra.nodeEnv || 'development'})</span>
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-[#090d1b] p-3.5">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+        <div className="rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] p-3.5">
+          <div className="flex items-center justify-between text-xs text-[#625644]">
             <span>Database Status</span>
             <FiDatabase
-              className={`h-3.5 w-3.5 ${dbConnected ? 'text-teal-400' : 'text-amber-400'}`}
+              className={`h-3.5 w-3.5 ${dbConnected ? 'text-teal-700' : 'text-amber-700'}`}
               aria-hidden="true"
             />
           </div>
           <p
             className={`mt-1.5 text-xs font-semibold capitalize ${
-              dbConnected ? 'text-teal-300' : 'text-amber-300'
+              dbConnected ? 'text-teal-800' : 'text-amber-800'
             }`}
           >
             MongoDB {infra.databaseStatus || 'unknown'}
           </p>
         </div>
 
-        <div className="rounded-xl border border-slate-800 bg-[#090d1b] p-3.5">
-          <div className="flex items-center justify-between text-xs text-slate-400">
+        <div className="rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] p-3.5">
+          <div className="flex items-center justify-between text-xs text-[#625644]">
             <span>Backend Gemini Model</span>
-            <FiCpu className="h-3.5 w-3.5 text-violet-400" aria-hidden="true" />
+            <FiCpu className="h-3.5 w-3.5 text-violet-700" aria-hidden="true" />
           </div>
-          <p className="mt-1.5 truncate text-xs font-semibold text-violet-200">
+          <p className="mt-1.5 truncate text-xs font-semibold text-violet-800">
             {llm.backendModel || 'gemini-3.1-flash-lite'}
           </p>
         </div>
@@ -230,10 +230,10 @@ export function SystemLlmSettingsPanel({ onClose = null }) {
       <div
         className={`rounded-xl border p-3.5 text-xs ${
           llm.hasCustomKey
-            ? 'border-teal-500/35 bg-teal-500/10 text-teal-100'
+            ? 'border-teal-500/35 bg-teal-500/10 text-teal-900'
             : llm.hasServerDefaultKey
-              ? 'border-blue-500/30 bg-blue-500/10 text-blue-100'
-              : 'border-amber-500/35 bg-amber-500/10 text-amber-100'
+              ? 'border-blue-500/30 bg-blue-500/10 text-blue-900'
+              : 'border-amber-500/35 bg-amber-500/10 text-amber-900'
         }`}
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -248,7 +248,7 @@ export function SystemLlmSettingsPanel({ onClose = null }) {
             </span>
           </div>
           {llm.hasCustomKey && (
-            <span className="inline-flex items-center gap-1 rounded-full border border-teal-400/30 bg-teal-500/15 px-2 py-0.5 text-[10px] font-medium text-teal-200">
+            <span className="inline-flex items-center gap-1 rounded-full border border-teal-400/30 bg-teal-500/15 px-2 py-0.5 text-[10px] font-medium text-teal-800">
               <FiCheckCircle className="h-3 w-3" />
               User Priority Override
             </span>
@@ -270,7 +270,7 @@ export function SystemLlmSettingsPanel({ onClose = null }) {
       <form onSubmit={handleSaveSettings} className="space-y-4">
         <div className="grid gap-4 sm:grid-cols-2">
           <div>
-            <label htmlFor="llm-provider-select" className="block text-xs font-medium text-slate-300">
+            <label htmlFor="llm-provider-select" className="block text-xs font-medium text-[#2D261E]">
               LLM Provider
             </label>
             <select
@@ -278,7 +278,7 @@ export function SystemLlmSettingsPanel({ onClose = null }) {
               value={provider}
               onChange={(e) => setProvider(e.target.value)}
               disabled={isSaving}
-              className="mt-1.5 w-full rounded-xl border border-slate-800 bg-[#090d1b] px-3.5 py-2.5 text-xs text-slate-100 focus:border-violet-500/60 focus:outline-none"
+              className="mt-1.5 w-full rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] px-3.5 py-2.5 text-xs text-[#171411] focus:border-violet-500/60 focus:outline-none"
             >
               {(llm.supportedProviders || [{ id: 'gemini', label: 'Google Gemini' }]).map((p) => (
                 <option key={p.id} value={p.id}>
@@ -286,26 +286,26 @@ export function SystemLlmSettingsPanel({ onClose = null }) {
                 </option>
               ))}
             </select>
-            <p className="mt-1 text-[10px] text-slate-500">
+            <p className="mt-1 text-[10px] text-[#625644]">
               Only providers genuinely integrated in the backend are listed.
             </p>
           </div>
 
           <div>
-            <label className="block text-xs font-medium text-slate-300">
+            <label className="block text-xs font-medium text-[#2D261E]">
               Model &amp; Fallback Chain
             </label>
-            <div className="mt-1.5 rounded-xl border border-slate-800/80 bg-[#090d1b]/70 px-3.5 py-2.5 text-xs text-slate-300">
+            <div className="mt-1.5 rounded-xl border border-[#D4BE9D] bg-[#FAEFDD]/70 px-3.5 py-2.5 text-xs text-[#2D261E]">
               {llm.backendModel}
               {llm.fallbackModels?.length > 0 && (
-                <span className="text-slate-500"> → {llm.fallbackModels.join(' → ')}</span>
+                <span className="text-[#625644]"> → {llm.fallbackModels.join(' → ')}</span>
               )}
             </div>
           </div>
         </div>
 
         <div>
-          <label htmlFor="custom-gemini-key" className="block text-xs font-medium text-slate-300">
+          <label htmlFor="custom-gemini-key" className="block text-xs font-medium text-[#2D261E]">
             Custom Gemini API Key
           </label>
           <div className="relative mt-1.5">
@@ -325,31 +325,31 @@ export function SystemLlmSettingsPanel({ onClose = null }) {
                   ? 'Custom key configured (hidden). Enter a new key to replace it...'
                   : 'Paste your Google AI Studio Gemini API key...'
               }
-              className="w-full rounded-xl border border-slate-800 bg-[#090d1b] py-2.5 pl-3.5 pr-10 text-xs text-slate-100 placeholder-slate-500 focus:border-violet-500/60 focus:outline-none disabled:opacity-60"
+              className="w-full rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] py-2.5 pl-3.5 pr-10 text-xs text-[#171411] placeholder-[#8C7A62] focus:border-violet-500/60 focus:outline-none disabled:opacity-60"
             />
             <button
               type="button"
               onClick={() => setShowKey((prev) => !prev)}
               aria-label={showKey ? 'Hide API key' : 'Show API key'}
               title={showKey ? 'Hide API key' : 'Show API key'}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1 text-slate-400 hover:text-white"
+              className="absolute right-2.5 top-1/2 -translate-y-1/2 rounded-lg p-1 text-[#625644] hover:text-[#171411]"
             >
               {showKey ? <FiEyeOff className="h-4 w-4" /> : <FiEye className="h-4 w-4" />}
             </button>
           </div>
-          <p className="mt-1 text-[11px] text-slate-500">
+          <p className="mt-1 text-[11px] text-[#625644]">
             Encrypted at rest on the server and never stored in browser storage or returned in API
             responses. Testing a key does not save it automatically.
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-slate-800 pt-4">
+        <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-[#D4BE9D] pt-4">
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               onClick={handleTestConnection}
               disabled={!canTestConnection || isTesting || isSaving || isRemoving}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-blue-500/40 bg-blue-500/15 px-3.5 py-2 text-xs font-medium text-blue-200 transition hover:bg-blue-500/25 disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-blue-500/40 bg-blue-500/15 px-3.5 py-2 text-xs font-medium text-blue-800 transition hover:bg-blue-500/25 disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isTesting ? (
                 <FiLoader className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -370,7 +370,7 @@ export function SystemLlmSettingsPanel({ onClose = null }) {
                 type="button"
                 onClick={handleRemoveCustomKey}
                 disabled={isRemoving || isSaving || isTesting}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/35 bg-rose-500/10 px-3.5 py-2 text-xs font-medium text-rose-200 transition hover:bg-rose-500/20 disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-rose-500/35 bg-rose-500/10 px-3.5 py-2 text-xs font-medium text-rose-800 transition hover:bg-rose-500/20 disabled:opacity-50"
               >
                 {isRemoving ? (
                   <FiLoader className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
@@ -388,7 +388,7 @@ export function SystemLlmSettingsPanel({ onClose = null }) {
                 type="button"
                 onClick={onClose}
                 disabled={isSaving || isRemoving}
-                className="rounded-xl border border-slate-700 bg-[#121933] px-4 py-2 text-xs font-medium text-slate-200 hover:bg-slate-800 disabled:opacity-50"
+                className="rounded-xl border border-[#C8AF8A] bg-[#FAEFDD] px-4 py-2 text-xs font-medium text-[#171411] hover:bg-[#E7D4B5] disabled:opacity-50"
               >
                 Close
               </button>

@@ -37,26 +37,26 @@ const ALLOWED_SHEET_EXTENSIONS = new Set(['.pdf', '.png', '.jpg', '.jpeg', '.web
 const SESSION_STATUS_BADGE = {
   processing: {
     label: 'Processing',
-    cls: 'border-blue-500/30 bg-blue-500/10 text-blue-300',
+    cls: 'border-blue-500/30 bg-blue-500/10 text-blue-800',
   },
   completed: {
     label: 'Completed',
-    cls: 'border-teal-500/30 bg-teal-500/10 text-teal-300',
+    cls: 'border-teal-500/30 bg-teal-500/10 text-teal-800',
   },
   failed: {
     label: 'Failed',
-    cls: 'border-rose-500/30 bg-rose-500/10 text-rose-300',
+    cls: 'border-rose-500/30 bg-rose-500/10 text-rose-800',
   },
 };
 
 const QUESTION_EVAL_BADGE = {
-  answered: { label: 'Answered', cls: 'border-teal-500/30 bg-teal-500/10 text-teal-300' },
-  partial: { label: 'Partial Credit', cls: 'border-blue-500/30 bg-blue-500/10 text-blue-300' },
-  incorrect: { label: 'Incorrect', cls: 'border-rose-500/30 bg-rose-500/10 text-rose-300' },
-  missing: { label: 'Not Attempted', cls: 'border-amber-500/30 bg-amber-500/10 text-amber-300' },
+  answered: { label: 'Answered', cls: 'border-teal-500/30 bg-teal-500/10 text-teal-800' },
+  partial: { label: 'Partial Credit', cls: 'border-blue-500/30 bg-blue-500/10 text-blue-800' },
+  incorrect: { label: 'Incorrect', cls: 'border-rose-500/30 bg-rose-500/10 text-rose-800' },
+  missing: { label: 'Not Attempted', cls: 'border-amber-500/30 bg-amber-500/10 text-amber-800' },
   unreadable: {
     label: 'Unreadable Handwriting',
-    cls: 'border-amber-500/40 bg-amber-500/15 text-amber-200',
+    cls: 'border-amber-500/40 bg-amber-500/15 text-amber-900',
   },
 };
 
@@ -345,10 +345,10 @@ export function AnswerPaperAnalyzer() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <section className="flex flex-col gap-4 rounded-2xl border border-slate-800/90 bg-[#0d1224] p-5 sm:flex-row sm:items-center sm:justify-between">
+      <section className="flex flex-col gap-4 rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-xl font-semibold tracking-tight text-white">Answer Paper Analyzer</h2>
-          <p className="mt-1 text-sm text-slate-400">
+          <h2 className="text-xl font-semibold tracking-tight text-[#171411]">Answer Paper Analyzer</h2>
+          <p className="mt-1 text-sm text-[#625644]">
             Upload a question paper PDF and handwritten answer sheets (PDF or images) for
             multimodal transcription, partial-mark rubric grading, and actionable feedback.
           </p>
@@ -372,17 +372,17 @@ export function AnswerPaperAnalyzer() {
         <div className="grid gap-5 lg:grid-cols-12 items-start">
           <form
             onSubmit={handleSubmitAnalysis}
-            className="lg:col-span-7 rounded-2xl border border-slate-800/90 bg-[#0d1224] p-5 space-y-4"
+            className="lg:col-span-7 rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-5 space-y-4"
           >
             <div>
-              <h3 className="text-sm font-semibold text-white">New Answer Paper Evaluation</h3>
-              <p className="mt-0.5 text-xs text-slate-400">
+              <h3 className="text-sm font-semibold text-[#171411]">New Answer Paper Evaluation</h3>
+              <p className="mt-0.5 text-xs text-[#625644]">
                 Files uploaded here are processed separately from your Document Analysis library.
               </p>
             </div>
 
             <div>
-              <label htmlFor="eval-title" className="block text-xs font-medium text-slate-300">
+              <label htmlFor="eval-title" className="block text-xs font-medium text-[#2D261E]">
                 Evaluation Title (optional)
               </label>
               <input
@@ -393,13 +393,13 @@ export function AnswerPaperAnalyzer() {
                 disabled={isSubmitting}
                 maxLength={200}
                 placeholder="e.g., Operating Systems Midterm Exam"
-                className="mt-1.5 w-full rounded-xl border border-slate-800 bg-[#090d1b] px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:border-violet-500/60 focus:outline-none disabled:opacity-60"
+                className="mt-1.5 w-full rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] px-3 py-2 text-xs text-[#171411] placeholder-[#8C7A62] focus:border-violet-500/60 focus:outline-none disabled:opacity-60"
               />
             </div>
 
             {/* Question Paper Upload */}
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-slate-300">
+              <label className="block text-xs font-medium text-[#2D261E]">
                 1. Question Paper (PDF, max 20 MB)
               </label>
               <input
@@ -413,25 +413,25 @@ export function AnswerPaperAnalyzer() {
               {!questionPaperFile ? (
                 <label
                   htmlFor="question-paper-input"
-                  className="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-slate-700 bg-[#090d1b] p-5 text-center transition hover:border-violet-500/60 hover:bg-[#0c1226]"
+                  className="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[#C8AF8A] bg-[#FAEFDD] p-5 text-center transition hover:border-violet-500/60 hover:bg-[#F8EBD5]"
                 >
-                  <FiFileText className="h-6 w-6 text-violet-400" aria-hidden="true" />
-                  <span className="mt-2 text-xs font-medium text-slate-200">
+                  <FiFileText className="h-6 w-6 text-violet-700" aria-hidden="true" />
+                  <span className="mt-2 text-xs font-medium text-[#171411]">
                     Click to select Question Paper PDF
                   </span>
-                  <span className="mt-0.5 text-[11px] text-slate-500">
+                  <span className="mt-0.5 text-[11px] text-[#625644]">
                     Questions and maximum marks will be extracted automatically
                   </span>
                 </label>
               ) : (
                 <div className="flex items-center justify-between gap-3 rounded-xl border border-violet-500/35 bg-violet-500/10 px-3.5 py-2.5">
                   <div className="flex items-center gap-2.5 min-w-0">
-                    <FiFileText className="h-4 w-4 shrink-0 text-violet-300" aria-hidden="true" />
+                    <FiFileText className="h-4 w-4 shrink-0 text-violet-800" aria-hidden="true" />
                     <div className="min-w-0">
-                      <p className="truncate text-xs font-medium text-white">
+                      <p className="truncate text-xs font-medium text-[#171411]">
                         {questionPaperFile.name}
                       </p>
-                      <p className="text-[11px] text-slate-300">
+                      <p className="text-[11px] text-[#2D261E]">
                         {formatFileSize(questionPaperFile.size)} • Question Paper PDF
                       </p>
                     </div>
@@ -444,7 +444,7 @@ export function AnswerPaperAnalyzer() {
                     }}
                     disabled={isSubmitting}
                     aria-label="Remove question paper"
-                    className="rounded-lg p-1 text-slate-300 hover:bg-slate-800 hover:text-rose-300"
+                    className="rounded-lg p-1 text-[#2D261E] hover:bg-[#E7D4B5] hover:text-rose-800"
                   >
                     <FiX className="h-4 w-4" />
                   </button>
@@ -454,7 +454,7 @@ export function AnswerPaperAnalyzer() {
 
             {/* Handwritten Answer Sheets Upload */}
             <div className="space-y-1.5">
-              <label className="block text-xs font-medium text-slate-300">
+              <label className="block text-xs font-medium text-[#2D261E]">
                 2. Handwritten Answer Sheets (1–10 files: PDF, PNG, JPEG, or WEBP)
               </label>
               <input
@@ -468,13 +468,13 @@ export function AnswerPaperAnalyzer() {
               />
               <label
                 htmlFor="answer-sheets-input"
-                className="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-slate-700 bg-[#090d1b] p-5 text-center transition hover:border-teal-500/60 hover:bg-[#0c1226]"
+                className="flex cursor-pointer flex-col items-center justify-center rounded-xl border border-dashed border-[#C8AF8A] bg-[#FAEFDD] p-5 text-center transition hover:border-teal-500/60 hover:bg-[#F8EBD5]"
               >
-                <FiUploadCloud className="h-6 w-6 text-teal-400" aria-hidden="true" />
-                <span className="mt-2 text-xs font-medium text-slate-200">
+                <FiUploadCloud className="h-6 w-6 text-teal-700" aria-hidden="true" />
+                <span className="mt-2 text-xs font-medium text-[#171411]">
                   Click to add handwritten answer sheet PDFs or photos
                 </span>
-                <span className="mt-0.5 text-[11px] text-slate-500">
+                <span className="mt-0.5 text-[11px] text-[#625644]">
                   Supports scanned multi-page PDFs and clear images (.png, .jpg, .webp)
                 </span>
               </label>
@@ -486,16 +486,16 @@ export function AnswerPaperAnalyzer() {
                     return (
                       <li
                         key={`${file.name}-${idx}`}
-                        className="flex items-center justify-between gap-2 rounded-xl border border-slate-800 bg-[#090d1b] px-3 py-2 text-xs"
+                        className="flex items-center justify-between gap-2 rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] px-3 py-2 text-xs"
                       >
                         <div className="flex items-center gap-2 min-w-0">
                           {isPdf ? (
-                            <FiFileText className="h-4 w-4 shrink-0 text-blue-400" />
+                            <FiFileText className="h-4 w-4 shrink-0 text-blue-700" />
                           ) : (
-                            <FiImage className="h-4 w-4 shrink-0 text-teal-400" />
+                            <FiImage className="h-4 w-4 shrink-0 text-teal-700" />
                           )}
-                          <span className="truncate font-medium text-slate-200">{file.name}</span>
-                          <span className="shrink-0 text-[11px] text-slate-500">
+                          <span className="truncate font-medium text-[#171411]">{file.name}</span>
+                          <span className="shrink-0 text-[11px] text-[#625644]">
                             {formatFileSize(file.size)}
                           </span>
                         </div>
@@ -504,7 +504,7 @@ export function AnswerPaperAnalyzer() {
                           onClick={() => handleRemoveSheet(idx)}
                           disabled={isSubmitting}
                           aria-label={`Remove ${file.name}`}
-                          className="rounded-lg p-1 text-slate-400 hover:text-rose-300"
+                          className="rounded-lg p-1 text-[#625644] hover:text-rose-800"
                         >
                           <FiX className="h-3.5 w-3.5" />
                         </button>
@@ -517,11 +517,11 @@ export function AnswerPaperAnalyzer() {
 
             {isSubmitting && uploadProgress > 0 && (
               <div className="space-y-1">
-                <div className="flex items-center justify-between text-[11px] text-slate-300">
+                <div className="flex items-center justify-between text-[11px] text-[#2D261E]">
                   <span>Uploading files...</span>
                   <span>{uploadProgress}%</span>
                 </div>
-                <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+                <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#E5D3B3]">
                   <div
                     className="h-full bg-violet-500 transition-all"
                     style={{ width: `${uploadProgress}%` }}
@@ -530,8 +530,8 @@ export function AnswerPaperAnalyzer() {
               </div>
             )}
 
-            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80 pt-3">
-              <span className="text-[11px] text-slate-400">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#D4BE9D] pt-3">
+              <span className="text-[11px] text-[#625644]">
                 {answerSheetFiles.length} answer sheet(s) staged
               </span>
               <button
@@ -555,21 +555,21 @@ export function AnswerPaperAnalyzer() {
           </form>
 
           {/* Saved Answer Paper Reports List */}
-          <div className="lg:col-span-5 rounded-2xl border border-slate-800/90 bg-[#0d1224] p-4 space-y-3">
+          <div className="lg:col-span-5 rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-4 space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-white">Evaluation Reports</h3>
-              <span className="text-[11px] text-slate-400">{sessions.length} saved</span>
+              <h3 className="text-sm font-semibold text-[#171411]">Evaluation Reports</h3>
+              <span className="text-[11px] text-[#625644]">{sessions.length} saved</span>
             </div>
 
             {isLoadingList ? (
               <LoadingSpinner label="Loading reports..." />
             ) : sessions.length === 0 ? (
-              <div className="rounded-xl border border-slate-800 bg-[#090d1b] p-5 text-center text-xs text-slate-400">
+              <div className="rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] p-5 text-center text-xs text-[#625644]">
                 No answer paper evaluations yet. Upload a question paper and handwritten sheets to
                 begin.
               </div>
             ) : (
-              <div className="max-h-96 overflow-y-auto divide-y divide-slate-800/70 rounded-xl border border-slate-800 bg-[#090d1b]">
+              <div className="max-h-96 overflow-y-auto divide-y divide-[#D4BE9D]/75 rounded-xl border border-[#D4BE9D] bg-[#FAEFDD]">
                 {sessions.map((s) => {
                   const isActive = activeSession?.id === s.id;
                   const badge = SESSION_STATUS_BADGE[s.status] || SESSION_STATUS_BADGE.processing;
@@ -577,7 +577,7 @@ export function AnswerPaperAnalyzer() {
                     <div
                       key={s.id}
                       className={`flex items-center justify-between gap-2 p-3 transition ${
-                        isActive ? 'bg-violet-600/15' : 'hover:bg-slate-800/35'
+                        isActive ? 'bg-violet-600/15' : 'hover:bg-[#EBD9BA]/60'
                       }`}
                     >
                       <button
@@ -586,7 +586,7 @@ export function AnswerPaperAnalyzer() {
                         className="min-w-0 flex-1 text-left"
                       >
                         <div className="flex items-center justify-between gap-2">
-                          <p className="truncate text-xs font-semibold text-white">{s.title}</p>
+                          <p className="truncate text-xs font-semibold text-[#171411]">{s.title}</p>
                           <span
                             className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-medium ${badge.cls}`}
                           >
@@ -595,7 +595,7 @@ export function AnswerPaperAnalyzer() {
                               : badge.label}
                           </span>
                         </div>
-                        <p className="mt-1 text-[11px] text-slate-400">
+                        <p className="mt-1 text-[11px] text-[#625644]">
                           {s.status === 'completed'
                             ? `${s.evaluation?.totalMarksAwarded ?? 0}/${
                                 s.evaluation?.totalMaxMarks ?? 0
@@ -609,7 +609,7 @@ export function AnswerPaperAnalyzer() {
                         onClick={() => setDeleteTarget(s)}
                         disabled={s.status === 'processing'}
                         aria-label={`Delete ${s.title}`}
-                        className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-500/10 hover:text-rose-300 disabled:opacity-40"
+                        className="rounded-lg p-1.5 text-[#625644] hover:bg-rose-500/10 hover:text-rose-800 disabled:opacity-40"
                       >
                         <FiTrash2 className="h-3.5 w-3.5" />
                       </button>
@@ -626,48 +626,48 @@ export function AnswerPaperAnalyzer() {
       {isLoadingSession ? (
         <LoadingSpinner label="Loading answer paper evaluation report..." />
       ) : !activeSession ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-slate-800/90 bg-[#0d1224] p-12 text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-violet-500/25 bg-violet-500/10 text-violet-300">
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-12 text-center">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-violet-500/25 bg-violet-500/10 text-violet-800">
             <FiEdit3 className="h-6 w-6" aria-hidden="true" />
           </div>
-          <h3 className="mt-4 text-base font-semibold text-white">No Evaluation Report Selected</h3>
-          <p className="mt-1 max-w-md text-xs text-slate-400">
+          <h3 className="mt-4 text-base font-semibold text-[#171411]">No Evaluation Report Selected</h3>
+          <p className="mt-1 max-w-md text-xs text-[#625644]">
             Upload a question paper PDF and handwritten answer sheet files above, or open a
             previous report from the right panel.
           </p>
         </div>
       ) : activeSession.status === 'processing' ? (
-        <section className="rounded-2xl border border-blue-500/30 bg-[#0d1224] p-8 text-center space-y-3">
-          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-blue-500/30 bg-blue-500/10 text-blue-300">
+        <section className="rounded-2xl border border-blue-500/30 bg-[#F8EBD5] p-8 text-center space-y-3">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-blue-500/30 bg-blue-500/10 text-blue-800">
             <FiLoader className="h-6 w-6 animate-spin" aria-hidden="true" />
           </div>
-          <h3 className="text-base font-semibold text-white">
+          <h3 className="text-base font-semibold text-[#171411]">
             Evaluating &ldquo;{activeSession.title}&rdquo;
           </h3>
-          <p className="mx-auto max-w-lg text-xs leading-relaxed text-slate-400">
+          <p className="mx-auto max-w-lg text-xs leading-relaxed text-[#625644]">
             KNOWORA is extracting questions and maximum marks from{' '}
-            <span className="text-slate-200">{activeSession.questionPaper?.originalFilename}</span>{' '}
+            <span className="text-[#171411]">{activeSession.questionPaper?.originalFilename}</span>{' '}
             and transcribing {activeSession.answerSheets?.length || 0} handwritten answer sheet(s)
             with multimodal vision. This page updates automatically.
           </p>
         </section>
       ) : activeSession.status === 'failed' ? (
-        <section className="rounded-2xl border border-rose-500/35 bg-[#0d1224] p-6 space-y-4">
+        <section className="rounded-2xl border border-rose-500/35 bg-[#F8EBD5] p-6 space-y-4">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
             <div className="flex items-start gap-3">
-              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-400">
+              <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-700">
                 <FiAlertCircle className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <h3 className="text-base font-semibold text-white">
+                <h3 className="text-base font-semibold text-[#171411]">
                   Evaluation Failed: {activeSession.title}
                 </h3>
-                <p className="mt-1 text-xs text-rose-200">
+                <p className="mt-1 text-xs text-rose-800">
                   {activeSession.error?.message ||
                     'Answer paper evaluation failed. Please retry or check your uploaded files.'}
                 </p>
                 {activeSession.error?.stage && (
-                  <p className="mt-1 text-[11px] text-slate-400">
+                  <p className="mt-1 text-[11px] text-[#625644]">
                     Stage: {activeSession.error.stage}
                   </p>
                 )}
@@ -687,7 +687,7 @@ export function AnswerPaperAnalyzer() {
               <button
                 type="button"
                 onClick={() => setDeleteTarget(activeSession)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-800 bg-[#090d1b] px-3 py-2 text-xs font-medium text-slate-300 hover:border-rose-500/40 hover:text-rose-200"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] px-3 py-2 text-xs font-medium text-[#2D261E] hover:border-rose-500/40 hover:text-rose-900"
               >
                 <FiTrash2 className="h-3.5 w-3.5" />
                 <span>Delete</span>
@@ -698,33 +698,33 @@ export function AnswerPaperAnalyzer() {
       ) : (
         <section className="space-y-5">
           {/* Completed Report Header */}
-          <div className="rounded-2xl border border-slate-800/90 bg-[#0d1224] p-5 sm:p-6 space-y-4">
+          <div className="rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-5 sm:p-6 space-y-4">
             <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-500/35 bg-teal-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-teal-300">
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-teal-500/35 bg-teal-500/10 px-2.5 py-0.5 text-[11px] font-semibold text-teal-800">
                     <FiAward className="h-3.5 w-3.5" aria-hidden="true" />
                     <span>
                       Total: {ev.totalMarksAwarded ?? 0} / {ev.totalMaxMarks ?? 0} marks (
                       {ev.percentage ?? 0}%)
                     </span>
                   </span>
-                  <span className="inline-flex items-center gap-1 rounded-full border border-violet-500/25 bg-violet-500/10 px-2.5 py-0.5 text-[11px] font-medium text-violet-300">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-violet-500/25 bg-violet-500/10 px-2.5 py-0.5 text-[11px] font-medium text-violet-800">
                     <FiCpu className="h-3 w-3" aria-hidden="true" />
                     <span>{ev.modelUsed || 'Gemini Vision'}</span>
                   </span>
-                  <span className="text-[11px] text-slate-400">
+                  <span className="text-[11px] text-[#625644]">
                     Evaluated {formatDateTime(activeSession.evaluatedAt || activeSession.updatedAt)}
                   </span>
                 </div>
-                <h3 className="mt-2 text-lg font-semibold text-white">{activeSession.title}</h3>
-                <p className="mt-1 text-xs text-slate-400">
+                <h3 className="mt-2 text-lg font-semibold text-[#171411]">{activeSession.title}</h3>
+                <p className="mt-1 text-xs text-[#625644]">
                   Question paper:{' '}
-                  <span className="text-slate-200">
+                  <span className="text-[#171411]">
                     {activeSession.questionPaper?.originalFilename}
                   </span>{' '}
                   • Sheets:{' '}
-                  <span className="text-slate-200">
+                  <span className="text-[#171411]">
                     {(activeSession.answerSheets || []).map((s) => s.originalFilename).join(', ')}
                   </span>
                 </p>
@@ -735,7 +735,7 @@ export function AnswerPaperAnalyzer() {
                   type="button"
                   onClick={() => handleExport('markdown')}
                   disabled={Boolean(exportingFormat)}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-[#121933] px-3 py-2 text-xs font-medium text-slate-200 transition hover:border-teal-500/40 hover:text-white disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#C8AF8A] bg-[#FAEFDD] px-3 py-2 text-xs font-medium text-[#171411] transition hover:border-teal-500/40 hover:text-[#171411] disabled:opacity-50"
                 >
                   <FiDownload className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{exportingFormat === 'markdown' ? 'Exporting...' : 'Export .md'}</span>
@@ -744,7 +744,7 @@ export function AnswerPaperAnalyzer() {
                   type="button"
                   onClick={() => handleExport('json')}
                   disabled={Boolean(exportingFormat)}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-[#121933] px-3 py-2 text-xs font-medium text-slate-200 transition hover:border-teal-500/40 hover:text-white disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#C8AF8A] bg-[#FAEFDD] px-3 py-2 text-xs font-medium text-[#171411] transition hover:border-teal-500/40 hover:text-[#171411] disabled:opacity-50"
                 >
                   <FiDownload className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>{exportingFormat === 'json' ? 'Exporting...' : 'Export .json'}</span>
@@ -753,7 +753,7 @@ export function AnswerPaperAnalyzer() {
                   type="button"
                   onClick={handleReevaluate}
                   disabled={isReevaluating}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-[#121933] px-3 py-2 text-xs font-medium text-slate-200 hover:border-violet-500/40 disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#C8AF8A] bg-[#FAEFDD] px-3 py-2 text-xs font-medium text-[#171411] hover:border-violet-500/40 disabled:opacity-50"
                 >
                   <FiRefreshCw className={`h-3.5 w-3.5 ${isReevaluating ? 'animate-spin' : ''}`} />
                   <span>Re-evaluate</span>
@@ -761,7 +761,7 @@ export function AnswerPaperAnalyzer() {
                 <button
                   type="button"
                   onClick={() => setDeleteTarget(activeSession)}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-800 bg-[#090d1b] px-3 py-2 text-xs font-medium text-slate-300 hover:border-rose-500/40 hover:text-rose-200"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] px-3 py-2 text-xs font-medium text-[#2D261E] hover:border-rose-500/40 hover:text-rose-900"
                 >
                   <FiTrash2 className="h-3.5 w-3.5" />
                   <span>Delete</span>
@@ -771,9 +771,9 @@ export function AnswerPaperAnalyzer() {
 
             {/* Score Progress Bar */}
             <div className="space-y-1.5">
-              <div className="h-2.5 w-full overflow-hidden rounded-full bg-slate-800">
+              <div className="h-2.5 w-full overflow-hidden rounded-full bg-[#E5D3B3]">
                 <div
-                  className="h-full bg-gradient-to-r from-violet-500 to-teal-400 transition-all duration-300"
+                  className="h-full bg-gradient-to-r from-violet-600 to-teal-500 transition-all duration-300"
                   style={{ width: `${Math.min(100, Math.max(0, ev.percentage ?? 0))}%` }}
                 />
               </div>
@@ -781,12 +781,12 @@ export function AnswerPaperAnalyzer() {
 
             {/* Warnings & Unreadable Handwriting Notes */}
             {(ev.warnings?.length > 0 || ev.unreadableNotes?.length > 0) && (
-              <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5 text-xs text-amber-200 space-y-1.5">
+              <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5 text-xs text-amber-900 space-y-1.5">
                 <div className="flex items-center gap-2 font-semibold">
-                  <FiAlertTriangle className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
+                  <FiAlertTriangle className="h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
                   <span>Evaluation Notices &amp; Handwriting Readability</span>
                 </div>
-                <ul className="list-disc space-y-1 pl-5 text-amber-100/90">
+                <ul className="list-disc space-y-1 pl-5 text-amber-900/90">
                   {[...(ev.warnings || []), ...(ev.unreadableNotes || [])].map((note, idx) => (
                     <li key={idx}>{note}</li>
                   ))}
@@ -796,31 +796,31 @@ export function AnswerPaperAnalyzer() {
 
             {/* Overall Examiner Summary */}
             {ev.overallSummary && (
-              <div className="rounded-xl border border-slate-800 bg-[#090d1b] p-4">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-violet-300">
+              <div className="rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] p-4">
+                <p className="text-[11px] font-semibold uppercase tracking-wider text-violet-800">
                   Overall Examiner Summary
                 </p>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-200">{ev.overallSummary}</p>
+                <p className="mt-1.5 text-xs leading-relaxed text-[#171411]">{ev.overallSummary}</p>
               </div>
             )}
 
             {/* Collapsible Extracted Question Paper Reference */}
             {activeSession.questionPaper?.questions?.length > 0 && (
-              <details className="rounded-xl border border-slate-800 bg-[#090d1b] px-4 py-3 text-xs">
-                <summary className="cursor-pointer select-none font-medium text-slate-300 hover:text-white">
+              <details className="rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] px-4 py-3 text-xs">
+                <summary className="cursor-pointer select-none font-medium text-[#2D261E] hover:text-[#171411]">
                   Extracted Question Paper ({activeSession.questionPaper.questions.length}{' '}
                   questions • {activeSession.questionPaper.extractionSource} extraction)
                 </summary>
-                <div className="mt-3 divide-y divide-slate-800 border-t border-slate-800 pt-2">
+                <div className="mt-3 divide-y divide-[#D4BE9D] border-t border-[#D4BE9D] pt-2">
                   {activeSession.questionPaper.questions.map((q) => (
                     <div key={q.questionNumber} className="py-2 flex items-start justify-between gap-4">
                       <div>
-                        <span className="font-semibold text-violet-300 mr-2">
+                        <span className="font-semibold text-violet-800 mr-2">
                           Q{q.questionNumber}.
                         </span>
-                        <span className="text-slate-200">{q.questionText}</span>
+                        <span className="text-[#171411]">{q.questionText}</span>
                       </div>
-                      <span className="shrink-0 rounded border border-slate-700 bg-slate-800/70 px-2 py-0.5 text-[11px] text-slate-300">
+                      <span className="shrink-0 rounded border border-[#C8AF8A] bg-[#E5D3B3] px-2 py-0.5 text-[11px] text-[#2D261E]">
                         {q.maxMarks} marks
                       </span>
                     </div>
@@ -832,18 +832,18 @@ export function AnswerPaperAnalyzer() {
 
           {/* Question-Wise Evaluations */}
           <div className="space-y-4">
-            <h4 className="text-sm font-semibold text-white">Question-Wise Evaluation &amp; Rubric</h4>
+            <h4 className="text-sm font-semibold text-[#171411]">Question-Wise Evaluation &amp; Rubric</h4>
             {(ev.questionEvaluations || []).map((q) => {
               const statusBadge =
                 QUESTION_EVAL_BADGE[q.status] || QUESTION_EVAL_BADGE.partial;
               return (
                 <article
                   key={q.questionNumber}
-                  className="rounded-2xl border border-slate-800/90 bg-[#0d1224] p-5 space-y-4"
+                  className="rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-5 space-y-4"
                 >
-                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-3">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D4BE9D] pb-3">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-xs font-semibold text-violet-300">
+                      <span className="text-xs font-semibold text-violet-800">
                         Question {q.questionNumber}
                       </span>
                       <span
@@ -851,12 +851,12 @@ export function AnswerPaperAnalyzer() {
                       >
                         {statusBadge.label}
                       </span>
-                      <span className="rounded-md border border-slate-800 bg-[#090d1b] px-2 py-0.5 text-[10px] text-slate-400">
+                      <span className="rounded-md border border-[#D4BE9D] bg-[#FAEFDD] px-2 py-0.5 text-[10px] text-[#625644]">
                         Confidence: {q.confidence || 'medium'}
                       </span>
                     </div>
 
-                    <span className="inline-flex items-center gap-1 rounded-full border border-teal-500/30 bg-teal-500/10 px-2.5 py-0.5 text-xs font-semibold text-teal-300">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-teal-500/30 bg-teal-500/10 px-2.5 py-0.5 text-xs font-semibold text-teal-800">
                       <FiCheckCircle className="h-3 w-3" aria-hidden="true" />
                       <span>
                         {q.marksAwarded} / {q.maxMarks} marks
@@ -864,14 +864,14 @@ export function AnswerPaperAnalyzer() {
                     </span>
                   </div>
 
-                  <p className="text-sm font-medium text-white">{q.questionText}</p>
+                  <p className="text-sm font-medium text-[#171411]">{q.questionText}</p>
 
                   {/* Transcribed Student Answer */}
-                  <div className="rounded-xl border border-slate-800 bg-[#090d1b] p-3.5">
-                    <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                  <div className="rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] p-3.5">
+                    <p className="text-[11px] font-semibold uppercase tracking-wider text-[#625644]">
                       Transcribed Handwritten Response
                     </p>
-                    <p className="mt-1.5 whitespace-pre-line text-xs leading-relaxed text-slate-200">
+                    <p className="mt-1.5 whitespace-pre-line text-xs leading-relaxed text-[#171411]">
                       {q.transcribedAnswer ||
                         (q.status === 'missing'
                           ? 'No response found in the submitted answer sheets.'
@@ -881,23 +881,23 @@ export function AnswerPaperAnalyzer() {
 
                   {/* Rubric & Feedback */}
                   <div className="grid gap-3 md:grid-cols-2">
-                    <div className="rounded-xl border border-slate-800 bg-[#090d1b] p-3.5">
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-violet-300">
+                    <div className="rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] p-3.5">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-violet-800">
                         Rubric &amp; Marking Feedback
                       </p>
                       {q.rubricSummary && (
-                        <p className="mt-1 text-[11px] font-medium text-slate-300">
+                        <p className="mt-1 text-[11px] font-medium text-[#2D261E]">
                           {q.rubricSummary}
                         </p>
                       )}
-                      <p className="mt-1.5 text-xs leading-relaxed text-slate-200">{q.feedback}</p>
+                      <p className="mt-1.5 text-xs leading-relaxed text-[#171411]">{q.feedback}</p>
                     </div>
 
                     <div className="rounded-xl border border-teal-500/20 bg-teal-500/5 p-3.5">
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-teal-300">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-teal-800">
                         Model Answer
                       </p>
-                      <p className="mt-1.5 whitespace-pre-line text-xs leading-relaxed text-slate-200">
+                      <p className="mt-1.5 whitespace-pre-line text-xs leading-relaxed text-[#171411]">
                         {q.modelAnswer || 'No model answer generated.'}
                       </p>
                     </div>
@@ -909,9 +909,9 @@ export function AnswerPaperAnalyzer() {
                     q.corrections?.length > 0) && (
                     <div className="grid gap-3 sm:grid-cols-3">
                       {q.strengths?.length > 0 && (
-                        <div className="rounded-xl border border-teal-500/20 bg-[#090d1b] p-3">
-                          <p className="text-[11px] font-semibold text-teal-300">Strengths</p>
-                          <ul className="mt-1.5 list-disc space-y-1 pl-4 text-xs text-slate-300">
+                        <div className="rounded-xl border border-teal-500/20 bg-[#FAEFDD] p-3">
+                          <p className="text-[11px] font-semibold text-teal-800">Strengths</p>
+                          <ul className="mt-1.5 list-disc space-y-1 pl-4 text-xs text-[#2D261E]">
                             {q.strengths.map((item, idx) => (
                               <li key={idx}>{item}</li>
                             ))}
@@ -919,9 +919,9 @@ export function AnswerPaperAnalyzer() {
                         </div>
                       )}
                       {q.missingPoints?.length > 0 && (
-                        <div className="rounded-xl border border-amber-500/20 bg-[#090d1b] p-3">
-                          <p className="text-[11px] font-semibold text-amber-300">Missing Points</p>
-                          <ul className="mt-1.5 list-disc space-y-1 pl-4 text-xs text-slate-300">
+                        <div className="rounded-xl border border-amber-500/20 bg-[#FAEFDD] p-3">
+                          <p className="text-[11px] font-semibold text-amber-800">Missing Points</p>
+                          <ul className="mt-1.5 list-disc space-y-1 pl-4 text-xs text-[#2D261E]">
                             {q.missingPoints.map((item, idx) => (
                               <li key={idx}>{item}</li>
                             ))}
@@ -929,9 +929,9 @@ export function AnswerPaperAnalyzer() {
                         </div>
                       )}
                       {q.corrections?.length > 0 && (
-                        <div className="rounded-xl border border-rose-500/20 bg-[#090d1b] p-3">
-                          <p className="text-[11px] font-semibold text-rose-300">Corrections</p>
-                          <ul className="mt-1.5 list-disc space-y-1 pl-4 text-xs text-slate-300">
+                        <div className="rounded-xl border border-rose-500/20 bg-[#FAEFDD] p-3">
+                          <p className="text-[11px] font-semibold text-rose-800">Corrections</p>
+                          <ul className="mt-1.5 list-disc space-y-1 pl-4 text-xs text-[#2D261E]">
                             {q.corrections.map((item, idx) => (
                               <li key={idx}>{item}</li>
                             ))}

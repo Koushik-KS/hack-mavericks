@@ -47,15 +47,15 @@ const QUESTION_TYPE_OPTIONS = [
 ];
 
 const DIFFICULTY_BADGE = {
-  easy: 'border-teal-500/30 bg-teal-500/10 text-teal-300',
-  medium: 'border-blue-500/30 bg-blue-500/10 text-blue-300',
-  hard: 'border-violet-500/30 bg-violet-500/10 text-violet-300',
+  easy: 'border-teal-500/30 bg-teal-500/10 text-teal-800',
+  medium: 'border-blue-500/30 bg-blue-500/10 text-blue-800',
+  hard: 'border-violet-500/30 bg-violet-500/10 text-violet-800',
 };
 
 function getScoreBadgeClasses(percentage) {
-  if (percentage >= 80) return 'border-teal-500/35 bg-teal-500/10 text-teal-300';
-  if (percentage >= 60) return 'border-blue-500/35 bg-blue-500/10 text-blue-300';
-  return 'border-amber-500/35 bg-amber-500/10 text-amber-300';
+  if (percentage >= 80) return 'border-teal-500/35 bg-teal-500/10 text-teal-800';
+  if (percentage >= 60) return 'border-blue-500/35 bg-blue-500/10 text-blue-800';
+  return 'border-amber-500/35 bg-amber-500/10 text-amber-800';
 }
 
 export function QuizPractice() {
@@ -329,10 +329,10 @@ export function QuizPractice() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <section className="flex flex-col gap-4 rounded-2xl border border-slate-800/90 bg-[#0d1224] p-5 sm:flex-row sm:items-center sm:justify-between">
+      <section className="flex flex-col gap-4 rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-xl font-semibold tracking-tight text-white">Quiz &amp; Practice</h2>
-          <p className="mt-1 text-sm text-slate-400">
+          <h2 className="text-xl font-semibold tracking-tight text-[#171411]">Quiz &amp; Practice</h2>
+          <p className="mt-1 text-sm text-[#625644]">
             Generate source-grounded MCQ and short-answer quizzes, get instant explanations, and
             identify weak topics.
           </p>
@@ -363,10 +363,10 @@ export function QuizPractice() {
               description="Pick one or more analyzed PDFs to build your practice quiz from."
             />
 
-            <div className="rounded-2xl border border-slate-800/90 bg-[#0d1224] p-4 space-y-4">
+            <div className="rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-4 space-y-4">
               <div className="flex items-center justify-between gap-2">
-                <h3 className="text-sm font-semibold text-white">2. Configure Practice Quiz</h3>
-                <span className="text-[11px] text-slate-400">
+                <h3 className="text-sm font-semibold text-[#171411]">2. Configure Practice Quiz</h3>
+                <span className="text-[11px] text-[#625644]">
                   {selectedDocIds.length} doc(s) selected
                 </span>
               </div>
@@ -374,7 +374,7 @@ export function QuizPractice() {
               <div>
                 <label
                   htmlFor="quiz-custom-title"
-                  className="block text-xs font-medium text-slate-300"
+                  className="block text-xs font-medium text-[#2D261E]"
                 >
                   Quiz Title (optional)
                 </label>
@@ -386,13 +386,13 @@ export function QuizPractice() {
                   disabled={isGenerating}
                   maxLength={150}
                   placeholder="Leave blank to auto-name from selected documents"
-                  className="mt-1.5 w-full rounded-xl border border-slate-800 bg-[#090d1b] px-3 py-2 text-xs text-slate-100 placeholder-slate-500 focus:border-violet-500/60 focus:outline-none disabled:opacity-60"
+                  className="mt-1.5 w-full rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] px-3 py-2 text-xs text-[#171411] placeholder-[#8C7A62] focus:border-violet-500/60 focus:outline-none disabled:opacity-60"
                 />
               </div>
 
               {/* Difficulty */}
               <div className="space-y-1.5">
-                <span className="block text-xs font-medium text-slate-300">Difficulty</span>
+                <span className="block text-xs font-medium text-[#2D261E]">Difficulty</span>
                 <div className="grid grid-cols-3 gap-2">
                   {DIFFICULTY_OPTIONS.map((opt) => {
                     const active = difficulty === opt.value;
@@ -404,12 +404,12 @@ export function QuizPractice() {
                         disabled={isGenerating}
                         className={`rounded-xl border px-3 py-2 text-left transition ${
                           active
-                            ? 'border-violet-500/60 bg-violet-600/20 text-white'
-                            : 'border-slate-800 bg-[#090d1b] text-slate-300 hover:border-slate-700'
+                            ? 'border-violet-500/60 bg-violet-600/20 text-[#171411]'
+                            : 'border-[#D4BE9D] bg-[#FAEFDD] text-[#2D261E] hover:border-[#C8AF8A]'
                         } disabled:opacity-50`}
                       >
                         <p className="text-xs font-semibold">{opt.label}</p>
-                        <p className="text-[10px] text-slate-400">{opt.hint}</p>
+                        <p className="text-[10px] text-[#625644]">{opt.hint}</p>
                       </button>
                     );
                   })}
@@ -419,7 +419,7 @@ export function QuizPractice() {
               {/* Question Format & Count */}
               <div className="grid gap-3 sm:grid-cols-2">
                 <div>
-                  <span className="block text-xs font-medium text-slate-300">Question Format</span>
+                  <span className="block text-xs font-medium text-[#2D261E]">Question Format</span>
                   <div className="mt-1.5 flex flex-wrap gap-1.5">
                     {QUESTION_TYPE_OPTIONS.map((opt) => (
                       <button
@@ -429,8 +429,8 @@ export function QuizPractice() {
                         disabled={isGenerating}
                         className={`rounded-lg border px-2.5 py-1.5 text-[11px] font-medium transition ${
                           questionTypes === opt.value
-                            ? 'border-violet-500/60 bg-violet-600/20 text-violet-200'
-                            : 'border-slate-800 bg-[#090d1b] text-slate-400 hover:text-slate-200'
+                            ? 'border-violet-500/60 bg-violet-600/20 text-violet-800'
+                            : 'border-[#D4BE9D] bg-[#FAEFDD] text-[#625644] hover:text-[#171411]'
                         } disabled:opacity-50`}
                       >
                         {opt.label}
@@ -442,7 +442,7 @@ export function QuizPractice() {
                 <div>
                   <label
                     htmlFor="quiz-question-count"
-                    className="block text-xs font-medium text-slate-300"
+                    className="block text-xs font-medium text-[#2D261E]"
                   >
                     Question Count ({questionCount})
                   </label>
@@ -451,7 +451,7 @@ export function QuizPractice() {
                     value={questionCount}
                     onChange={(e) => setQuestionCount(Number(e.target.value))}
                     disabled={isGenerating}
-                    className="mt-1.5 w-full rounded-xl border border-slate-800 bg-[#090d1b] px-3 py-2 text-xs text-slate-100 focus:border-violet-500/60 focus:outline-none disabled:opacity-60"
+                    className="mt-1.5 w-full rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] px-3 py-2 text-xs text-[#171411] focus:border-violet-500/60 focus:outline-none disabled:opacity-60"
                   >
                     {[3, 5, 6, 8, 10, 12, 15].map((num) => (
                       <option key={num} value={num}>
@@ -462,8 +462,8 @@ export function QuizPractice() {
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-800/80 pt-3">
-                <p className="text-xs text-slate-400">
+              <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#D4BE9D] pt-3">
+                <p className="text-xs text-[#625644]">
                   {selectedDocIds.length === 0
                     ? 'Select at least one analyzed document above.'
                     : 'Questions are generated strictly from your selected documents.'}
@@ -491,15 +491,15 @@ export function QuizPractice() {
           </div>
 
           {/* Right column: Saved Quizzes & Attempt History */}
-          <div className="lg:col-span-5 rounded-2xl border border-slate-800/90 bg-[#0d1224] p-4 space-y-3">
-            <div className="flex items-center gap-2 border-b border-slate-800 pb-3">
+          <div className="lg:col-span-5 rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-4 space-y-3">
+            <div className="flex items-center gap-2 border-b border-[#D4BE9D] pb-3">
               <button
                 type="button"
                 onClick={() => setListTab('quizzes')}
                 className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                   listTab === 'quizzes'
-                    ? 'bg-violet-600/20 text-violet-200 border border-violet-500/40'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-violet-600/20 text-violet-800 border border-violet-500/40'
+                    : 'text-[#625644] hover:text-[#171411]'
                 }`}
               >
                 Saved Quizzes ({savedQuizzes.length})
@@ -509,8 +509,8 @@ export function QuizPractice() {
                 onClick={() => setListTab('history')}
                 className={`rounded-lg px-3 py-1.5 text-xs font-medium transition ${
                   listTab === 'history'
-                    ? 'bg-violet-600/20 text-violet-200 border border-violet-500/40'
-                    : 'text-slate-400 hover:text-white'
+                    ? 'bg-violet-600/20 text-violet-800 border border-violet-500/40'
+                    : 'text-[#625644] hover:text-[#171411]'
                 }`}
               >
                 Attempt History ({attemptHistory.length})
@@ -521,18 +521,18 @@ export function QuizPractice() {
               <LoadingSpinner label="Loading quizzes..." />
             ) : listTab === 'quizzes' ? (
               savedQuizzes.length === 0 ? (
-                <div className="rounded-xl border border-slate-800 bg-[#090d1b] p-5 text-center text-xs text-slate-400">
+                <div className="rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] p-5 text-center text-xs text-[#625644]">
                   No saved quizzes yet. Generate your first quiz from analyzed documents.
                 </div>
               ) : (
-                <div className="max-h-80 overflow-y-auto divide-y divide-slate-800/70 rounded-xl border border-slate-800 bg-[#090d1b]">
+                <div className="max-h-80 overflow-y-auto divide-y divide-[#D4BE9D]/75 rounded-xl border border-[#D4BE9D] bg-[#FAEFDD]">
                   {savedQuizzes.map((q) => {
                     const isSelected = activeQuiz?.id === q.id || activeAttempt?.quizId === q.id;
                     return (
                       <div
                         key={q.id}
                         className={`flex items-center justify-between gap-2 p-3 transition ${
-                          isSelected ? 'bg-violet-600/15' : 'hover:bg-slate-800/35'
+                          isSelected ? 'bg-violet-600/15' : 'hover:bg-[#EBD9BA]/60'
                         }`}
                       >
                         <button
@@ -541,7 +541,7 @@ export function QuizPractice() {
                           className="min-w-0 flex-1 text-left"
                         >
                           <div className="flex items-center gap-2">
-                            <p className="truncate text-xs font-semibold text-white">{q.title}</p>
+                            <p className="truncate text-xs font-semibold text-[#171411]">{q.title}</p>
                             <span
                               className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] capitalize ${
                                 DIFFICULTY_BADGE[q.difficulty] || DIFFICULTY_BADGE.medium
@@ -550,7 +550,7 @@ export function QuizPractice() {
                               {q.difficulty}
                             </span>
                           </div>
-                          <p className="mt-1 text-[11px] text-slate-400">
+                          <p className="mt-1 text-[11px] text-[#625644]">
                             {q.generationMeta?.questionCount || 0} questions • {q.totalMarks} marks
                             {q.attemptCount > 0
                               ? ` • Best ${q.bestPercentage ?? 0}% (${q.attemptCount}x)`
@@ -561,7 +561,7 @@ export function QuizPractice() {
                           type="button"
                           onClick={() => setDeleteTarget(q)}
                           aria-label={`Delete ${q.title}`}
-                          className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-500/10 hover:text-rose-300"
+                          className="rounded-lg p-1.5 text-[#625644] hover:bg-rose-500/10 hover:text-rose-800"
                         >
                           <FiTrash2 className="h-3.5 w-3.5" />
                         </button>
@@ -571,11 +571,11 @@ export function QuizPractice() {
                 </div>
               )
             ) : attemptHistory.length === 0 ? (
-              <div className="rounded-xl border border-slate-800 bg-[#090d1b] p-5 text-center text-xs text-slate-400">
+              <div className="rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] p-5 text-center text-xs text-[#625644]">
                 No quiz attempts submitted yet. Complete a quiz to view detailed score reports here.
               </div>
             ) : (
-              <div className="max-h-80 overflow-y-auto divide-y divide-slate-800/70 rounded-xl border border-slate-800 bg-[#090d1b]">
+              <div className="max-h-80 overflow-y-auto divide-y divide-[#D4BE9D]/75 rounded-xl border border-[#D4BE9D] bg-[#FAEFDD]">
                 {attemptHistory.map((att) => {
                   const isSelected = activeAttempt?.id === att.id;
                   return (
@@ -584,11 +584,11 @@ export function QuizPractice() {
                       type="button"
                       onClick={() => loadAttemptReport(att.id)}
                       className={`w-full p-3 text-left transition ${
-                        isSelected ? 'bg-violet-600/15' : 'hover:bg-slate-800/35'
+                        isSelected ? 'bg-violet-600/15' : 'hover:bg-[#EBD9BA]/60'
                       }`}
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <p className="truncate text-xs font-semibold text-white">
+                        <p className="truncate text-xs font-semibold text-[#171411]">
                           {att.quizTitle}
                         </p>
                         <span
@@ -599,7 +599,7 @@ export function QuizPractice() {
                           {att.percentage}%
                         </span>
                       </div>
-                      <p className="mt-1 text-[11px] text-slate-400">
+                      <p className="mt-1 text-[11px] text-[#625644]">
                         Attempt #{att.attemptNumber} • {att.score}/{att.totalMarks} marks •{' '}
                         {formatDateTime(att.submittedAt)}
                       </p>
@@ -618,7 +618,7 @@ export function QuizPractice() {
       ) : activeAttempt ? (
         <section className="space-y-5">
           {/* Attempt Report Summary */}
-          <div className="rounded-2xl border border-slate-800/90 bg-[#0d1224] p-5 sm:p-6 space-y-4">
+          <div className="rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-5 sm:p-6 space-y-4">
             <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
@@ -637,16 +637,16 @@ export function QuizPractice() {
                   >
                     {activeAttempt.difficulty}
                   </span>
-                  <span className="text-[11px] text-slate-400">
+                  <span className="text-[11px] text-[#625644]">
                     Attempt #{activeAttempt.attemptNumber} •{' '}
                     {formatDateTime(activeAttempt.submittedAt)}
                   </span>
                 </div>
-                <h3 className="mt-2 text-lg font-semibold text-white">{activeAttempt.quizTitle}</h3>
-                <p className="mt-1 text-xs text-slate-400">
-                  Scored <span className="font-semibold text-slate-200">{activeAttempt.score}</span>{' '}
+                <h3 className="mt-2 text-lg font-semibold text-[#171411]">{activeAttempt.quizTitle}</h3>
+                <p className="mt-1 text-xs text-[#625644]">
+                  Scored <span className="font-semibold text-[#171411]">{activeAttempt.score}</span>{' '}
                   out of{' '}
-                  <span className="font-semibold text-slate-200">{activeAttempt.totalMarks}</span>{' '}
+                  <span className="font-semibold text-[#171411]">{activeAttempt.totalMarks}</span>{' '}
                   marks ({activeAttempt.correctCount} of {activeAttempt.totalQuestions} questions
                   passed).
                   {activeAttempt.evaluationModelUsed
@@ -669,8 +669,8 @@ export function QuizPractice() {
 
             {/* Prior attempts quick switcher for this quiz */}
             {quizAttempts.length > 1 && (
-              <div className="flex flex-wrap items-center gap-1.5 border-t border-slate-800/80 pt-3">
-                <span className="text-[11px] text-slate-400 mr-1">Attempts:</span>
+              <div className="flex flex-wrap items-center gap-1.5 border-t border-[#D4BE9D] pt-3">
+                <span className="text-[11px] text-[#625644] mr-1">Attempts:</span>
                 {quizAttempts.map((att) => (
                   <button
                     key={att.id}
@@ -678,8 +678,8 @@ export function QuizPractice() {
                     onClick={() => loadAttemptReport(att.id)}
                     className={`rounded-lg border px-2.5 py-1 text-[11px] transition ${
                       att.id === activeAttempt.id
-                        ? 'border-violet-500/50 bg-violet-600/20 text-violet-200'
-                        : 'border-slate-800 bg-[#090d1b] text-slate-400 hover:text-white'
+                        ? 'border-violet-500/50 bg-violet-600/20 text-violet-800'
+                        : 'border-[#D4BE9D] bg-[#FAEFDD] text-[#625644] hover:text-[#171411]'
                     }`}
                   >
                     #{att.attemptNumber} ({att.percentage}%)
@@ -690,20 +690,20 @@ export function QuizPractice() {
 
             {/* Weak Topics Alert + Topic-wise Performance */}
             {activeAttempt.weakTopics?.length > 0 && (
-              <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5 text-xs text-amber-200">
+              <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-3.5 text-xs text-amber-900">
                 <div className="flex items-center gap-2 font-semibold">
-                  <FiAlertTriangle className="h-4 w-4 shrink-0 text-amber-400" aria-hidden="true" />
+                  <FiAlertTriangle className="h-4 w-4 shrink-0 text-amber-700" aria-hidden="true" />
                   <span>Weak Topics Identified (&lt; 60%)</span>
                 </div>
-                <p className="mt-1 text-amber-100/90">
+                <p className="mt-1 text-amber-900/90">
                   Focus your revision on:{' '}
                   <span className="font-semibold">{activeAttempt.weakTopics.join(', ')}</span>. You
                   can revisit these in{' '}
-                  <Link to="/learning-path" className="underline hover:text-white">
+                  <Link to="/learning-path" className="underline hover:text-[#171411]">
                     Learning Path
                   </Link>{' '}
                   or ask targeted questions in{' '}
-                  <Link to="/ai-chat" className="underline hover:text-white">
+                  <Link to="/ai-chat" className="underline hover:text-[#171411]">
                     AI Chat
                   </Link>
                   .
@@ -713,29 +713,29 @@ export function QuizPractice() {
 
             {activeAttempt.topicPerformance?.length > 0 && (
               <div className="space-y-2.5 pt-1">
-                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-slate-300">
-                  <FiTarget className="h-3.5 w-3.5 text-violet-400" aria-hidden="true" />
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-[#2D261E]">
+                  <FiTarget className="h-3.5 w-3.5 text-violet-700" aria-hidden="true" />
                   <span>Topic-wise Performance</span>
                 </div>
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                   {activeAttempt.topicPerformance.map((tp) => (
                     <div
                       key={tp.topic}
-                      className="rounded-xl border border-slate-800 bg-[#090d1b] p-3 space-y-2"
+                      className="rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] p-3 space-y-2"
                     >
                       <div className="flex items-center justify-between gap-2">
-                        <span className="truncate text-xs font-medium text-white">{tp.topic}</span>
+                        <span className="truncate text-xs font-medium text-[#171411]">{tp.topic}</span>
                         <span
                           className={`shrink-0 rounded-full border px-2 py-0.5 text-[10px] font-medium ${
                             tp.isWeak
-                              ? 'border-amber-500/30 bg-amber-500/10 text-amber-300'
-                              : 'border-teal-500/30 bg-teal-500/10 text-teal-300'
+                              ? 'border-amber-500/30 bg-amber-500/10 text-amber-800'
+                              : 'border-teal-500/30 bg-teal-500/10 text-teal-800'
                           }`}
                         >
                           {tp.isWeak ? 'Needs Revision' : 'Strong'}
                         </span>
                       </div>
-                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[#E5D3B3]">
                         <div
                           className={`h-full transition-all ${
                             tp.isWeak ? 'bg-amber-400' : 'bg-teal-400'
@@ -743,7 +743,7 @@ export function QuizPractice() {
                           style={{ width: `${Math.min(100, Math.max(0, tp.percentage))}%` }}
                         />
                       </div>
-                      <p className="text-[11px] text-slate-400">
+                      <p className="text-[11px] text-[#625644]">
                         {tp.marksAwarded}/{tp.maxMarks} marks ({tp.percentage}%) • {tp.correctCount}/
                         {tp.totalQuestions} correct
                       </p>
@@ -756,21 +756,21 @@ export function QuizPractice() {
 
           {/* Question-by-Question Review */}
           <div className="space-y-4">
-            <h4 className="text-sm font-semibold text-white">Detailed Answer Review</h4>
+            <h4 className="text-sm font-semibold text-[#171411]">Detailed Answer Review</h4>
             {(activeAttempt.answers || []).map((ans, index) => (
               <article
                 key={ans.questionId}
-                className="rounded-2xl border border-slate-800/90 bg-[#0d1224] p-5 space-y-3"
+                className="rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-5 space-y-3"
               >
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2">
-                    <span className="text-xs font-semibold text-violet-300">
+                    <span className="text-xs font-semibold text-violet-800">
                       Question {index + 1}
                     </span>
-                    <span className="rounded-md border border-slate-700 bg-slate-800/70 px-2 py-0.5 text-[10px] text-slate-300">
+                    <span className="rounded-md border border-[#C8AF8A] bg-[#E5D3B3] px-2 py-0.5 text-[10px] text-[#2D261E]">
                       {ans.topic}
                     </span>
-                    <span className="rounded-md border border-slate-800 bg-[#090d1b] px-2 py-0.5 text-[10px] uppercase text-slate-400">
+                    <span className="rounded-md border border-[#D4BE9D] bg-[#FAEFDD] px-2 py-0.5 text-[10px] uppercase text-[#625644]">
                       {ans.type === 'short_answer' ? 'Short Answer' : 'MCQ'}
                     </span>
                   </div>
@@ -779,10 +779,10 @@ export function QuizPractice() {
                     <span
                       className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-medium ${
                         ans.isCorrect
-                          ? 'border-teal-500/30 bg-teal-500/10 text-teal-300'
+                          ? 'border-teal-500/30 bg-teal-500/10 text-teal-800'
                           : ans.marksAwarded > 0
-                            ? 'border-blue-500/30 bg-blue-500/10 text-blue-300'
-                            : 'border-rose-500/30 bg-rose-500/10 text-rose-300'
+                            ? 'border-blue-500/30 bg-blue-500/10 text-blue-800'
+                            : 'border-rose-500/30 bg-rose-500/10 text-rose-800'
                       }`}
                     >
                       {ans.isCorrect ? (
@@ -797,18 +797,18 @@ export function QuizPractice() {
                   </div>
                 </div>
 
-                <p className="text-sm font-medium text-white">{ans.question}</p>
+                <p className="text-sm font-medium text-[#171411]">{ans.question}</p>
 
                 {ans.type === 'mcq' ? (
                   <div className="space-y-1.5">
                     {(ans.options || []).map((opt, idx) => {
                       const isSelected = ans.selectedOptionIndex === idx;
                       const isCorrectOpt = opt === ans.correctAnswerText;
-                      let optionCls = 'border-slate-800 bg-[#090d1b] text-slate-300';
+                      let optionCls = 'border-[#D4BE9D] bg-[#FAEFDD] text-[#2D261E]';
                       if (isCorrectOpt) {
-                        optionCls = 'border-teal-500/45 bg-teal-500/10 text-teal-200';
+                        optionCls = 'border-teal-500/45 bg-teal-500/10 text-teal-800';
                       } else if (isSelected && !isCorrectOpt) {
-                        optionCls = 'border-rose-500/45 bg-rose-500/10 text-rose-200';
+                        optionCls = 'border-rose-500/45 bg-rose-500/10 text-rose-800';
                       }
                       return (
                         <div
@@ -834,19 +834,19 @@ export function QuizPractice() {
                   </div>
                 ) : (
                   <div className="grid gap-3 md:grid-cols-2">
-                    <div className="rounded-xl border border-slate-800 bg-[#090d1b] p-3">
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                    <div className="rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] p-3">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#625644]">
                         Your Answer
                       </p>
-                      <p className="mt-1 whitespace-pre-line text-xs leading-relaxed text-slate-200">
+                      <p className="mt-1 whitespace-pre-line text-xs leading-relaxed text-[#171411]">
                         {ans.answerText || 'No answer submitted.'}
                       </p>
                     </div>
                     <div className="rounded-xl border border-teal-500/25 bg-teal-500/5 p-3">
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-teal-300">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-teal-800">
                         Expected Model Answer
                       </p>
-                      <p className="mt-1 whitespace-pre-line text-xs leading-relaxed text-slate-200">
+                      <p className="mt-1 whitespace-pre-line text-xs leading-relaxed text-[#171411]">
                         {ans.correctAnswerText}
                       </p>
                     </div>
@@ -854,15 +854,15 @@ export function QuizPractice() {
                 )}
 
                 {ans.feedback && (
-                  <div className="rounded-xl border border-slate-800/80 bg-[#090d1b] p-3 text-xs text-slate-300">
-                    <span className="font-semibold text-violet-300">Evaluation Feedback: </span>
+                  <div className="rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] p-3 text-xs text-[#2D261E]">
+                    <span className="font-semibold text-violet-800">Evaluation Feedback: </span>
                     {ans.feedback}
                   </div>
                 )}
 
                 {ans.explanation && (
-                  <div className="rounded-xl border border-blue-500/20 bg-blue-500/5 p-3 text-xs text-slate-200">
-                    <span className="font-semibold text-blue-300">Explanation: </span>
+                  <div className="rounded-xl border border-blue-500/20 bg-blue-500/5 p-3 text-xs text-[#171411]">
+                    <span className="font-semibold text-blue-800">Explanation: </span>
                     {ans.explanation}
                   </div>
                 )}
@@ -873,7 +873,7 @@ export function QuizPractice() {
                       <Link
                         key={ref.documentId}
                         to={`/document-analysis?doc=${ref.documentId}`}
-                        className="inline-flex items-center gap-1.5 rounded-lg border border-slate-800 bg-[#090d1b] px-2.5 py-1 text-[11px] text-blue-300 hover:border-blue-500/40"
+                        className="inline-flex items-center gap-1.5 rounded-lg border border-[#D4BE9D] bg-[#FAEFDD] px-2.5 py-1 text-[11px] text-blue-800 hover:border-blue-500/40"
                       >
                         <FiBookOpen className="h-3 w-3" />
                         <span>{ref.documentTitle}</span>
@@ -892,11 +892,11 @@ export function QuizPractice() {
       ) : activeQuiz ? (
         <form onSubmit={handleSubmitQuiz} className="space-y-5">
           {/* Active Quiz Header */}
-          <div className="rounded-2xl border border-slate-800/90 bg-[#0d1224] p-5 space-y-3">
+          <div className="rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-5 space-y-3">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="inline-flex items-center gap-1 rounded-full border border-violet-500/25 bg-violet-500/10 px-2.5 py-0.5 text-[11px] font-medium text-violet-300">
+                  <span className="inline-flex items-center gap-1 rounded-full border border-violet-500/25 bg-violet-500/10 px-2.5 py-0.5 text-[11px] font-medium text-violet-800">
                     <FiCpu className="h-3 w-3" aria-hidden="true" />
                     <span>{activeQuiz.generationMeta?.modelUsed || 'Gemini'}</span>
                   </span>
@@ -907,12 +907,12 @@ export function QuizPractice() {
                   >
                     {activeQuiz.difficulty}
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[11px] text-slate-400">
+                  <span className="inline-flex items-center gap-1 text-[11px] text-[#625644]">
                     <FiClock className="h-3 w-3" />
                     {activeQuiz.questions?.length || 0} questions • {activeQuiz.totalMarks} marks
                   </span>
                 </div>
-                <h3 className="mt-2 text-lg font-semibold text-white">{activeQuiz.title}</h3>
+                <h3 className="mt-2 text-lg font-semibold text-[#171411]">{activeQuiz.title}</h3>
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
@@ -920,7 +920,7 @@ export function QuizPractice() {
                   <button
                     type="button"
                     onClick={() => loadAttemptReport(quizAttempts[0].id)}
-                    className="rounded-xl border border-slate-700 bg-[#121933] px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-violet-500/40"
+                    className="rounded-xl border border-[#C8AF8A] bg-[#FAEFDD] px-3 py-1.5 text-xs font-medium text-[#171411] hover:border-violet-500/40"
                   >
                     View Latest Attempt ({quizAttempts[0].percentage}%)
                   </button>
@@ -930,12 +930,12 @@ export function QuizPractice() {
 
             {activeQuiz.documentSnapshots?.length > 0 && (
               <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                <span className="text-[11px] text-slate-400">Sources:</span>
+                <span className="text-[11px] text-[#625644]">Sources:</span>
                 {activeQuiz.documentSnapshots.map((snap) => (
                   <Link
                     key={snap.documentId}
                     to={`/document-analysis?doc=${snap.documentId}`}
-                    className="inline-flex items-center gap-1 rounded-lg border border-slate-800 bg-[#090d1b] px-2 py-0.5 text-[11px] text-slate-300 hover:border-violet-500/40 hover:text-white"
+                    className="inline-flex items-center gap-1 rounded-lg border border-[#D4BE9D] bg-[#FAEFDD] px-2 py-0.5 text-[11px] text-[#2D261E] hover:border-violet-500/40 hover:text-[#171411]"
                   >
                     <span>{snap.title}</span>
                     <FiExternalLink className="h-2.5 w-2.5" />
@@ -952,24 +952,24 @@ export function QuizPractice() {
               return (
                 <div
                   key={q.questionId}
-                  className="rounded-2xl border border-slate-800/90 bg-[#0d1224] p-5 space-y-3"
+                  className="rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-5 space-y-3"
                 >
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-xs font-semibold text-violet-300">
+                      <span className="text-xs font-semibold text-violet-800">
                         Question {index + 1}
                       </span>
-                      <span className="rounded-md border border-slate-700 bg-slate-800/70 px-2 py-0.5 text-[10px] text-slate-300">
+                      <span className="rounded-md border border-[#C8AF8A] bg-[#E5D3B3] px-2 py-0.5 text-[10px] text-[#2D261E]">
                         {q.topic}
                       </span>
                     </div>
-                    <span className="text-[11px] text-slate-400">
+                    <span className="text-[11px] text-[#625644]">
                       {q.type === 'short_answer' ? 'Short Answer' : 'MCQ'} • {q.maxMarks}{' '}
                       {q.maxMarks === 1 ? 'mark' : 'marks'}
                     </span>
                   </div>
 
-                  <p className="text-sm font-medium leading-relaxed text-white">{q.question}</p>
+                  <p className="text-sm font-medium leading-relaxed text-[#171411]">{q.question}</p>
 
                   {q.type === 'mcq' ? (
                     <div className="space-y-2">
@@ -983,15 +983,15 @@ export function QuizPractice() {
                             disabled={isSubmitting}
                             className={`flex w-full items-center gap-3 rounded-xl border px-3.5 py-2.5 text-left text-xs transition ${
                               isSelected
-                                ? 'border-violet-500/70 bg-violet-600/20 text-white'
-                                : 'border-slate-800 bg-[#090d1b] text-slate-300 hover:border-slate-700 hover:text-white'
+                                ? 'border-violet-500/70 bg-violet-600/20 text-[#171411]'
+                                : 'border-[#D4BE9D] bg-[#FAEFDD] text-[#2D261E] hover:border-[#C8AF8A] hover:text-[#171411]'
                             } disabled:opacity-60`}
                           >
                             <span
                               className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[11px] font-semibold ${
                                 isSelected
                                   ? 'border-violet-400 bg-violet-600 text-white'
-                                  : 'border-slate-600 text-slate-400'
+                                  : 'border-[#BEA37B] text-[#625644]'
                               }`}
                             >
                               {String.fromCharCode(65 + optIdx)}
@@ -1010,9 +1010,9 @@ export function QuizPractice() {
                         disabled={isSubmitting}
                         maxLength={2000}
                         placeholder="Write your concise explanation grounded in the source document..."
-                        className="w-full rounded-xl border border-slate-800 bg-[#090d1b] p-3 text-xs leading-relaxed text-slate-100 placeholder-slate-500 focus:border-violet-500/60 focus:outline-none disabled:opacity-60"
+                        className="w-full rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] p-3 text-xs leading-relaxed text-[#171411] placeholder-[#8C7A62] focus:border-violet-500/60 focus:outline-none disabled:opacity-60"
                       />
-                      <p className="mt-1 text-right text-[10px] text-slate-500">
+                      <p className="mt-1 text-right text-[10px] text-[#625644]">
                         {(current.answerText || '').length}/2000 characters
                       </p>
                     </div>
@@ -1023,10 +1023,10 @@ export function QuizPractice() {
           </div>
 
           {/* Submit Footer */}
-          <div className="flex flex-col gap-3 rounded-2xl border border-slate-800/90 bg-[#0d1224] p-4 sm:flex-row sm:items-center sm:justify-between">
-            <p className="text-xs text-slate-400">
-              Answered <span className="font-semibold text-white">{answeredCount}</span> of{' '}
-              <span className="font-semibold text-white">{activeQuiz.questions?.length || 0}</span>{' '}
+          <div className="flex flex-col gap-3 rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-4 sm:flex-row sm:items-center sm:justify-between">
+            <p className="text-xs text-[#625644]">
+              Answered <span className="font-semibold text-[#171411]">{answeredCount}</span> of{' '}
+              <span className="font-semibold text-[#171411]">{activeQuiz.questions?.length || 0}</span>{' '}
               questions. Unanswered questions receive 0 marks.
             </p>
             <button
@@ -1049,12 +1049,12 @@ export function QuizPractice() {
           </div>
         </form>
       ) : (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-slate-800/90 bg-[#0d1224] p-12 text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-violet-500/25 bg-violet-500/10 text-violet-300">
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-12 text-center">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-violet-500/25 bg-violet-500/10 text-violet-800">
             <FiCheckSquare className="h-6 w-6" aria-hidden="true" />
           </div>
-          <h3 className="mt-4 text-base font-semibold text-white">No Quiz Selected</h3>
-          <p className="mt-1 max-w-md text-xs text-slate-400">
+          <h3 className="mt-4 text-base font-semibold text-[#171411]">No Quiz Selected</h3>
+          <p className="mt-1 max-w-md text-xs text-[#625644]">
             Select one or more analyzed documents above to generate a tailored quiz, or choose a
             saved quiz or previous attempt from the right panel.
           </p>

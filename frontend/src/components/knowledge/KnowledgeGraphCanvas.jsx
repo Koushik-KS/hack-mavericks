@@ -14,45 +14,45 @@ import '@xyflow/react/dist/style.css';
 import { FiMaximize2, FiRotateCcw, FiZoomIn, FiZoomOut } from 'react-icons/fi';
 
 const DIFFICULTY_STYLES = {
-  Foundation: 'border-teal-500/35 bg-teal-500/15 text-teal-200',
-  Intermediate: 'border-blue-500/35 bg-blue-500/15 text-blue-200',
-  Advanced: 'border-violet-500/35 bg-violet-500/15 text-violet-200',
-  Unspecified: 'border-slate-700 bg-slate-800 text-slate-300',
+  Foundation: 'border-teal-600/35 bg-teal-500/15 text-teal-800',
+  Intermediate: 'border-blue-600/35 bg-blue-500/15 text-blue-800',
+  Advanced: 'border-violet-600/35 bg-violet-500/15 text-violet-800',
+  Unspecified: 'border-[#D4BE9D] bg-[#F3E4C8] text-[#625644]',
 };
 
 function ConceptNode({ data, selected }) {
   const diffStyle = DIFFICULTY_STYLES[data.difficulty] || DIFFICULTY_STYLES.Unspecified;
   return (
     <div
-      className={`w-[220px] rounded-xl border px-3.5 py-2.5 shadow-lg transition ${
+      className={`w-[220px] rounded-xl border px-3.5 py-2.5 shadow-md transition ${
         selected
-          ? 'border-violet-400 bg-[#181f3f] ring-2 ring-violet-500/40'
-          : 'border-slate-700/90 bg-[#0e1428] hover:border-violet-500/50'
+          ? 'border-violet-600 bg-[#FAEFDD] ring-2 ring-violet-500/35'
+          : 'border-[#D4BE9D] bg-[#F8EBD5] hover:border-violet-500/60'
       }`}
     >
       <Handle
         type="target"
         position={Position.Top}
-        className="!h-2 !w-2 !border-violet-400 !bg-[#0a0e1c]"
+        className="!h-2 !w-2 !border-violet-600 !bg-[#FAEFDD]"
       />
       <div className="flex items-center justify-between gap-1.5">
-        <span className="truncate text-[10px] font-medium uppercase tracking-wider text-violet-300">
+        <span className="truncate text-[10px] font-medium uppercase tracking-wider text-violet-700">
           {data.category || 'Concept'}
         </span>
         <span className={`shrink-0 rounded border px-1.5 py-0.5 text-[9px] font-medium ${diffStyle}`}>
           {data.difficulty || 'Concept'}
         </span>
       </div>
-      <p className="mt-1 line-clamp-2 text-xs font-semibold text-white">{data.label}</p>
+      <p className="mt-1 line-clamp-2 text-xs font-semibold text-[#171411]">{data.label}</p>
       {data.shortDescription && (
-        <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-slate-400">
+        <p className="mt-1 line-clamp-2 text-[11px] leading-snug text-[#625644]">
           {data.shortDescription}
         </p>
       )}
       <Handle
         type="source"
         position={Position.Bottom}
-        className="!h-2 !w-2 !border-teal-400 !bg-[#0a0e1c]"
+        className="!h-2 !w-2 !border-teal-600 !bg-[#FAEFDD]"
       />
     </div>
   );
@@ -169,24 +169,24 @@ export function KnowledgeGraphCanvas({
           label: edge.label || edge.relationshipType,
           animated: false,
           style: {
-            stroke: isInferred ? '#f59e0b' : '#8b5cf6',
+            stroke: isInferred ? '#d97706' : '#7c3aed',
             strokeWidth: 1.75,
             strokeDasharray: isInferred ? '6 4' : undefined,
           },
           labelStyle: {
-            fill: isInferred ? '#fcd34d' : '#ddd6fe',
+            fill: isInferred ? '#92400e' : '#4c1d95',
             fontSize: 10,
             fontWeight: 500,
           },
           labelBgStyle: {
-            fill: '#0a0e1c',
-            fillOpacity: 0.92,
+            fill: '#FAEFDD',
+            fillOpacity: 0.94,
           },
           labelBgPadding: [6, 3],
           labelBgBorderRadius: 4,
           markerEnd: {
             type: MarkerType.ArrowClosed,
-            color: isInferred ? '#f59e0b' : '#8b5cf6',
+            color: isInferred ? '#d97706' : '#7c3aed',
             width: 16,
             height: 16,
           },
@@ -218,16 +218,16 @@ export function KnowledgeGraphCanvas({
   }, [initialNodes, rfInstance, setNodes]);
 
   return (
-    <div className="flex flex-col rounded-2xl border border-slate-800/90 bg-[#080c19] overflow-hidden">
+    <div className="flex flex-col rounded-2xl border border-[#D4BE9D] bg-[#F3E4C8] overflow-hidden">
       {/* Toolbar & Legend */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-800/80 bg-[#0d1224] px-3.5 py-2.5">
-        <div className="flex flex-wrap items-center gap-3 text-[11px] text-slate-300">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#D4BE9D] bg-[#F8EBD5] px-3.5 py-2.5">
+        <div className="flex flex-wrap items-center gap-3 text-[11px] text-[#171411]">
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-0.5 w-5 bg-violet-400" />
+            <span className="h-0.5 w-5 bg-violet-600" />
             Source-supported link
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <span className="h-0.5 w-5 border-t-2 border-dashed border-amber-400" />
+            <span className="h-0.5 w-5 border-t-2 border-dashed border-amber-600" />
             AI-inferred link
           </span>
         </div>
@@ -238,7 +238,7 @@ export function KnowledgeGraphCanvas({
             onClick={() => rfInstance?.zoomOut({ duration: 150 })}
             aria-label="Zoom out graph"
             title="Zoom out"
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-800 bg-[#090d1b] text-slate-300 hover:border-slate-700 hover:text-white"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#D4BE9D] bg-[#FAEFDD] text-[#625644] hover:border-[#BBA17B] hover:text-[#171411]"
           >
             <FiZoomOut className="h-3.5 w-3.5" />
           </button>
@@ -247,14 +247,14 @@ export function KnowledgeGraphCanvas({
             onClick={() => rfInstance?.zoomIn({ duration: 150 })}
             aria-label="Zoom in graph"
             title="Zoom in"
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-800 bg-[#090d1b] text-slate-300 hover:border-slate-700 hover:text-white"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#D4BE9D] bg-[#FAEFDD] text-[#625644] hover:border-[#BBA17B] hover:text-[#171411]"
           >
             <FiZoomIn className="h-3.5 w-3.5" />
           </button>
           <button
             type="button"
             onClick={handleFitView}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-800 bg-[#090d1b] px-2.5 text-[11px] font-medium text-slate-300 hover:border-slate-700 hover:text-white"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#D4BE9D] bg-[#FAEFDD] px-2.5 text-[11px] font-medium text-[#171411] hover:border-[#BBA17B]"
           >
             <FiMaximize2 className="h-3 w-3" aria-hidden="true" />
             <span>Fit</span>
@@ -262,7 +262,7 @@ export function KnowledgeGraphCanvas({
           <button
             type="button"
             onClick={handleResetView}
-            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-slate-800 bg-[#090d1b] px-2.5 text-[11px] font-medium text-slate-300 hover:border-slate-700 hover:text-white"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-[#D4BE9D] bg-[#FAEFDD] px-2.5 text-[11px] font-medium text-[#171411] hover:border-[#BBA17B]"
           >
             <FiRotateCcw className="h-3 w-3" aria-hidden="true" />
             <span>Reset</span>
@@ -292,15 +292,15 @@ export function KnowledgeGraphCanvas({
           maxZoom={2}
           proOptions={{ hideAttribution: true }}
         >
-          <Background color="#1e293b" gap={20} size={1} />
+          <Background color="#D4BE9D" gap={20} size={1} />
           <Controls
             showInteractive={false}
-            className="!border-slate-800 !bg-[#0d1224] [&>button]:!border-slate-800 [&>button]:!bg-[#0d1224] [&>button]:!text-slate-300"
+            className="!border-[#D4BE9D] !bg-[#F8EBD5] [&>button]:!border-[#D4BE9D] [&>button]:!bg-[#FAEFDD] [&>button]:!text-[#171411]"
           />
           <MiniMap
             nodeColor="#7c3aed"
-            maskColor="rgba(7, 9, 19, 0.75)"
-            className="!border-slate-800 !bg-[#0d1224]"
+            maskColor="rgba(243, 228, 200, 0.72)"
+            className="!border-[#D4BE9D] !bg-[#F8EBD5]"
           />
         </ReactFlow>
       </div>

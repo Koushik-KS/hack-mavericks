@@ -77,11 +77,11 @@ export function DocumentContextSelector({
   };
 
   return (
-    <div className="rounded-2xl border border-slate-800/90 bg-[#0d1224] p-4 space-y-3">
+    <div className="rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-4 space-y-3">
       <div className="flex items-start justify-between gap-2">
         <div>
-          <h3 className="text-sm font-semibold text-white">{title}</h3>
-          <p className="mt-0.5 text-xs text-slate-400">{description}</p>
+          <h3 className="text-sm font-semibold text-[#171411]">{title}</h3>
+          <p className="mt-0.5 text-xs text-[#625644]">{description}</p>
         </div>
         <button
           type="button"
@@ -89,7 +89,7 @@ export function DocumentContextSelector({
           disabled={isLoading || disabled}
           title="Refresh available documents"
           aria-label="Refresh available documents"
-          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-slate-800 bg-[#090d1b] text-slate-300 transition hover:border-slate-700 hover:text-white disabled:opacity-50"
+          className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#D4BE9D] bg-[#FAEFDD] text-[#2D261E] transition hover:border-[#C8AF8A] hover:text-[#171411] disabled:opacity-50"
         >
           <FiRefreshCw className={`h-3.5 w-3.5 ${isLoading ? 'animate-spin' : ''}`} />
         </button>
@@ -98,13 +98,13 @@ export function DocumentContextSelector({
       {/* Selected Chips */}
       {selectedDocs.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5 rounded-xl border border-violet-500/20 bg-violet-500/5 p-2.5">
-          <span className="text-[11px] font-medium text-violet-300 mr-1">
+          <span className="text-[11px] font-medium text-violet-800 mr-1">
             Active Context ({selectedDocs.length}):
           </span>
           {selectedDocs.map((doc) => (
             <span
               key={doc.id}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-violet-500/30 bg-[#131936] px-2 py-1 text-[11px] text-slate-100"
+              className="inline-flex items-center gap-1.5 rounded-lg border border-violet-500/30 bg-[#FAEFDD] px-2 py-1 text-[11px] text-[#171411]"
             >
               <span className="max-w-[160px] truncate">{doc.title}</span>
               <button
@@ -112,7 +112,7 @@ export function DocumentContextSelector({
                 onClick={() => toggleDocument(doc.id)}
                 disabled={disabled}
                 aria-label={`Remove ${doc.title} from selection`}
-                className="text-slate-400 hover:text-rose-300 disabled:opacity-50"
+                className="text-[#625644] hover:text-rose-800 disabled:opacity-50"
               >
                 <FiX className="h-3 w-3" />
               </button>
@@ -122,7 +122,7 @@ export function DocumentContextSelector({
             type="button"
             onClick={() => onChange([])}
             disabled={disabled}
-            className="ml-auto text-[11px] text-slate-400 hover:text-slate-200 disabled:opacity-50"
+            className="ml-auto text-[11px] text-[#625644] hover:text-[#171411] disabled:opacity-50"
           >
             Clear
           </button>
@@ -130,14 +130,14 @@ export function DocumentContextSelector({
       )}
 
       {isLoading ? (
-        <div className="flex items-center gap-2 py-4 text-xs text-slate-400">
-          <FiLoader className="h-4 w-4 animate-spin text-violet-400" aria-hidden="true" />
+        <div className="flex items-center gap-2 py-4 text-xs text-[#625644]">
+          <FiLoader className="h-4 w-4 animate-spin text-violet-700" aria-hidden="true" />
           <span>Loading analyzed documents...</span>
         </div>
       ) : error ? (
-        <div className="flex items-center justify-between gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-200">
+        <div className="flex items-center justify-between gap-2 rounded-xl border border-rose-500/30 bg-rose-500/10 p-3 text-xs text-rose-800">
           <span className="flex items-center gap-2">
-            <FiAlertCircle className="h-4 w-4 shrink-0 text-rose-400" />
+            <FiAlertCircle className="h-4 w-4 shrink-0 text-rose-700" />
             {error}
           </span>
           <button
@@ -149,9 +149,9 @@ export function DocumentContextSelector({
           </button>
         </div>
       ) : documents.length === 0 ? (
-        <div className="rounded-xl border border-slate-800 bg-[#090d1b] p-4 text-center">
-          <p className="text-xs font-medium text-slate-200">No documents uploaded yet</p>
-          <p className="mt-1 text-[11px] text-slate-400">
+        <div className="rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] p-4 text-center">
+          <p className="text-xs font-medium text-[#171411]">No documents uploaded yet</p>
+          <p className="mt-1 text-[11px] text-[#625644]">
             Upload and analyze at least one PDF in Document Analysis first.
           </p>
           <Link
@@ -164,16 +164,16 @@ export function DocumentContextSelector({
       ) : (
         <div className="space-y-2">
           {eligibleDocs.length === 0 ? (
-            <div className="rounded-xl border border-amber-500/25 bg-amber-500/10 p-3 text-xs text-amber-200">
+            <div className="rounded-xl border border-amber-500/25 bg-amber-500/10 p-3 text-xs text-amber-900">
               None of your uploaded documents have completed AI analysis yet. Wait for processing to
               finish or retry failed documents in{' '}
-              <Link to="/document-analysis" className="underline hover:text-white">
+              <Link to="/document-analysis" className="underline hover:text-[#171411]">
                 Document Analysis
               </Link>
               .
             </div>
           ) : (
-            <div className="max-h-52 overflow-y-auto divide-y divide-slate-800/70 rounded-xl border border-slate-800 bg-[#090d1b]">
+            <div className="max-h-52 overflow-y-auto divide-y divide-[#D4BE9D]/75 rounded-xl border border-[#D4BE9D] bg-[#FAEFDD]">
               {eligibleDocs.map((doc) => {
                 const isSelected = selectedSet.has(doc.id);
                 const atLimit = !isSelected && selectedIds.length >= maxSelection;
@@ -185,8 +185,8 @@ export function DocumentContextSelector({
                     disabled={disabled || atLimit}
                     className={`flex w-full items-center justify-between gap-3 px-3 py-2.5 text-left transition ${
                       isSelected
-                        ? 'bg-violet-600/15 text-white'
-                        : 'text-slate-300 hover:bg-slate-800/40'
+                        ? 'bg-violet-600/15 text-[#171411]'
+                        : 'text-[#2D261E] hover:bg-[#EBD9BA]/65'
                     } disabled:cursor-not-allowed disabled:opacity-50`}
                   >
                     <div className="flex items-center gap-2.5 min-w-0">
@@ -194,15 +194,15 @@ export function DocumentContextSelector({
                         className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border ${
                           isSelected
                             ? 'border-violet-400 bg-violet-600 text-white'
-                            : 'border-slate-600 bg-[#0d1224]'
+                            : 'border-[#BEA37B] bg-[#F8EBD5]'
                         }`}
                       >
                         {isSelected && <FiCheck className="h-3 w-3" aria-hidden="true" />}
                       </span>
-                      <FiFileText className="h-3.5 w-3.5 shrink-0 text-violet-400" aria-hidden="true" />
+                      <FiFileText className="h-3.5 w-3.5 shrink-0 text-violet-700" aria-hidden="true" />
                       <div className="min-w-0">
                         <p className="truncate text-xs font-medium">{doc.title}</p>
-                        <p className="truncate text-[11px] text-slate-500">
+                        <p className="truncate text-[11px] text-[#625644]">
                           {doc.originalFilename} • {doc.pageCount || 0} pages
                         </p>
                       </div>
@@ -215,15 +215,15 @@ export function DocumentContextSelector({
           )}
 
           {ineligibleDocs.length > 0 && (
-            <details className="rounded-xl border border-slate-800/80 bg-[#090d1b] px-3 py-2 text-[11px] text-slate-400">
-              <summary className="cursor-pointer select-none font-medium text-slate-400 hover:text-slate-200">
+            <details className="rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] px-3 py-2 text-[11px] text-[#625644]">
+              <summary className="cursor-pointer select-none font-medium text-[#625644] hover:text-[#171411]">
                 {ineligibleDocs.length} document{ineligibleDocs.length === 1 ? '' : 's'} not ready
                 (processing or failed)
               </summary>
-              <ul className="mt-2 space-y-1.5 border-t border-slate-800 pt-2">
+              <ul className="mt-2 space-y-1.5 border-t border-[#D4BE9D] pt-2">
                 {ineligibleDocs.map((doc) => (
                   <li key={doc.id} className="flex items-center justify-between gap-2">
-                    <span className="truncate text-slate-400">{doc.title}</span>
+                    <span className="truncate text-[#625644]">{doc.title}</span>
                     <StatusBadge status={doc.status} />
                   </li>
                 ))}

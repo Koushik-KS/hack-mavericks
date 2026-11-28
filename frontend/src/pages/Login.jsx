@@ -73,25 +73,25 @@ export function Login() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col justify-center bg-[#070913] px-4 py-10 sm:px-6">
+    <div className="flex min-h-screen flex-col justify-center bg-[#F3E4C8] px-4 py-10 sm:px-6">
       <div className="mx-auto w-full max-w-md">
         <div className="mb-8 flex flex-col items-center text-center">
           <BrandLogo showTagline />
-          <h1 className="mt-6 text-2xl font-semibold tracking-tight text-white">
+          <h1 className="mt-6 text-2xl font-semibold tracking-tight text-[#171411]">
             Sign in to your workspace
           </h1>
-          <p className="mt-1.5 text-sm text-slate-400">
+          <p className="mt-1.5 text-sm text-[#625644]">
             Access your personal learning and knowledge discovery hub.
           </p>
         </div>
 
-        <div className="rounded-2xl border border-slate-800/90 bg-[#0d1224] p-6 shadow-xl shadow-black/40 sm:p-7">
+        <div className="rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-6 shadow-md shadow-[#625644]/10 sm:p-7">
           {sessionError && <AlertBanner variant="error" message={sessionError} className="mb-5" />}
           {serverError && <AlertBanner variant="error" message={serverError} className="mb-5" />}
 
           <form onSubmit={handleSubmit} noValidate className="space-y-4">
             <div>
-              <label htmlFor="login-email" className="mb-1.5 block text-sm font-medium text-slate-200">
+              <label htmlFor="login-email" className="mb-1.5 block text-sm font-medium text-[#171411]">
                 Email address
               </label>
               <input
@@ -105,14 +105,14 @@ export function Login() {
                 disabled={isSubmitting}
                 aria-invalid={Boolean(fieldErrors.email)}
                 aria-describedby={fieldErrors.email ? 'login-email-error' : undefined}
-                className={`w-full rounded-xl border bg-[#0b1020] px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 transition focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:opacity-60 ${
+                className={`w-full rounded-xl border bg-[#FAEFDD] px-3.5 py-2.5 text-sm text-[#171411] placeholder-[#8C7A62] transition focus:outline-none focus:ring-2 disabled:cursor-not-allowed disabled:opacity-60 ${
                   fieldErrors.email
-                    ? 'border-rose-500/60 focus:border-rose-500 focus:ring-rose-500/20'
-                    : 'border-slate-800 focus:border-violet-500/70 focus:ring-violet-500/20'
+                    ? 'border-rose-500/70 focus:border-rose-600 focus:ring-rose-500/20'
+                    : 'border-[#D4BE9D] focus:border-violet-500/70 focus:ring-violet-500/20'
                 }`}
               />
               {fieldErrors.email && (
-                <p id="login-email-error" className="mt-1.5 text-xs text-rose-400">
+                <p id="login-email-error" className="mt-1.5 text-xs text-rose-700">
                   {fieldErrors.email}
                 </p>
               )}
@@ -133,7 +133,7 @@ export function Login() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-medium text-white shadow-sm shadow-violet-950/50 transition hover:bg-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-400/50 disabled:cursor-not-allowed disabled:opacity-60"
+              className="mt-2 flex w-full items-center justify-center gap-2 rounded-xl bg-violet-600 px-4 py-2.5 text-sm font-medium text-white shadow-xs transition hover:bg-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-400/50 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {isSubmitting ? (
                 <>
@@ -149,24 +149,24 @@ export function Login() {
             </button>
           </form>
 
-          <div className="mt-6 border-t border-slate-800/80 pt-5 text-center text-sm text-slate-400">
+          <div className="mt-6 border-t border-[#D4BE9D] pt-5 text-center text-sm text-[#625644]">
             New to KNOWORA?{' '}
             <Link
               to="/register"
-              className="font-medium text-violet-400 transition hover:text-violet-300"
+              className="font-medium text-violet-700 transition hover:text-violet-900"
             >
               Create an account
             </Link>
           </div>
         </div>
 
-        <div className="mt-5 flex items-center justify-center gap-4 text-xs text-slate-500">
+        <div className="mt-5 flex items-center justify-center gap-4 text-xs text-[#625644]">
           <span className="inline-flex items-center gap-1.5">
-            <FiLock className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+            <FiLock className="h-3.5 w-3.5 text-[#625644]" aria-hidden="true" />
             HttpOnly JWT Session
           </span>
           <span className="inline-flex items-center gap-1.5">
-            <FiShield className="h-3.5 w-3.5 text-slate-400" aria-hidden="true" />
+            <FiShield className="h-3.5 w-3.5 text-[#625644]" aria-hidden="true" />
             Protected Workspace
           </span>
         </div>

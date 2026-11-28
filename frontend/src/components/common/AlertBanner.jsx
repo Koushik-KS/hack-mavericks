@@ -2,19 +2,19 @@ import { FiAlertCircle, FiCheckCircle, FiInfo } from 'react-icons/fi';
 
 const VARIANT_STYLES = {
   error: {
-    wrapper: 'border-rose-500/30 bg-rose-500/10 text-rose-200',
+    wrapper: 'border-rose-500/35 bg-rose-500/10 text-rose-900',
     icon: FiAlertCircle,
-    iconColor: 'text-rose-400',
+    iconColor: 'text-rose-600',
   },
   success: {
-    wrapper: 'border-teal-500/30 bg-teal-500/10 text-teal-200',
+    wrapper: 'border-teal-600/35 bg-teal-500/15 text-teal-900',
     icon: FiCheckCircle,
-    iconColor: 'text-teal-400',
+    iconColor: 'text-teal-700',
   },
   info: {
-    wrapper: 'border-blue-500/30 bg-blue-500/10 text-blue-200',
+    wrapper: 'border-blue-500/35 bg-blue-500/10 text-blue-900',
     icon: FiInfo,
-    iconColor: 'text-blue-400',
+    iconColor: 'text-blue-700',
   },
 };
 

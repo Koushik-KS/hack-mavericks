@@ -35,17 +35,17 @@ import { formatDateTime } from '../components/documents/StatusBadge.jsx';
 const LESSON_STATUS_BADGE = {
   not_started: {
     label: 'Not started',
-    cls: 'border-slate-700 bg-slate-800/80 text-slate-300',
+    cls: 'border-[#C8AF8A] bg-[#E5D3B3] text-[#2D261E]',
     icon: FiCircle,
   },
   in_progress: {
     label: 'In progress',
-    cls: 'border-blue-500/30 bg-blue-500/10 text-blue-300',
+    cls: 'border-blue-500/30 bg-blue-500/10 text-blue-800',
     icon: FiPlayCircle,
   },
   completed: {
     label: 'Completed',
-    cls: 'border-teal-500/30 bg-teal-500/10 text-teal-300',
+    cls: 'border-teal-500/30 bg-teal-500/10 text-teal-800',
     icon: FiCheckCircle,
   },
 };
@@ -291,10 +291,10 @@ export function LearningPath() {
   return (
     <div className="space-y-6">
       {/* Header */}
-      <section className="flex flex-col gap-4 rounded-2xl border border-slate-800/90 bg-[#0d1224] p-5 sm:flex-row sm:items-center sm:justify-between">
+      <section className="flex flex-col gap-4 rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-xl font-semibold tracking-tight text-white">Learning Path</h2>
-          <p className="mt-1 text-sm text-slate-400">
+          <h2 className="text-xl font-semibold tracking-tight text-[#171411]">Learning Path</h2>
+          <p className="mt-1 text-sm text-[#625644]">
             Progress through Foundation, Intermediate, Advanced, and Revision lessons tailored from
             your selected PDFs.
           </p>
@@ -322,8 +322,8 @@ export function LearningPath() {
               disabled={isGenerating}
               title="1. Select Documents for Learning Path"
             />
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800/80 bg-[#0d1224] px-4 py-3">
-              <p className="text-xs text-slate-400">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#D4BE9D] bg-[#F8EBD5] px-4 py-3">
+              <p className="text-xs text-[#625644]">
                 {selectedDocIds.length === 0
                   ? 'Select at least one analyzed PDF to generate a 4-stage learning path.'
                   : `Generate progressive lessons across ${selectedDocIds.length} document${
@@ -351,27 +351,27 @@ export function LearningPath() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 rounded-2xl border border-slate-800/90 bg-[#0d1224] p-4 space-y-3">
+          <div className="lg:col-span-5 rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-4 space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-white">Saved Learning Paths</h3>
-              <span className="text-[11px] text-slate-400">{savedPaths.length} saved</span>
+              <h3 className="text-sm font-semibold text-[#171411]">Saved Learning Paths</h3>
+              <span className="text-[11px] text-[#625644]">{savedPaths.length} saved</span>
             </div>
 
             {isLoadingList ? (
               <LoadingSpinner label="Loading paths..." />
             ) : savedPaths.length === 0 ? (
-              <div className="rounded-xl border border-slate-800 bg-[#090d1b] p-5 text-center text-xs text-slate-400">
+              <div className="rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] p-5 text-center text-xs text-[#625644]">
                 No learning paths generated yet.
               </div>
             ) : (
-              <div className="max-h-64 overflow-y-auto divide-y divide-slate-800/70 rounded-xl border border-slate-800 bg-[#090d1b]">
+              <div className="max-h-64 overflow-y-auto divide-y divide-[#D4BE9D]/75 rounded-xl border border-[#D4BE9D] bg-[#FAEFDD]">
                 {savedPaths.map((p) => {
                   const isActive = activePath?.id === p.id;
                   return (
                     <div
                       key={p.id}
                       className={`flex items-center justify-between gap-2 p-3 transition ${
-                        isActive ? 'bg-violet-600/15' : 'hover:bg-slate-800/35'
+                        isActive ? 'bg-violet-600/15' : 'hover:bg-[#EBD9BA]/60'
                       }`}
                     >
                       <button
@@ -379,8 +379,8 @@ export function LearningPath() {
                         onClick={() => openSavedPath(p.id)}
                         className="min-w-0 flex-1 text-left"
                       >
-                        <p className="truncate text-xs font-semibold text-white">{p.title}</p>
-                        <p className="mt-0.5 text-[11px] text-slate-400">
+                        <p className="truncate text-xs font-semibold text-[#171411]">{p.title}</p>
+                        <p className="mt-0.5 text-[11px] text-[#625644]">
                           {p.progress?.completedLessons || 0}/{p.progress?.totalLessons || 0}{' '}
                           lessons ({p.progress?.percentage || 0}%) • {formatDateTime(p.updatedAt)}
                         </p>
@@ -389,7 +389,7 @@ export function LearningPath() {
                         type="button"
                         onClick={() => setDeleteTarget(p)}
                         aria-label={`Delete ${p.title}`}
-                        className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-500/10 hover:text-rose-300"
+                        className="rounded-lg p-1.5 text-[#625644] hover:bg-rose-500/10 hover:text-rose-800"
                       >
                         <FiTrash2 className="h-3.5 w-3.5" />
                       </button>
@@ -406,12 +406,12 @@ export function LearningPath() {
       {isLoadingPath ? (
         <LoadingSpinner label="Loading learning path..." />
       ) : !activePath ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-slate-800/90 bg-[#0d1224] p-12 text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-violet-500/25 bg-violet-500/10 text-violet-300">
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-12 text-center">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-violet-500/25 bg-violet-500/10 text-violet-800">
             <FiMap className="h-6 w-6" aria-hidden="true" />
           </div>
-          <h3 className="mt-4 text-base font-semibold text-white">No Learning Path Selected</h3>
-          <p className="mt-1 max-w-md text-xs text-slate-400">
+          <h3 className="mt-4 text-base font-semibold text-[#171411]">No Learning Path Selected</h3>
+          <p className="mt-1 max-w-md text-xs text-[#625644]">
             Select analyzed PDFs above to generate a structured 4-stage study sequence, or open a
             saved path.
           </p>
@@ -419,16 +419,16 @@ export function LearningPath() {
       ) : (
         <div className="space-y-5">
           {/* Progress Header */}
-          <div className="rounded-2xl border border-slate-800/90 bg-[#0d1224] p-5 space-y-4">
+          <div className="rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-5 space-y-4">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
               <div className="min-w-0">
-                <span className="inline-flex items-center gap-1 rounded-full border border-violet-500/25 bg-violet-500/10 px-2.5 py-0.5 text-[11px] font-medium text-violet-300">
+                <span className="inline-flex items-center gap-1 rounded-full border border-violet-500/25 bg-violet-500/10 px-2.5 py-0.5 text-[11px] font-medium text-violet-800">
                   <FiCpu className="h-3 w-3" aria-hidden="true" />
                   AI-Generated ({activePath.generationMeta?.modelUsed || 'Gemini'})
                 </span>
-                <h3 className="mt-2 text-lg font-semibold text-white">{activePath.title}</h3>
+                <h3 className="mt-2 text-lg font-semibold text-[#171411]">{activePath.title}</h3>
                 {activePath.description && (
-                  <p className="mt-1 text-xs text-slate-400">{activePath.description}</p>
+                  <p className="mt-1 text-xs text-[#625644]">{activePath.description}</p>
                 )}
               </div>
 
@@ -445,7 +445,7 @@ export function LearningPath() {
                   type="button"
                   onClick={() => setRegenConfirmOpen(true)}
                   disabled={isRegenerating}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-[#121933] px-3 py-2 text-xs font-medium text-slate-200 hover:border-violet-500/40 disabled:opacity-50"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#C8AF8A] bg-[#FAEFDD] px-3 py-2 text-xs font-medium text-[#171411] hover:border-violet-500/40 disabled:opacity-50"
                 >
                   <FiRefreshCw
                     className={`h-3.5 w-3.5 ${isRegenerating ? 'animate-spin' : ''}`}
@@ -456,7 +456,7 @@ export function LearningPath() {
                 <button
                   type="button"
                   onClick={() => setDeleteTarget(activePath)}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-slate-800 bg-[#090d1b] px-3 py-2 text-xs font-medium text-slate-300 hover:border-rose-500/40 hover:text-rose-200"
+                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] px-3 py-2 text-xs font-medium text-[#2D261E] hover:border-rose-500/40 hover:text-rose-900"
                 >
                   <FiTrash2 className="h-3.5 w-3.5" aria-hidden="true" />
                   <span>Delete</span>
@@ -467,17 +467,17 @@ export function LearningPath() {
             {/* Progress Bar */}
             <div className="space-y-1.5">
               <div className="flex items-center justify-between text-xs">
-                <span className="text-slate-300 font-medium">
+                <span className="text-[#2D261E] font-medium">
                   Progress: {activePath.progress?.completedLessons || 0} of{' '}
                   {activePath.progress?.totalLessons || 0} lessons completed
                 </span>
-                <span className="font-semibold text-teal-300">
+                <span className="font-semibold text-teal-800">
                   {activePath.progress?.percentage || 0}%
                 </span>
               </div>
-              <div className="h-2 w-full overflow-hidden rounded-full bg-slate-800">
+              <div className="h-2 w-full overflow-hidden rounded-full bg-[#E5D3B3]">
                 <div
-                  className="h-full bg-gradient-to-r from-violet-500 to-teal-400 transition-all duration-300"
+                  className="h-full bg-gradient-to-r from-violet-600 to-teal-500 transition-all duration-300"
                   style={{ width: `${activePath.progress?.percentage || 0}%` }}
                 />
               </div>
@@ -501,19 +501,19 @@ export function LearningPath() {
                     className={`rounded-xl border p-3 text-left transition ${
                       isSelected
                         ? 'border-violet-500/50 bg-violet-600/15'
-                        : 'border-slate-800 bg-[#090d1b] hover:border-slate-700'
+                        : 'border-[#D4BE9D] bg-[#FAEFDD] hover:border-[#C8AF8A]'
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <span className="text-[11px] font-semibold uppercase tracking-wider text-violet-300">
+                      <span className="text-[11px] font-semibold uppercase tracking-wider text-violet-800">
                         Stage {idx + 1}
                       </span>
-                      <span className="text-[11px] text-slate-400">
+                      <span className="text-[11px] text-[#625644]">
                         {done}/{total}
                       </span>
                     </div>
-                    <p className="mt-1 text-sm font-semibold text-white">{stage.title}</p>
-                    <p className="mt-0.5 line-clamp-1 text-[11px] text-slate-400">
+                    <p className="mt-1 text-sm font-semibold text-[#171411]">{stage.title}</p>
+                    <p className="mt-0.5 line-clamp-1 text-[11px] text-[#625644]">
                       {stage.description}
                     </p>
                   </button>
@@ -526,12 +526,12 @@ export function LearningPath() {
           <div className="grid gap-5 lg:grid-cols-12 items-start">
             {/* Lesson Cards */}
             <div className="lg:col-span-4 space-y-2.5">
-              <div className="rounded-2xl border border-slate-800/90 bg-[#0d1224] p-4 space-y-2.5">
-                <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+              <div className="rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-4 space-y-2.5">
+                <h4 className="text-xs font-semibold uppercase tracking-wider text-[#625644]">
                   {activeStage?.title} Lessons
                 </h4>
                 {(activeStage?.lessons || []).length === 0 ? (
-                  <p className="text-xs text-slate-400">No lessons in this stage.</p>
+                  <p className="text-xs text-[#625644]">No lessons in this stage.</p>
                 ) : (
                   <div className="space-y-2">
                     {activeStage.lessons.map((lesson) => {
@@ -548,22 +548,22 @@ export function LearningPath() {
                           className={`w-full rounded-xl border p-3 text-left transition ${
                             isCurrent
                               ? 'border-violet-500/50 bg-violet-600/15'
-                              : 'border-slate-800 bg-[#090d1b] hover:border-slate-700'
+                              : 'border-[#D4BE9D] bg-[#FAEFDD] hover:border-[#C8AF8A]'
                           }`}
                         >
                           <div className="flex items-start justify-between gap-2">
-                            <p className="text-xs font-semibold text-white">{lesson.title}</p>
+                            <p className="text-xs font-semibold text-[#171411]">{lesson.title}</p>
                             <StatusIcon
                               className={`h-4 w-4 shrink-0 ${
                                 lesson.status === 'completed'
-                                  ? 'text-teal-400'
+                                  ? 'text-teal-700'
                                   : lesson.status === 'in_progress'
-                                    ? 'text-blue-400'
-                                    : 'text-slate-500'
+                                    ? 'text-blue-700'
+                                    : 'text-[#625644]'
                               }`}
                             />
                           </div>
-                          <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-slate-400">
+                          <div className="mt-2 flex flex-wrap items-center gap-2 text-[11px] text-[#625644]">
                             <span className={`rounded-full border px-2 py-0.5 text-[10px] ${badge.cls}`}>
                               {badge.label}
                             </span>
@@ -583,12 +583,12 @@ export function LearningPath() {
             {/* Active Lesson Content */}
             <div className="lg:col-span-8">
               {!activeLesson ? (
-                <div className="rounded-2xl border border-slate-800/90 bg-[#0d1224] p-8 text-center text-xs text-slate-400">
+                <div className="rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-8 text-center text-xs text-[#625644]">
                   Select a lesson on the left to read its content.
                 </div>
               ) : (
-                <article className="rounded-2xl border border-slate-800/90 bg-[#0d1224] p-5 sm:p-6 space-y-5">
-                  <div className="border-b border-slate-800 pb-4">
+                <article className="rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-5 sm:p-6 space-y-5">
+                  <div className="border-b border-[#D4BE9D] pb-4">
                     <div className="flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">
                         <span
@@ -597,10 +597,10 @@ export function LearningPath() {
                           <ActiveStatusIcon className="h-3 w-3" />
                           {activeStatusBadge.label}
                         </span>
-                        <span className="rounded-full border border-slate-700 bg-slate-800/70 px-2.5 py-0.5 text-[11px] text-slate-300">
+                        <span className="rounded-full border border-[#C8AF8A] bg-[#E5D3B3] px-2.5 py-0.5 text-[11px] text-[#2D261E]">
                           {activeLesson.difficulty}
                         </span>
-                        <span className="inline-flex items-center gap-1 text-[11px] text-slate-400">
+                        <span className="inline-flex items-center gap-1 text-[11px] text-[#625644]">
                           <FiClock className="h-3 w-3" />
                           ~{activeLesson.estimatedMinutes} min
                         </span>
@@ -612,7 +612,7 @@ export function LearningPath() {
                             type="button"
                             onClick={() => handleUpdateStatus(activeLesson.lessonId, 'in_progress')}
                             disabled={isUpdatingProgress}
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-blue-500/40 bg-blue-500/15 px-3 py-1.5 text-xs font-medium text-blue-200 hover:bg-blue-500/25 disabled:opacity-50"
+                            className="inline-flex items-center gap-1.5 rounded-xl border border-blue-500/40 bg-blue-500/15 px-3 py-1.5 text-xs font-medium text-blue-800 hover:bg-blue-500/25 disabled:opacity-50"
                           >
                             <FiPlayCircle className="h-3.5 w-3.5" />
                             <span>Start Lesson</span>
@@ -633,7 +633,7 @@ export function LearningPath() {
                             type="button"
                             onClick={() => handleUpdateStatus(activeLesson.lessonId, 'in_progress')}
                             disabled={isUpdatingProgress}
-                            className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-[#121933] px-3 py-1.5 text-xs font-medium text-slate-200 hover:border-blue-500/40 disabled:opacity-50"
+                            className="inline-flex items-center gap-1.5 rounded-xl border border-[#C8AF8A] bg-[#FAEFDD] px-3 py-1.5 text-xs font-medium text-[#171411] hover:border-blue-500/40 disabled:opacity-50"
                           >
                             <FiRefreshCw className="h-3.5 w-3.5" />
                             <span>Revisit (In Progress)</span>
@@ -642,20 +642,20 @@ export function LearningPath() {
                       </div>
                     </div>
 
-                    <h3 className="mt-3 text-lg font-semibold text-white sm:text-xl">
+                    <h3 className="mt-3 text-lg font-semibold text-[#171411] sm:text-xl">
                       {activeLesson.title}
                     </h3>
                     {activeLesson.topic && (
-                      <p className="mt-0.5 text-xs text-violet-300">Topic: {activeLesson.topic}</p>
+                      <p className="mt-0.5 text-xs text-violet-800">Topic: {activeLesson.topic}</p>
                     )}
                   </div>
 
                   {activeLesson.objectives?.length > 0 && (
-                    <div className="rounded-xl border border-slate-800 bg-[#090d1b] p-4">
-                      <h4 className="text-xs font-semibold uppercase tracking-wider text-violet-300">
+                    <div className="rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] p-4">
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-violet-800">
                         Learning Objectives
                       </h4>
-                      <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-slate-200">
+                      <ul className="mt-2 list-disc space-y-1 pl-5 text-xs text-[#171411]">
                         {activeLesson.objectives.map((obj, i) => (
                           <li key={i}>{obj}</li>
                         ))}
@@ -664,18 +664,18 @@ export function LearningPath() {
                   )}
 
                   <div className="space-y-2">
-                    <h4 className="text-xs font-semibold uppercase tracking-wider text-blue-300">
+                    <h4 className="text-xs font-semibold uppercase tracking-wider text-blue-800">
                       Explanation
                     </h4>
-                    <p className="whitespace-pre-line text-sm leading-relaxed text-slate-200">
+                    <p className="whitespace-pre-line text-sm leading-relaxed text-[#171411]">
                       {activeLesson.explanation}
                     </p>
                   </div>
 
                   {activeLesson.externalContextNote && (
-                    <div className="rounded-xl border border-amber-500/25 bg-amber-500/10 p-3.5 text-xs text-amber-200">
+                    <div className="rounded-xl border border-amber-500/25 bg-amber-500/10 p-3.5 text-xs text-amber-900">
                       <div className="flex items-center gap-1.5 font-semibold">
-                        <FiInfo className="h-3.5 w-3.5 text-amber-400" />
+                        <FiInfo className="h-3.5 w-3.5 text-amber-700" />
                         <span>Additional Educational Context (Beyond Source PDF)</span>
                       </div>
                       <p className="mt-1 leading-relaxed">{activeLesson.externalContextNote}</p>
@@ -684,14 +684,14 @@ export function LearningPath() {
 
                   {activeLesson.importantConcepts?.length > 0 && (
                     <div>
-                      <h4 className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-[#625644]">
                         Important Concepts
                       </h4>
                       <div className="mt-2 flex flex-wrap gap-1.5">
                         {activeLesson.importantConcepts.map((c, i) => (
                           <span
                             key={i}
-                            className="rounded-lg border border-violet-500/25 bg-violet-500/10 px-2.5 py-1 text-xs text-violet-200"
+                            className="rounded-lg border border-violet-500/25 bg-violet-500/10 px-2.5 py-1 text-xs text-violet-800"
                           >
                             {c}
                           </span>
@@ -701,11 +701,11 @@ export function LearningPath() {
                   )}
 
                   {activeLesson.examples?.length > 0 && (
-                    <div className="rounded-xl border border-slate-800 bg-[#090d1b] p-4 space-y-2">
-                      <h4 className="text-xs font-semibold uppercase tracking-wider text-teal-300">
+                    <div className="rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] p-4 space-y-2">
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-teal-800">
                         Source-Based Examples
                       </h4>
-                      <ul className="space-y-2 text-xs leading-relaxed text-slate-200">
+                      <ul className="space-y-2 text-xs leading-relaxed text-[#171411]">
                         {activeLesson.examples.map((ex, i) => (
                           <li key={i} className="border-l-2 border-teal-500/40 pl-3">
                             {ex}
@@ -716,11 +716,11 @@ export function LearningPath() {
                   )}
 
                   {activeLesson.keyTakeaways?.length > 0 && (
-                    <div className="rounded-xl border border-slate-800 bg-[#090d1b] p-4">
-                      <h4 className="text-xs font-semibold uppercase tracking-wider text-indigo-300">
+                    <div className="rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] p-4">
+                      <h4 className="text-xs font-semibold uppercase tracking-wider text-indigo-800">
                         Key Takeaways
                       </h4>
-                      <ul className="mt-2 space-y-1.5 text-xs text-slate-200">
+                      <ul className="mt-2 space-y-1.5 text-xs text-[#171411]">
                         {activeLesson.keyTakeaways.map((t, i) => (
                           <li key={i} className="flex items-start gap-2">
                             <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-indigo-400" />
@@ -732,28 +732,28 @@ export function LearningPath() {
                   )}
 
                   {activeLesson.selfCheckQuestions?.length > 0 && (
-                    <div className="rounded-xl border border-slate-800 bg-[#090d1b] p-4 space-y-2.5">
-                      <h4 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-violet-300">
+                    <div className="rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] p-4 space-y-2.5">
+                      <h4 className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-violet-800">
                         <FiHelpCircle className="h-3.5 w-3.5" />
                         Self-Check Recall
                       </h4>
                       {activeLesson.selfCheckQuestions.map((q, idx) => (
                         <div
                           key={idx}
-                          className="rounded-lg border border-slate-800/80 bg-[#0d1224] p-3 text-xs"
+                          className="rounded-lg border border-[#D4BE9D] bg-[#F8EBD5] p-3 text-xs"
                         >
-                          <p className="font-medium text-slate-100">{q.question}</p>
+                          <p className="font-medium text-[#171411]">{q.question}</p>
                           {q.hint && (
                             <div className="mt-2">
                               {revealedHints[idx] ? (
-                                <p className="text-teal-300">Hint: {q.hint}</p>
+                                <p className="text-teal-800">Hint: {q.hint}</p>
                               ) : (
                                 <button
                                   type="button"
                                   onClick={() =>
                                     setRevealedHints((prev) => ({ ...prev, [idx]: true }))
                                   }
-                                  className="text-[11px] font-medium text-violet-400 hover:text-violet-300"
+                                  className="text-[11px] font-medium text-violet-700 hover:text-violet-900"
                                 >
                                   Reveal hint
                                 </button>
@@ -766,8 +766,8 @@ export function LearningPath() {
                   )}
 
                   {activeLesson.sourceReferences?.length > 0 && (
-                    <div className="space-y-1.5 border-t border-slate-800 pt-4">
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                    <div className="space-y-1.5 border-t border-[#D4BE9D] pt-4">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#625644]">
                         Source References
                       </p>
                       <div className="flex flex-wrap gap-2">
@@ -775,12 +775,12 @@ export function LearningPath() {
                           <Link
                             key={ref.documentId}
                             to={`/document-analysis?doc=${ref.documentId}`}
-                            className="inline-flex items-center gap-1.5 rounded-lg border border-blue-500/25 bg-blue-500/10 px-2.5 py-1 text-[11px] text-blue-200 hover:bg-blue-500/20"
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-blue-500/25 bg-blue-500/10 px-2.5 py-1 text-[11px] text-blue-800 hover:bg-blue-500/20"
                           >
                             <FiBookOpen className="h-3 w-3" />
                             <span>{ref.documentTitle}</span>
                             {ref.pageNumbers?.length > 0 && (
-                              <span className="text-blue-300">
+                              <span className="text-blue-800">
                                 (p.{ref.pageNumbers.join(', ')})
                               </span>
                             )}
@@ -792,11 +792,11 @@ export function LearningPath() {
                   )}
 
                   {nextLesson && (
-                    <div className="flex justify-end border-t border-slate-800 pt-4">
+                    <div className="flex justify-end border-t border-[#D4BE9D] pt-4">
                       <button
                         type="button"
                         onClick={() => handleSelectLesson(nextLesson)}
-                        className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-[#121933] px-4 py-2 text-xs font-medium text-slate-100 hover:border-violet-500/40"
+                        className="inline-flex items-center gap-2 rounded-xl border border-[#C8AF8A] bg-[#FAEFDD] px-4 py-2 text-xs font-medium text-[#171411] hover:border-violet-500/40"
                       >
                         <span>Next Lesson: {nextLesson.title}</span>
                         <FiArrowRight className="h-3.5 w-3.5" />

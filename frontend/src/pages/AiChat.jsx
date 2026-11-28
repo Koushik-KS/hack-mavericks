@@ -257,7 +257,7 @@ export function AiChat() {
         {/* Mobile Sessions Overlay */}
         {mobileSessionsOpen && (
           <div
-            className="fixed inset-0 z-40 bg-black/60 lg:hidden"
+            className="fixed inset-0 z-40 bg-[#171411]/40 lg:hidden"
             onClick={() => setMobileSessionsOpen(false)}
           />
         )}
@@ -266,12 +266,12 @@ export function AiChat() {
         <aside
           className={`${
             mobileSessionsOpen
-              ? 'fixed inset-y-0 left-0 z-50 w-72 bg-[#0a0e1c] p-4 shadow-2xl'
+              ? 'fixed inset-y-0 left-0 z-50 w-72 bg-[#F1E2C7] p-4 shadow-2xl'
               : 'hidden'
-          } lg:static lg:col-span-4 lg:block rounded-2xl border border-slate-800/90 bg-[#0d1224] p-4 space-y-3`}
+          } lg:static lg:col-span-4 lg:block rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-4 space-y-3`}
         >
           <div className="flex items-center justify-between gap-2">
-            <h2 className="text-sm font-semibold text-white">Chat Sessions</h2>
+            <h2 className="text-sm font-semibold text-[#171411]">Chat Sessions</h2>
             <div className="flex items-center gap-1.5">
               <button
                 type="button"
@@ -291,7 +291,7 @@ export function AiChat() {
               <button
                 type="button"
                 onClick={() => setMobileSessionsOpen(false)}
-                className="rounded-lg p-1 text-slate-400 lg:hidden"
+                className="rounded-lg p-1 text-[#625644] lg:hidden"
               >
                 <FiX className="h-4 w-4" />
               </button>
@@ -301,11 +301,11 @@ export function AiChat() {
           {isLoadingSessions ? (
             <LoadingSpinner label="Loading sessions..." />
           ) : sessions.length === 0 ? (
-            <div className="rounded-xl border border-slate-800 bg-[#090d1b] p-5 text-center text-xs text-slate-400">
+            <div className="rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] p-5 text-center text-xs text-[#625644]">
               No chat sessions yet. Select documents on the right to start a grounded study chat.
             </div>
           ) : (
-            <div className="max-h-[580px] overflow-y-auto divide-y divide-slate-800/70 rounded-xl border border-slate-800 bg-[#090d1b]">
+            <div className="max-h-[580px] overflow-y-auto divide-y divide-[#D4BE9D]/75 rounded-xl border border-[#D4BE9D] bg-[#FAEFDD]">
               {sessions.map((sess) => {
                 const isActive = !isCreatingNew && activeSession?.id === sess.id;
                 const isRenaming = renamingId === sess.id;
@@ -314,7 +314,7 @@ export function AiChat() {
                   <div
                     key={sess.id}
                     className={`p-3 transition ${
-                      isActive ? 'bg-violet-600/15' : 'hover:bg-slate-800/35'
+                      isActive ? 'bg-violet-600/15' : 'hover:bg-[#EBD9BA]/60'
                     }`}
                   >
                     {isRenaming ? (
@@ -329,7 +329,7 @@ export function AiChat() {
                             if (e.key === 'Enter') handleSaveRename(sess.id);
                             if (e.key === 'Escape') setRenamingId('');
                           }}
-                          className="w-full rounded-lg border border-violet-500/50 bg-[#0d1224] px-2 py-1 text-xs text-white focus:outline-none"
+                          className="w-full rounded-lg border border-violet-500/50 bg-[#F8EBD5] px-2 py-1 text-xs text-[#171411] focus:outline-none"
                         />
                         <button
                           type="button"
@@ -343,7 +343,7 @@ export function AiChat() {
                           type="button"
                           onClick={() => setRenamingId('')}
                           aria-label="Cancel rename"
-                          className="rounded-lg bg-slate-800 p-1.5 text-slate-300"
+                          className="rounded-lg bg-[#E5D3B3] p-1.5 text-[#2D261E]"
                         >
                           <FiX className="h-3 w-3" />
                         </button>
@@ -355,12 +355,12 @@ export function AiChat() {
                           onClick={() => openSession(sess.id)}
                           className="min-w-0 flex-1 text-left"
                         >
-                          <p className="truncate text-xs font-semibold text-white">{sess.title}</p>
-                          <p className="mt-0.5 text-[11px] text-slate-400">
+                          <p className="truncate text-xs font-semibold text-[#171411]">{sess.title}</p>
+                          <p className="mt-0.5 text-[11px] text-[#625644]">
                             {sess.documentSnapshots?.length || 0} doc(s) • {sess.messageCount || 0}{' '}
                             msgs
                           </p>
-                          <p className="mt-0.5 text-[10px] text-slate-500">
+                          <p className="mt-0.5 text-[10px] text-[#625644]">
                             {formatDateTime(sess.lastMessageAt)}
                           </p>
                         </button>
@@ -373,7 +373,7 @@ export function AiChat() {
                               setRenameText(sess.title);
                             }}
                             aria-label={`Rename ${sess.title}`}
-                            className="rounded-lg p-1 text-slate-400 hover:bg-slate-800 hover:text-slate-100"
+                            className="rounded-lg p-1 text-[#625644] hover:bg-[#E7D4B5] hover:text-[#171411]"
                           >
                             <FiEdit2 className="h-3 w-3" />
                           </button>
@@ -381,7 +381,7 @@ export function AiChat() {
                             type="button"
                             onClick={() => setDeleteTarget(sess)}
                             aria-label={`Delete ${sess.title}`}
-                            className="rounded-lg p-1 text-slate-400 hover:bg-rose-500/10 hover:text-rose-300"
+                            className="rounded-lg p-1 text-[#625644] hover:bg-rose-500/10 hover:text-rose-800"
                           >
                             <FiTrash2 className="h-3 w-3" />
                           </button>
@@ -396,13 +396,13 @@ export function AiChat() {
         </aside>
 
         {/* Main Chat Panel */}
-        <section className="lg:col-span-8 flex flex-col rounded-2xl border border-slate-800/90 bg-[#0d1224] overflow-hidden min-h-[620px]">
+        <section className="lg:col-span-8 flex flex-col rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] overflow-hidden min-h-[620px]">
           {/* Mobile Bar */}
-          <div className="flex items-center justify-between border-b border-slate-800/80 px-4 py-3 lg:hidden">
+          <div className="flex items-center justify-between border-b border-[#D4BE9D] px-4 py-3 lg:hidden">
             <button
               type="button"
               onClick={() => setMobileSessionsOpen(true)}
-              className="inline-flex items-center gap-2 rounded-lg border border-slate-800 bg-[#090d1b] px-3 py-1.5 text-xs text-slate-200"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#D4BE9D] bg-[#FAEFDD] px-3 py-1.5 text-xs text-[#171411]"
             >
               <FiMenu className="h-3.5 w-3.5" />
               <span>Sessions ({sessions.length})</span>
@@ -431,7 +431,7 @@ export function AiChat() {
                       type="button"
                       onClick={() => handleSendMessage(failedMessageRetry)}
                       disabled={isSending}
-                      className="inline-flex items-center gap-1 rounded-lg border border-rose-400/30 bg-rose-500/15 px-2.5 py-1 text-xs font-medium text-rose-100 hover:bg-rose-500/25"
+                      className="inline-flex items-center gap-1 rounded-lg border border-rose-400/30 bg-rose-500/15 px-2.5 py-1 text-xs font-medium text-rose-900 hover:bg-rose-500/25"
                     >
                       <FiRefreshCw className="h-3 w-3" />
                       Retry
@@ -450,12 +450,12 @@ export function AiChat() {
             /* New Session Setup */
             <div className="p-5 sm:p-6 space-y-5">
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-violet-500/25 bg-violet-500/10 text-violet-300">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-violet-500/25 bg-violet-500/10 text-violet-800">
                   <FiMessageSquare className="h-5 w-5" aria-hidden="true" />
                 </div>
                 <div>
-                  <h3 className="text-base font-semibold text-white">Start a Document-Grounded Chat</h3>
-                  <p className="mt-0.5 text-xs text-slate-400">
+                  <h3 className="text-base font-semibold text-[#171411]">Start a Document-Grounded Chat</h3>
+                  <p className="mt-0.5 text-xs text-[#625644]">
                     Choose the exact analyzed PDF(s) you want the AI tutor to reason over and cite.
                   </p>
                 </div>
@@ -493,19 +493,19 @@ export function AiChat() {
             /* Active Chat Conversation */
             <>
               {/* Active Context Bar */}
-              <div className="border-b border-slate-800/80 bg-[#0a0f1f] px-4 py-3 space-y-2.5">
+              <div className="border-b border-[#D4BE9D] bg-[#FAEFDD] px-4 py-3 space-y-2.5">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="min-w-0">
-                    <h3 className="truncate text-sm font-semibold text-white">
+                    <h3 className="truncate text-sm font-semibold text-[#171411]">
                       {activeSession.title}
                     </h3>
                     <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                      <span className="text-[11px] text-slate-400">Context:</span>
+                      <span className="text-[11px] text-[#625644]">Context:</span>
                       {(activeSession.documentSnapshots || []).map((snap) => (
                         <Link
                           key={snap.documentId}
                           to={`/document-analysis?doc=${snap.documentId}`}
-                          className="inline-flex items-center gap-1 rounded-md border border-violet-500/25 bg-violet-500/10 px-2 py-0.5 text-[11px] text-violet-200 hover:bg-violet-500/20"
+                          className="inline-flex items-center gap-1 rounded-md border border-violet-500/25 bg-violet-500/10 px-2 py-0.5 text-[11px] text-violet-800 hover:bg-violet-500/20"
                         >
                           <FiFileText className="h-3 w-3" />
                           <span className="max-w-[160px] truncate">{snap.title}</span>
@@ -522,7 +522,7 @@ export function AiChat() {
                         (activeSession.documentSnapshots || []).map((s) => String(s.documentId))
                       );
                     }}
-                    className="rounded-lg border border-slate-700 bg-[#121933] px-2.5 py-1.5 text-[11px] font-medium text-slate-200 hover:border-violet-500/40"
+                    className="rounded-lg border border-[#C8AF8A] bg-[#FAEFDD] px-2.5 py-1.5 text-[11px] font-medium text-[#171411] hover:border-violet-500/40"
                   >
                     {editingContext ? 'Cancel Context Edit' : 'Change Context'}
                   </button>
@@ -530,8 +530,8 @@ export function AiChat() {
 
                 {editingContext && (
                   <div className="rounded-xl border border-amber-500/25 bg-amber-500/5 p-3 space-y-3">
-                    <div className="flex items-start gap-2 text-xs text-amber-200">
-                      <FiAlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-400" />
+                    <div className="flex items-start gap-2 text-xs text-amber-900">
+                      <FiAlertTriangle className="mt-0.5 h-4 w-4 shrink-0 text-amber-700" />
                       <span>
                         Changing the document context applies to all future responses in this
                         session. To keep existing context unchanged, click New Chat instead.
@@ -561,10 +561,10 @@ export function AiChat() {
               <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 max-h-[500px]">
                 {(!activeSession.messages || activeSession.messages.length === 0) && (
                   <div className="py-8 text-center space-y-4">
-                    <p className="text-sm font-medium text-slate-200">
+                    <p className="text-sm font-medium text-[#171411]">
                       Ask anything about your selected study material
                     </p>
-                    <p className="mx-auto max-w-md text-xs text-slate-400">
+                    <p className="mx-auto max-w-md text-xs text-[#625644]">
                       KNOWORA grounds answers in your selected PDFs, cites exact pages when
                       supported, and tells you clearly when evidence is missing.
                     </p>
@@ -575,7 +575,7 @@ export function AiChat() {
                           type="button"
                           onClick={() => handleSendMessage(prompt)}
                           disabled={isSending}
-                          className="rounded-xl border border-slate-800 bg-[#090d1b] px-3 py-2 text-xs text-slate-300 transition hover:border-violet-500/40 hover:text-white"
+                          className="rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] px-3 py-2 text-xs text-[#2D261E] transition hover:border-violet-500/40 hover:text-[#171411]"
                         >
                           {prompt}
                         </button>
@@ -594,20 +594,20 @@ export function AiChat() {
                       <div
                         className={`max-w-[88%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
                           isUser
-                            ? 'bg-violet-600/25 border border-violet-500/35 text-slate-100'
-                            : 'bg-[#090d1b] border border-slate-800 text-slate-200'
+                            ? 'bg-violet-600/25 border border-violet-500/35 text-[#171411]'
+                            : 'bg-[#FAEFDD] border border-[#D4BE9D] text-[#171411]'
                         }`}
                       >
                         {!isUser && (msg.insufficientSourceContext || msg.includesExternalKnowledge) && (
                           <div className="mb-2 flex flex-wrap gap-1.5">
                             {msg.insufficientSourceContext && (
-                              <span className="inline-flex items-center gap-1 rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-medium text-amber-200">
+                              <span className="inline-flex items-center gap-1 rounded-md border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 text-[10px] font-medium text-amber-900">
                                 <FiAlertTriangle className="h-3 w-3" />
                                 Limited evidence in selected documents
                               </span>
                             )}
                             {msg.includesExternalKnowledge && (
-                              <span className="inline-flex items-center gap-1 rounded-md border border-blue-500/30 bg-blue-500/10 px-2 py-0.5 text-[10px] font-medium text-blue-200">
+                              <span className="inline-flex items-center gap-1 rounded-md border border-blue-500/30 bg-blue-500/10 px-2 py-0.5 text-[10px] font-medium text-blue-800">
                                 <FiInfo className="h-3 w-3" />
                                 Includes general knowledge
                               </span>
@@ -618,17 +618,17 @@ export function AiChat() {
                         <p className="whitespace-pre-line text-xs sm:text-sm">{msg.content}</p>
 
                         {!isUser && msg.citations?.length > 0 && (
-                          <div className="mt-3 border-t border-slate-800/80 pt-2.5 space-y-1.5">
-                            <p className="text-[10px] font-semibold uppercase tracking-wider text-slate-400">
+                          <div className="mt-3 border-t border-[#D4BE9D] pt-2.5 space-y-1.5">
+                            <p className="text-[10px] font-semibold uppercase tracking-wider text-[#625644]">
                               Source Citations
                             </p>
                             {msg.citations.map((cit, idx) => (
                               <div
                                 key={`${cit.documentId}-${idx}`}
-                                className="rounded-lg border border-slate-800/90 bg-[#0d1224] p-2 text-[11px]"
+                                className="rounded-lg border border-[#D4BE9D] bg-[#F8EBD5] p-2 text-[11px]"
                               >
                                 <div className="flex flex-wrap items-center justify-between gap-2">
-                                  <span className="inline-flex items-center gap-1 font-medium text-teal-300">
+                                  <span className="inline-flex items-center gap-1 font-medium text-teal-800">
                                     <FiBookOpen className="h-3 w-3" />
                                     {cit.documentTitle}
                                   </span>
@@ -637,7 +637,7 @@ export function AiChat() {
                                       <Link
                                         key={p}
                                         to={`/document-analysis?doc=${cit.documentId}`}
-                                        className="inline-flex items-center gap-0.5 rounded border border-blue-500/25 bg-blue-500/10 px-1.5 py-0.5 text-[10px] text-blue-300 hover:bg-blue-500/20"
+                                        className="inline-flex items-center gap-0.5 rounded border border-blue-500/25 bg-blue-500/10 px-1.5 py-0.5 text-[10px] text-blue-800 hover:bg-blue-500/20"
                                       >
                                         p.{p}
                                         <FiExternalLink className="h-2.5 w-2.5" />
@@ -646,7 +646,7 @@ export function AiChat() {
                                   </div>
                                 </div>
                                 {cit.excerpt && (
-                                  <p className="mt-1 italic text-slate-400">“{cit.excerpt}”</p>
+                                  <p className="mt-1 italic text-[#625644]">“{cit.excerpt}”</p>
                                 )}
                               </div>
                             ))}
@@ -659,8 +659,8 @@ export function AiChat() {
 
                 {isSending && (
                   <div className="flex justify-start">
-                    <div className="inline-flex items-center gap-2 rounded-2xl border border-slate-800 bg-[#090d1b] px-4 py-3 text-xs text-slate-300">
-                      <FiLoader className="h-4 w-4 animate-spin text-violet-400" />
+                    <div className="inline-flex items-center gap-2 rounded-2xl border border-[#D4BE9D] bg-[#FAEFDD] px-4 py-3 text-xs text-[#2D261E]">
+                      <FiLoader className="h-4 w-4 animate-spin text-violet-700" />
                       <span>Searching selected documents and composing grounded response...</span>
                     </div>
                   </div>
@@ -670,7 +670,7 @@ export function AiChat() {
               </div>
 
               {/* Message Composer */}
-              <div className="border-t border-slate-800/80 bg-[#0a0f1f] p-3.5">
+              <div className="border-t border-[#D4BE9D] bg-[#FAEFDD] p-3.5">
                 <div className="flex items-end gap-2">
                   <textarea
                     rows={2}
@@ -685,7 +685,7 @@ export function AiChat() {
                     disabled={isSending}
                     maxLength={MAX_MESSAGE_CHARS}
                     placeholder="Ask a question about your selected PDFs... (Enter to send, Shift+Enter for newline)"
-                    className="flex-1 resize-none rounded-xl border border-slate-800 bg-[#0d1224] px-3.5 py-2.5 text-sm text-slate-100 placeholder-slate-500 focus:border-violet-500/60 focus:outline-none disabled:opacity-60"
+                    className="flex-1 resize-none rounded-xl border border-[#D4BE9D] bg-[#F8EBD5] px-3.5 py-2.5 text-sm text-[#171411] placeholder-[#8C7A62] focus:border-violet-500/60 focus:outline-none disabled:opacity-60"
                   />
                   <button
                     type="button"
@@ -702,7 +702,7 @@ export function AiChat() {
                     <span className="hidden sm:inline">Send</span>
                   </button>
                 </div>
-                <div className="mt-1.5 flex items-center justify-between text-[10px] text-slate-500">
+                <div className="mt-1.5 flex items-center justify-between text-[10px] text-[#625644]">
                   <span>Enter to send • Shift+Enter for new line</span>
                   <span>
                     {messageInput.length}/{MAX_MESSAGE_CHARS}

@@ -122,10 +122,10 @@ export function PdfViewer({ documentId, initialPage = 1 }) {
   return (
     <div
       ref={containerRef}
-      className="flex flex-col rounded-xl border border-slate-800 bg-[#090d1b] overflow-hidden"
+      className="flex flex-col rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] overflow-hidden"
     >
       {/* Toolbar */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 bg-[#0d1326] px-3 py-2.5">
+      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#D4BE9D] bg-[#F8EBD5] px-3 py-2.5">
         {/* Page Navigation */}
         <div className="flex items-center gap-1.5">
           <button
@@ -133,7 +133,7 @@ export function PdfViewer({ documentId, initialPage = 1 }) {
             onClick={() => goToPage(currentPage - 1)}
             disabled={currentPage <= 1 || !numPages}
             aria-label="Previous PDF page"
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-800 bg-[#090d1b] text-slate-300 transition hover:border-slate-700 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#D4BE9D] bg-[#FAEFDD] text-[#625644] transition hover:border-[#BBA17B] hover:text-[#171411] disabled:cursor-not-allowed disabled:opacity-40"
           >
             <FiChevronLeft className="h-4 w-4" />
           </button>
@@ -145,9 +145,9 @@ export function PdfViewer({ documentId, initialPage = 1 }) {
               value={pageInput}
               onChange={(e) => setPageInput(e.target.value)}
               aria-label="Current PDF page"
-              className="h-8 w-12 rounded-lg border border-slate-800 bg-[#090d1b] text-center text-xs text-slate-100 focus:border-violet-500/60 focus:outline-none"
+              className="h-8 w-12 rounded-lg border border-[#D4BE9D] bg-[#FAEFDD] text-center text-xs text-[#171411] focus:border-violet-500/60 focus:outline-none"
             />
-            <span className="text-slate-400">/ {numPages || '—'}</span>
+            <span className="text-[#625644]">/ {numPages || '—'}</span>
           </form>
 
           <button
@@ -155,7 +155,7 @@ export function PdfViewer({ documentId, initialPage = 1 }) {
             onClick={() => goToPage(currentPage + 1)}
             disabled={!numPages || currentPage >= numPages}
             aria-label="Next PDF page"
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-800 bg-[#090d1b] text-slate-300 transition hover:border-slate-700 hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#D4BE9D] bg-[#FAEFDD] text-[#625644] transition hover:border-[#BBA17B] hover:text-[#171411] disabled:cursor-not-allowed disabled:opacity-40"
           >
             <FiChevronRight className="h-4 w-4" />
           </button>
@@ -171,12 +171,12 @@ export function PdfViewer({ documentId, initialPage = 1 }) {
             }}
             aria-label="Zoom out"
             title="Zoom out"
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-800 bg-[#090d1b] text-slate-300 transition hover:border-slate-700 hover:text-white"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#D4BE9D] bg-[#FAEFDD] text-[#625644] transition hover:border-[#BBA17B] hover:text-[#171411]"
           >
             <FiZoomOut className="h-3.5 w-3.5" />
           </button>
 
-          <span className="min-w-[46px] text-center text-xs text-slate-300">
+          <span className="min-w-[46px] text-center text-xs text-[#171411]">
             {fitWidth ? 'Fit' : `${Math.round(scale * 100)}%`}
           </span>
 
@@ -188,7 +188,7 @@ export function PdfViewer({ documentId, initialPage = 1 }) {
             }}
             aria-label="Zoom in"
             title="Zoom in"
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-800 bg-[#090d1b] text-slate-300 transition hover:border-slate-700 hover:text-white"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#D4BE9D] bg-[#FAEFDD] text-[#625644] transition hover:border-[#BBA17B] hover:text-[#171411]"
           >
             <FiZoomIn className="h-3.5 w-3.5" />
           </button>
@@ -201,8 +201,8 @@ export function PdfViewer({ documentId, initialPage = 1 }) {
             }}
             className={`h-8 rounded-lg border px-2.5 text-xs font-medium transition ${
               fitWidth
-                ? 'border-violet-500/40 bg-violet-500/15 text-violet-200'
-                : 'border-slate-800 bg-[#090d1b] text-slate-300 hover:text-white'
+                ? 'border-violet-500/45 bg-violet-500/15 text-violet-800'
+                : 'border-[#D4BE9D] bg-[#FAEFDD] text-[#625644] hover:text-[#171411]'
             }`}
           >
             Fit width
@@ -213,7 +213,7 @@ export function PdfViewer({ documentId, initialPage = 1 }) {
             onClick={handleToggleFullscreen}
             aria-label={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
             title={isFullscreen ? 'Exit fullscreen' : 'Fullscreen'}
-            className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-800 bg-[#090d1b] text-slate-300 transition hover:border-slate-700 hover:text-white"
+            className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#D4BE9D] bg-[#FAEFDD] text-[#625644] transition hover:border-[#BBA17B] hover:text-[#171411]"
           >
             {isFullscreen ? (
               <FiMinimize2 className="h-3.5 w-3.5" />
@@ -227,13 +227,13 @@ export function PdfViewer({ documentId, initialPage = 1 }) {
       {/* Viewer Body */}
       <div
         ref={canvasBoxRef}
-        className={`flex justify-center overflow-auto bg-[#060811] p-4 ${
+        className={`flex justify-center overflow-auto bg-[#E9D7BA] p-4 ${
           isFullscreen ? 'flex-1' : 'max-h-[680px] min-h-[420px]'
         }`}
       >
         {isLoadingFile && (
-          <div className="flex flex-col items-center justify-center gap-2 py-16 text-slate-400">
-            <FiLoader className="h-6 w-6 animate-spin text-violet-400" aria-hidden="true" />
+          <div className="flex flex-col items-center justify-center gap-2 py-16 text-[#625644]">
+            <FiLoader className="h-6 w-6 animate-spin text-violet-600" aria-hidden="true" />
             <span className="text-xs">Loading secure PDF document...</span>
           </div>
         )}
@@ -247,7 +247,7 @@ export function PdfViewer({ documentId, initialPage = 1 }) {
                 <button
                   type="button"
                   onClick={loadPdf}
-                  className="inline-flex items-center gap-1 rounded-lg border border-rose-400/30 bg-rose-500/15 px-2.5 py-1 text-xs font-medium text-rose-100 hover:bg-rose-500/25"
+                  className="inline-flex items-center gap-1 rounded-lg border border-rose-500/35 bg-rose-500/15 px-2.5 py-1 text-xs font-medium text-rose-800 hover:bg-rose-500/25"
                 >
                   <FiRefreshCw className="h-3 w-3" />
                   Retry
@@ -268,8 +268,8 @@ export function PdfViewer({ documentId, initialPage = 1 }) {
               setLoadError('Unable to render this PDF in the viewer.');
             }}
             loading={
-              <div className="flex flex-col items-center justify-center gap-2 py-16 text-slate-400">
-                <FiLoader className="h-6 w-6 animate-spin text-violet-400" aria-hidden="true" />
+              <div className="flex flex-col items-center justify-center gap-2 py-16 text-[#625644]">
+                <FiLoader className="h-6 w-6 animate-spin text-violet-600" aria-hidden="true" />
                 <span className="text-xs">Rendering PDF pages...</span>
               </div>
             }
@@ -280,7 +280,7 @@ export function PdfViewer({ documentId, initialPage = 1 }) {
               scale={fitWidth ? 1 : scale}
               renderTextLayer
               renderAnnotationLayer
-              className="shadow-xl shadow-black/50"
+              className="shadow-lg shadow-[#625644]/20"
             />
           </PdfDocument>
         )}

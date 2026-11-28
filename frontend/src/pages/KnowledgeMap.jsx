@@ -224,10 +224,10 @@ export function KnowledgeMap() {
   return (
     <div className="space-y-6">
       {/* Page Header */}
-      <section className="flex flex-col gap-4 rounded-2xl border border-slate-800/90 bg-[#0d1224] p-5 sm:flex-row sm:items-center sm:justify-between">
+      <section className="flex flex-col gap-4 rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-5 sm:flex-row sm:items-center sm:justify-between">
         <div>
-          <h2 className="text-xl font-semibold tracking-tight text-white">Knowledge Map</h2>
-          <p className="mt-1 text-sm text-slate-400">
+          <h2 className="text-xl font-semibold tracking-tight text-[#171411]">Knowledge Map</h2>
+          <p className="mt-1 text-sm text-[#625644]">
             Explore an interactive concept graph built from your selected PDF documents, with
             source-supported and AI-inferred relationships.
           </p>
@@ -273,8 +273,8 @@ export function KnowledgeMap() {
               title="1. Select Documents for Knowledge Map"
             />
 
-            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-800/80 bg-[#0d1224] px-4 py-3">
-              <p className="text-xs text-slate-400">
+            <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[#D4BE9D] bg-[#F8EBD5] px-4 py-3">
+              <p className="text-xs text-[#625644]">
                 {selectedDocIds.length === 0
                   ? 'Select at least one analyzed PDF above to generate a knowledge map.'
                   : `Ready to map concepts across ${selectedDocIds.length} selected document${
@@ -303,27 +303,27 @@ export function KnowledgeMap() {
           </div>
 
           {/* Saved Maps List */}
-          <div className="lg:col-span-5 rounded-2xl border border-slate-800/90 bg-[#0d1224] p-4 space-y-3">
+          <div className="lg:col-span-5 rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-4 space-y-3">
             <div className="flex items-center justify-between">
-              <h3 className="text-sm font-semibold text-white">Saved Knowledge Maps</h3>
-              <span className="text-[11px] text-slate-400">{savedMaps.length} saved</span>
+              <h3 className="text-sm font-semibold text-[#171411]">Saved Knowledge Maps</h3>
+              <span className="text-[11px] text-[#625644]">{savedMaps.length} saved</span>
             </div>
 
             {isLoadingList ? (
               <LoadingSpinner label="Loading saved maps..." />
             ) : savedMaps.length === 0 ? (
-              <div className="rounded-xl border border-slate-800 bg-[#090d1b] p-5 text-center text-xs text-slate-400">
+              <div className="rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] p-5 text-center text-xs text-[#625644]">
                 No saved knowledge maps yet. Select documents on the left and click Generate.
               </div>
             ) : (
-              <div className="max-h-64 overflow-y-auto divide-y divide-slate-800/70 rounded-xl border border-slate-800 bg-[#090d1b]">
+              <div className="max-h-64 overflow-y-auto divide-y divide-[#D4BE9D]/75 rounded-xl border border-[#D4BE9D] bg-[#FAEFDD]">
                 {savedMaps.map((map) => {
                   const isActive = activeMap?.id === map.id;
                   return (
                     <div
                       key={map.id}
                       className={`flex items-center justify-between gap-2 p-3 transition ${
-                        isActive ? 'bg-violet-600/15' : 'hover:bg-slate-800/35'
+                        isActive ? 'bg-violet-600/15' : 'hover:bg-[#EBD9BA]/60'
                       }`}
                     >
                       <button
@@ -331,8 +331,8 @@ export function KnowledgeMap() {
                         onClick={() => openSavedMap(map.id)}
                         className="min-w-0 flex-1 text-left"
                       >
-                        <p className="truncate text-xs font-semibold text-white">{map.title}</p>
-                        <p className="mt-0.5 text-[11px] text-slate-400">
+                        <p className="truncate text-xs font-semibold text-[#171411]">{map.title}</p>
+                        <p className="mt-0.5 text-[11px] text-[#625644]">
                           {map.generationMeta?.nodeCount || 0} concepts •{' '}
                           {map.generationMeta?.edgeCount || 0} links •{' '}
                           {formatDateTime(map.updatedAt)}
@@ -342,7 +342,7 @@ export function KnowledgeMap() {
                         type="button"
                         onClick={() => setDeleteTarget(map)}
                         aria-label={`Delete ${map.title}`}
-                        className="rounded-lg p-1.5 text-slate-400 hover:bg-rose-500/10 hover:text-rose-300"
+                        className="rounded-lg p-1.5 text-[#625644] hover:bg-rose-500/10 hover:text-rose-800"
                       >
                         <FiTrash2 className="h-3.5 w-3.5" />
                       </button>
@@ -359,12 +359,12 @@ export function KnowledgeMap() {
       {isLoadingMap ? (
         <LoadingSpinner label="Loading knowledge graph..." />
       ) : !activeMap ? (
-        <div className="flex flex-col items-center justify-center rounded-2xl border border-slate-800/90 bg-[#0d1224] p-12 text-center">
-          <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-violet-500/25 bg-violet-500/10 text-violet-300">
+        <div className="flex flex-col items-center justify-center rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-12 text-center">
+          <div className="flex h-12 w-12 items-center justify-center rounded-xl border border-violet-500/25 bg-violet-500/10 text-violet-800">
             <FiShare2 className="h-6 w-6" aria-hidden="true" />
           </div>
-          <h3 className="mt-4 text-base font-semibold text-white">No Knowledge Map Selected</h3>
-          <p className="mt-1 max-w-md text-xs text-slate-400">
+          <h3 className="mt-4 text-base font-semibold text-[#171411]">No Knowledge Map Selected</h3>
+          <p className="mt-1 max-w-md text-xs text-[#625644]">
             Select one or more analyzed documents above and generate an interactive concept map, or
             choose an existing map from your saved list.
           </p>
@@ -372,21 +372,21 @@ export function KnowledgeMap() {
       ) : (
         <div className="space-y-4">
           {/* Map Header Bar */}
-          <div className="flex flex-col gap-3 rounded-2xl border border-slate-800/90 bg-[#0d1224] p-4 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex flex-col gap-3 rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1 rounded-full border border-violet-500/25 bg-violet-500/10 px-2.5 py-0.5 text-[11px] font-medium text-violet-300">
+                <span className="inline-flex items-center gap-1 rounded-full border border-violet-500/25 bg-violet-500/10 px-2.5 py-0.5 text-[11px] font-medium text-violet-800">
                   <FiCpu className="h-3 w-3" aria-hidden="true" />
                   AI-Generated ({activeMap.generationMeta?.modelUsed || 'Gemini'})
                 </span>
-                <span className="text-[11px] text-slate-400">
+                <span className="text-[11px] text-[#625644]">
                   {activeMap.nodes?.length || 0} concepts • {activeMap.edges?.length || 0} links
                 </span>
               </div>
-              <h3 className="mt-1.5 truncate text-base font-semibold text-white">
+              <h3 className="mt-1.5 truncate text-base font-semibold text-[#171411]">
                 {activeMap.title}
               </h3>
-              <p className="mt-0.5 text-[11px] text-slate-400">
+              <p className="mt-0.5 text-[11px] text-[#625644]">
                 Sources:{' '}
                 {(activeMap.documentSnapshots || []).map((s) => s.title).join(', ') ||
                   'Selected documents'}
@@ -398,7 +398,7 @@ export function KnowledgeMap() {
                 type="button"
                 onClick={() => setRegenConfirmOpen(true)}
                 disabled={isRegenerating}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-700 bg-[#121933] px-3 py-2 text-xs font-medium text-slate-200 transition hover:border-violet-500/40 hover:text-white disabled:opacity-50"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#C8AF8A] bg-[#FAEFDD] px-3 py-2 text-xs font-medium text-[#171411] transition hover:border-violet-500/40 hover:text-[#171411] disabled:opacity-50"
               >
                 <FiRefreshCw
                   className={`h-3.5 w-3.5 ${isRegenerating ? 'animate-spin' : ''}`}
@@ -409,7 +409,7 @@ export function KnowledgeMap() {
               <button
                 type="button"
                 onClick={() => setDeleteTarget(activeMap)}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-slate-800 bg-[#090d1b] px-3 py-2 text-xs font-medium text-slate-300 transition hover:border-rose-500/40 hover:text-rose-200"
+                className="inline-flex items-center gap-1.5 rounded-xl border border-[#D4BE9D] bg-[#FAEFDD] px-3 py-2 text-xs font-medium text-[#2D261E] transition hover:border-rose-500/40 hover:text-rose-900"
               >
                 <FiTrash2 className="h-3.5 w-3.5" aria-hidden="true" />
                 <span>Delete</span>
@@ -418,9 +418,9 @@ export function KnowledgeMap() {
           </div>
 
           {activeMap.generationMeta?.warnings?.length > 0 && (
-            <div className="rounded-xl border border-amber-500/25 bg-amber-500/10 px-4 py-3 text-xs text-amber-200">
+            <div className="rounded-xl border border-amber-500/25 bg-amber-500/10 px-4 py-3 text-xs text-amber-900">
               <div className="flex items-center gap-2 font-semibold">
-                <FiAlertTriangle className="h-4 w-4 text-amber-400" />
+                <FiAlertTriangle className="h-4 w-4 text-amber-700" />
                 <span>Generation Notes</span>
               </div>
               <ul className="mt-1 list-disc pl-5 space-y-0.5">
@@ -442,37 +442,37 @@ export function KnowledgeMap() {
               />
             </div>
 
-            <aside className="xl:col-span-4 rounded-2xl border border-slate-800/90 bg-[#0d1224] p-5 space-y-4">
+            <aside className="xl:col-span-4 rounded-2xl border border-[#D4BE9D] bg-[#F8EBD5] p-5 space-y-4">
               {!selectedNode ? (
-                <div className="py-8 text-center text-xs text-slate-400">
+                <div className="py-8 text-center text-xs text-[#625644]">
                   Click any concept node in the graph to inspect its definition, connections, and
                   source page references.
                 </div>
               ) : (
                 <>
-                  <div className="border-b border-slate-800 pb-3">
+                  <div className="border-b border-[#D4BE9D] pb-3">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded border border-violet-500/30 bg-violet-500/10 px-2 py-0.5 text-[10px] font-medium text-violet-300">
+                      <span className="rounded border border-violet-500/30 bg-violet-500/10 px-2 py-0.5 text-[10px] font-medium text-violet-800">
                         {selectedNode.category || 'Concept'}
                       </span>
-                      <span className="rounded border border-slate-700 bg-slate-800 px-2 py-0.5 text-[10px] text-slate-300">
+                      <span className="rounded border border-[#C8AF8A] bg-[#E5D3B3] px-2 py-0.5 text-[10px] text-[#2D261E]">
                         {selectedNode.difficulty || 'Unspecified'}
                       </span>
                     </div>
-                    <h4 className="mt-2 text-base font-semibold text-white">
+                    <h4 className="mt-2 text-base font-semibold text-[#171411]">
                       {selectedNode.label}
                     </h4>
                     {selectedNode.shortDescription && (
-                      <p className="mt-1 text-xs text-slate-300">{selectedNode.shortDescription}</p>
+                      <p className="mt-1 text-xs text-[#2D261E]">{selectedNode.shortDescription}</p>
                     )}
                   </div>
 
                   {selectedNode.explanation && (
                     <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-violet-300">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-violet-800">
                         Explanation
                       </p>
-                      <p className="mt-1 text-xs leading-relaxed text-slate-200">
+                      <p className="mt-1 text-xs leading-relaxed text-[#171411]">
                         {selectedNode.explanation}
                       </p>
                     </div>
@@ -480,10 +480,10 @@ export function KnowledgeMap() {
 
                   {selectedNode.importance && (
                     <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-teal-300">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-teal-800">
                         Why It Matters
                       </p>
-                      <p className="mt-1 text-xs leading-relaxed text-slate-300">
+                      <p className="mt-1 text-xs leading-relaxed text-[#2D261E]">
                         {selectedNode.importance}
                       </p>
                     </div>
@@ -492,7 +492,7 @@ export function KnowledgeMap() {
                   {/* Prerequisites & Related Concepts */}
                   {nodeConnections.prerequisites.length > 0 && (
                     <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-blue-300">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-blue-800">
                         Prerequisites
                       </p>
                       <div className="mt-1.5 space-y-1.5">
@@ -501,10 +501,10 @@ export function KnowledgeMap() {
                             key={edge.edgeId}
                             type="button"
                             onClick={() => setSelectedNodeId(node.nodeId)}
-                            className="flex w-full items-center justify-between gap-2 rounded-lg border border-slate-800 bg-[#090d1b] px-2.5 py-1.5 text-left text-xs text-slate-200 hover:border-violet-500/40"
+                            className="flex w-full items-center justify-between gap-2 rounded-lg border border-[#D4BE9D] bg-[#FAEFDD] px-2.5 py-1.5 text-left text-xs text-[#171411] hover:border-violet-500/40"
                           >
                             <span className="truncate font-medium">{node.label}</span>
-                            <span className="shrink-0 text-[10px] text-slate-400">
+                            <span className="shrink-0 text-[10px] text-[#625644]">
                               {edge.grounding === 'ai_inferred' ? 'AI-inferred' : edge.relationshipType}
                             </span>
                           </button>
@@ -515,7 +515,7 @@ export function KnowledgeMap() {
 
                   {nodeConnections.related.length > 0 && (
                     <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-indigo-300">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-indigo-800">
                         Connected Concepts
                       </p>
                       <div className="mt-1.5 space-y-1.5">
@@ -524,18 +524,18 @@ export function KnowledgeMap() {
                             key={edge.edgeId}
                             type="button"
                             onClick={() => setSelectedNodeId(node.nodeId)}
-                            className="w-full rounded-lg border border-slate-800 bg-[#090d1b] p-2 text-left hover:border-violet-500/40"
+                            className="w-full rounded-lg border border-[#D4BE9D] bg-[#FAEFDD] p-2 text-left hover:border-violet-500/40"
                           >
                             <div className="flex items-center justify-between gap-2 text-xs">
-                              <span className="flex items-center gap-1.5 font-medium text-slate-100 truncate">
-                                <FiGitBranch className="h-3 w-3 shrink-0 text-violet-400" />
+                              <span className="flex items-center gap-1.5 font-medium text-[#171411] truncate">
+                                <FiGitBranch className="h-3 w-3 shrink-0 text-violet-700" />
                                 {node.label}
                               </span>
                               <span
                                 className={`shrink-0 rounded px-1.5 py-0.5 text-[10px] ${
                                   edge.grounding === 'ai_inferred'
-                                    ? 'bg-amber-500/15 text-amber-300'
-                                    : 'bg-violet-500/15 text-violet-300'
+                                    ? 'bg-amber-500/15 text-amber-800'
+                                    : 'bg-violet-500/15 text-violet-800'
                                 }`}
                               >
                                 {edge.label}
@@ -543,7 +543,7 @@ export function KnowledgeMap() {
                               </span>
                             </div>
                             {edge.explanation && (
-                              <p className="mt-1 text-[11px] text-slate-400">
+                              <p className="mt-1 text-[11px] text-[#625644]">
                                 {direction === 'incoming' ? '← ' : '→ '}
                                 {edge.explanation}
                               </p>
@@ -557,17 +557,17 @@ export function KnowledgeMap() {
                   {/* Source References */}
                   {selectedNode.sourceReferences?.length > 0 && (
                     <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#625644]">
                         Source Documents & Pages
                       </p>
                       <div className="mt-1.5 space-y-1.5">
                         {selectedNode.sourceReferences.map((ref) => (
                           <div
                             key={ref.documentId}
-                            className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-800 bg-[#090d1b] px-2.5 py-2 text-xs"
+                            className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-[#D4BE9D] bg-[#FAEFDD] px-2.5 py-2 text-xs"
                           >
-                            <span className="flex items-center gap-1.5 text-slate-200 truncate max-w-[190px]">
-                              <FiBookOpen className="h-3.5 w-3.5 shrink-0 text-teal-400" />
+                            <span className="flex items-center gap-1.5 text-[#171411] truncate max-w-[190px]">
+                              <FiBookOpen className="h-3.5 w-3.5 shrink-0 text-teal-700" />
                               <span className="truncate">{ref.documentTitle}</span>
                             </span>
                             <div className="flex items-center gap-1">
@@ -575,7 +575,7 @@ export function KnowledgeMap() {
                                 <Link
                                   key={p}
                                   to={`/document-analysis?doc=${ref.documentId}`}
-                                  className="inline-flex items-center gap-0.5 rounded border border-blue-500/25 bg-blue-500/10 px-1.5 py-0.5 text-[10px] text-blue-300 hover:bg-blue-500/20"
+                                  className="inline-flex items-center gap-0.5 rounded border border-blue-500/25 bg-blue-500/10 px-1.5 py-0.5 text-[10px] text-blue-800 hover:bg-blue-500/20"
                                 >
                                   p.{p}
                                   <FiExternalLink className="h-2.5 w-2.5" />
@@ -584,7 +584,7 @@ export function KnowledgeMap() {
                               {(!ref.pageNumbers || ref.pageNumbers.length === 0) && (
                                 <Link
                                   to={`/document-analysis?doc=${ref.documentId}`}
-                                  className="inline-flex items-center gap-1 text-[10px] text-blue-300 hover:underline"
+                                  className="inline-flex items-center gap-1 text-[10px] text-blue-800 hover:underline"
                                 >
                                   Open <FiArrowRight className="h-2.5 w-2.5" />
                                 </Link>
@@ -599,17 +599,17 @@ export function KnowledgeMap() {
                   {/* Evidence Snippets */}
                   {selectedNode.evidenceSnippets?.length > 0 && (
                     <div>
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#625644]">
                         Supporting Evidence
                       </p>
                       <div className="mt-1.5 space-y-2">
                         {selectedNode.evidenceSnippets.map((snip, i) => (
                           <blockquote
                             key={i}
-                            className="rounded-lg border-l-2 border-teal-500/50 bg-[#090d1b] px-3 py-2 text-[11px] italic text-slate-300"
+                            className="rounded-lg border-l-2 border-teal-500/50 bg-[#FAEFDD] px-3 py-2 text-[11px] italic text-[#2D261E]"
                           >
                             “{snip.quote}”
-                            <footer className="mt-1 not-italic text-[10px] text-slate-500">
+                            <footer className="mt-1 not-italic text-[10px] text-[#625644]">
                               {snip.documentTitle} • p.{snip.pageNumber}
                             </footer>
                           </blockquote>
