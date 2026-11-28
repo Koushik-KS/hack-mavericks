@@ -1022,7 +1022,12 @@ export async function generateStudioModeContent(
 export async function sendStudioFollowupMessage(
   userId,
   sessionId,
-  { content = '' } = {},
+  {
+    content = '',
+    includeSourceContext = true,
+    attachedSessionId = null,
+    attachedDocumentId = null,
+  } = {},
   aiClientOverride = null
 ) {
   const cleanContent = typeof content === 'string' ? content.trim() : '';
@@ -1034,6 +1039,37 @@ export async function sendStudioFollowupMessage(
   }
 
   const session = await getOwnedStudioSession(userId, sessionId);
+
+  if (
+    attachedSessionId !== null &&
+    attachedSessionId !== undefined &&
+    String(attachedSessionId).trim() !== '' &&
+    String(attachedSessionId).trim() !== String(session._id)
+  ) {
+    throw new AppError(
+      'Selected source does not belong to the active learning session.',
+      400,
+      'SOURCE_SESSION_MISMATCH'
+    );
+  }
+
+  if (
+    attachedDocumentId !== null &&
+    attachedDocumentId !== undefined &&
+    String(attachedDocumentId).trim() !== ''
+  ) {
+    const sessionDocId = session.sourceMeta?.existingDocumentId
+      ? String(session.sourceMeta.existingDocumentId)
+      : '';
+    if (!sessionDocId || sessionDocId !== String(attachedDocumentId).trim()) {
+      throw new AppError(
+        'Selected document does not match the active learning session source.',
+        400,
+        'SOURCE_DOCUMENT_MISMATCH'
+      );
+    }
+  }
+
   const lockKey = String(session._id);
 
   if (activeChatLocks.has(lockKey)) {
@@ -1046,7 +1082,8 @@ export async function sendStudioFollowupMessage(
 
   activeChatLocks.add(lockKey);
   try {
-    const sourceDigest = buildSourceDigestForPrompt(session, 55000);
+    const useSourceContext = includeSourceContext !== false;
+    const sourceDigest = useSourceContext ? buildSourceDigestForPrompt(session, 55000) : '';
     const historyText =
       (session.messages || []).length > 0
         ? session.messages
@@ -1057,13 +1094,16 @@ export async function sendStudioFollowupMessage(
 
     const limitations = session.sourceMeta?.limitations || [];
     const prompt = `You are KNOWORA's Cognitive Learning Studio Tutor.
-Answer the student's follow-up question strictly grounded in THIS active learning session's source content.
+${
+  useSourceContext
+    ? "Answer the student's follow-up question strictly grounded in THIS active learning session's source content."
+    : 'The student detached the session source attachment for this message. Answer helpfully using general educational concepts and state honestly in "groundingNote" that no source file was attached for this turn.'
+}
 
 Active Source Title: "${session.title}"
 Source Type: ${session.sourceType}
 ${limitations.length > 0 ? `Known Limitations:\n- ${limitations.join('\n- ')}\n` : ''}
-Active Source Content:
-${sourceDigest}
+${useSourceContext ? `Active Source Content:\n${sourceDigest}` : 'Active Source Content:\n[No source attachment included for this message.]'}
 
 Session Conversation History:
 ${historyText}
@@ -1072,8 +1112,8 @@ Student Question:
 ${cleanContent}
 
 Rules:
-- Stay strictly within the active source above; never mix in unrelated topics or invent unavailable source content.
-- If the active source lacks enough detail to fully answer, state that clearly in "groundingNote" and explain honestly.
+- Stay strictly within the active source above when attached; never mix in unrelated topics, other sessions, or invent unavailable source content.
+- If the active source lacks enough detail to fully answer (or if no source is attached), state that clearly in "groundingNote" and explain honestly.
 
 Return ONE valid JSON object:
 {

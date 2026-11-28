@@ -2,17 +2,21 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
   FiAlertTriangle,
   FiBookmark,
+  FiCheck,
   FiCheckCircle,
   FiCompass,
   FiCpu,
   FiExternalLink,
+  FiFileText,
   FiGitBranch,
   FiLoader,
   FiMessageSquare,
   FiMic,
   FiMicOff,
+  FiPaperclip,
   FiPause,
   FiPlay,
+  FiPlus,
   FiRefreshCw,
   FiRotateCcw,
   FiSend,
@@ -20,9 +24,14 @@ import {
   FiTool,
   FiVideo,
   FiVolume2,
+  FiX,
   FiYoutube,
 } from 'react-icons/fi';
 import { StudioVisualDiagram } from './StudioVisualDiagram.jsx';
+import {
+  attachSessionSource,
+  buildSessionSourceDescriptor,
+} from './studioFollowupAttachment.js';
 import {
   buildModeSpeechText,
   getSpeechRecognitionConstructor,
@@ -62,6 +71,14 @@ export function StudioModeRenderer({
   const recognitionRef = useRef(null);
   const isListeningRef = useRef(false);
 
+  // Follow-up source attachment state (strictly scoped to the current session)
+  const currentSourceOption = useMemo(() => buildSessionSourceDescriptor(session), [session]);
+  const [attachedSource, setAttachedSource] = useState(() =>
+    buildSessionSourceDescriptor(session)
+  );
+  const [isAttachmentMenuOpen, setIsAttachmentMenuOpen] = useState(false);
+  const attachmentPickerRef = useRef(null);
+
   const ttsSupported = useMemo(() => isSpeechSynthesisSupported(), []);
   const sttSupported = useMemo(() => Boolean(getSpeechRecognitionConstructor()), []);
 
@@ -89,6 +106,33 @@ export function StudioModeRenderer({
     setTtsError('');
     setSttError('');
   }, [session?.id, activeMode, stopSpeech, stopListening]);
+
+  // Reset attachment strictly to the newly active session's analyzed material
+  useEffect(() => {
+    setAttachedSource(currentSourceOption);
+    setIsAttachmentMenuOpen(false);
+  }, [session?.id, currentSourceOption]);
+
+  // Close attachment menu when clicking outside or pressing Escape
+  useEffect(() => {
+    if (!isAttachmentMenuOpen) return undefined;
+    const handlePointerDown = (event) => {
+      if (attachmentPickerRef.current && !attachmentPickerRef.current.contains(event.target)) {
+        setIsAttachmentMenuOpen(false);
+      }
+    };
+    const handleKeyDown = (event) => {
+      if (event.key === 'Escape') {
+        setIsAttachmentMenuOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [isAttachmentMenuOpen]);
 
   useEffect(() => {
     return () => {
@@ -238,10 +282,28 @@ export function StudioModeRenderer({
     }
     const trimmed = questionInput.trim();
     if (!trimmed || isSendingChat) return;
-    const sent = await onSendFollowup(trimmed);
+    setIsAttachmentMenuOpen(false);
+    const sent = await onSendFollowup(trimmed, {
+      includeSourceContext: Boolean(attachedSource),
+      attachedSessionId: attachedSource?.sessionId || null,
+      attachedDocumentId: attachedSource?.documentId || null,
+    });
     if (sent) {
       setQuestionInput('');
     }
+  };
+
+  const handleAttachCurrentSource = () => {
+    const result = attachSessionSource(attachedSource, session);
+    if (result.attachment) {
+      setAttachedSource(result.attachment);
+    }
+    setIsAttachmentMenuOpen(false);
+  };
+
+  const handleRemoveAttachedSource = () => {
+    setAttachedSource(null);
+    setIsAttachmentMenuOpen(false);
   };
 
   if (activeMode === 'followup_chat') {
@@ -358,49 +420,178 @@ export function StudioModeRenderer({
 
         {(ttsError || sttError) && <AlertBanner variant="error" message={sttError || ttsError} />}
 
-        <form onSubmit={handleChatSubmit} className="flex flex-col gap-2 sm:flex-row">
-          <div className="relative flex flex-1 items-center">
-            <input
-              type="text"
-              value={questionInput}
-              onChange={(e) => setQuestionInput(e.target.value)}
-              disabled={isSendingChat}
-              maxLength={4000}
-              placeholder={
-                isListening
-                  ? 'Listening... speak your follow-up question'
-                  : 'Ask a follow-up question about this source...'
-              }
-              className={`w-full rounded-xl border bg-[#FAEFDD] py-2.5 pl-3.5 pr-11 text-xs text-[#171411] placeholder-[#8C7A62] focus:outline-none disabled:opacity-60 ${
-                isListening
-                  ? 'border-teal-500/70 ring-1 ring-teal-500/30'
-                  : 'border-[#D4BE9D] focus:border-violet-500/60'
-              }`}
-            />
-            <button
-              type="button"
-              onClick={handleToggleVoiceInput}
-              disabled={isSendingChat || !sttSupported}
-              aria-label={isListening ? 'Stop voice input' : 'Start voice input'}
-              title={
-                !sttSupported
-                  ? 'Speech-to-Text unavailable in this browser'
-                  : isListening
-                    ? 'Stop voice input'
-                    : 'Dictate question with microphone'
-              }
-              className={`absolute right-2 inline-flex h-7 w-7 items-center justify-center rounded-lg border transition disabled:cursor-not-allowed disabled:opacity-40 ${
-                isListening
-                  ? 'border-teal-400/60 bg-teal-500/20 text-teal-800 animate-pulse'
-                  : 'border-[#D4BE9D] bg-[#FAEFDD] text-[#2D261E] hover:border-violet-500/50 hover:text-[#171411]'
-              }`}
-            >
-              {isListening ? (
-                <FiMicOff className="h-3.5 w-3.5" aria-hidden="true" />
-              ) : (
-                <FiMic className="h-3.5 w-3.5" aria-hidden="true" />
+        {attachedSource && (
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex max-w-full items-center gap-2 rounded-xl border border-violet-500/35 bg-violet-500/10 px-3 py-1.5 text-xs text-[#171411]">
+              <FiPaperclip className="h-3.5 w-3.5 shrink-0 text-violet-700" aria-hidden="true" />
+              <span className="shrink-0 rounded bg-violet-500/15 px-1.5 py-0.5 text-[10px] font-semibold text-violet-800">
+                {attachedSource.sourceLabel}
+              </span>
+              <span className="truncate font-medium" title={attachedSource.title}>
+                {attachedSource.title}
+              </span>
+              {attachedSource.pageCount && (
+                <span className="shrink-0 text-[11px] text-[#625644]">
+                  ({attachedSource.pageCount} {attachedSource.pageCount === 1 ? 'page' : 'pages'})
+                </span>
               )}
-            </button>
+              <button
+                type="button"
+                onClick={handleRemoveAttachedSource}
+                disabled={isSendingChat}
+                aria-label={`Remove ${attachedSource.title} attachment`}
+                title="Remove attachment"
+                className="ml-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[#625644] transition hover:bg-rose-500/15 hover:text-rose-800 disabled:opacity-40"
+              >
+                <FiX className="h-3 w-3" aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        )}
+
+        <form onSubmit={handleChatSubmit} className="flex flex-col gap-2 sm:flex-row">
+          <div className="relative flex flex-1 items-center gap-2">
+            <div ref={attachmentPickerRef} className="relative shrink-0">
+              <button
+                type="button"
+                onClick={() => setIsAttachmentMenuOpen((prev) => !prev)}
+                disabled={isSendingChat}
+                aria-label="Attach analyzed session source"
+                aria-expanded={isAttachmentMenuOpen}
+                aria-haspopup="menu"
+                title="Attach analyzed source from this session"
+                className={`inline-flex h-10 w-10 items-center justify-center rounded-xl border transition disabled:cursor-not-allowed disabled:opacity-40 ${
+                  isAttachmentMenuOpen || attachedSource
+                    ? 'border-violet-500/50 bg-[#FAEFDD] text-violet-800 hover:border-violet-500'
+                    : 'border-[#D4BE9D] bg-[#FAEFDD] text-[#2D261E] hover:border-violet-500/50 hover:text-[#171411]'
+                }`}
+              >
+                <FiPlus className="h-4 w-4" aria-hidden="true" />
+              </button>
+
+              {isAttachmentMenuOpen && (
+                <div
+                  role="menu"
+                  aria-label="Session source attachment picker"
+                  className="absolute bottom-12 left-0 z-30 w-72 rounded-xl border border-[#D4BE9D] bg-[#F8EBD5] p-2.5 shadow-lg"
+                >
+                  <div className="mb-2 flex items-center justify-between border-b border-[#D4BE9D] pb-1.5">
+                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#625644]">
+                      Current Session Source
+                    </span>
+                    <span className="text-[10px] text-[#625644]">
+                      {currentSourceOption ? 'Ready' : 'None'}
+                    </span>
+                  </div>
+
+                  {!currentSourceOption ? (
+                    <p className="rounded-lg border border-[#D4BE9D] bg-[#FAEFDD] p-2.5 text-xs text-[#625644]">
+                      No analyzed PDF or study material is available in this session.
+                    </p>
+                  ) : (
+                    <div className="space-y-1.5">
+                      <button
+                        type="button"
+                        role="menuitem"
+                        onClick={handleAttachCurrentSource}
+                        className="flex w-full items-start justify-between gap-2 rounded-lg border border-[#D4BE9D] bg-[#FAEFDD] p-2.5 text-left transition hover:border-violet-500/50 hover:bg-[#F3E4C8]"
+                      >
+                        <div className="flex min-w-0 items-start gap-2">
+                          <FiFileText
+                            className="mt-0.5 h-4 w-4 shrink-0 text-violet-700"
+                            aria-hidden="true"
+                          />
+                          <div className="min-w-0">
+                            <p className="truncate text-xs font-semibold text-[#171411]">
+                              {currentSourceOption.title}
+                            </p>
+                            <p className="mt-0.5 text-[10px] text-[#625644]">
+                              {currentSourceOption.sourceLabel}
+                              {currentSourceOption.pageCount
+                                ? ` • ${currentSourceOption.pageCount} ${
+                                    currentSourceOption.pageCount === 1 ? 'page' : 'pages'
+                                  }`
+                                : ''}
+                              {currentSourceOption.charCount > 0
+                                ? ` • ${currentSourceOption.charCount.toLocaleString()} chars`
+                                : ''}
+                            </p>
+                          </div>
+                        </div>
+
+                        {attachedSource?.key === currentSourceOption.key ? (
+                          <span className="inline-flex shrink-0 items-center gap-1 rounded-full border border-teal-600/30 bg-teal-500/15 px-2 py-0.5 text-[10px] font-medium text-teal-800">
+                            <FiCheck className="h-2.5 w-2.5" aria-hidden="true" />
+                            Attached
+                          </span>
+                        ) : (
+                          <span className="shrink-0 rounded-full border border-violet-500/30 bg-violet-500/12 px-2 py-0.5 text-[10px] font-medium text-violet-800">
+                            Attach
+                          </span>
+                        )}
+                      </button>
+
+                      {attachedSource?.key === currentSourceOption.key && (
+                        <button
+                          type="button"
+                          onClick={handleRemoveAttachedSource}
+                          className="flex w-full items-center justify-center gap-1 rounded-lg border border-[#D4BE9D] bg-[#FAEFDD] px-2.5 py-1.5 text-[11px] font-medium text-rose-800 transition hover:border-rose-500/40 hover:bg-rose-500/10"
+                        >
+                          <FiX className="h-3 w-3" aria-hidden="true" />
+                          <span>Remove attachment before sending</span>
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+
+            <div className="relative flex flex-1 items-center">
+              <input
+                type="text"
+                value={questionInput}
+                onChange={(e) => setQuestionInput(e.target.value)}
+                disabled={isSendingChat}
+                maxLength={4000}
+                placeholder={
+                  isListening
+                    ? 'Listening... speak your follow-up question'
+                    : attachedSource
+                      ? `Ask a follow-up question about "${attachedSource.title}"...`
+                      : 'Ask a follow-up question (click + to attach session source)...'
+                }
+                className={`w-full rounded-xl border bg-[#FAEFDD] py-2.5 pl-3.5 pr-11 text-xs text-[#171411] placeholder-[#8C7A62] focus:outline-none disabled:opacity-60 ${
+                  isListening
+                    ? 'border-teal-500/70 ring-1 ring-teal-500/30'
+                    : 'border-[#D4BE9D] focus:border-violet-500/60'
+                }`}
+              />
+              <button
+                type="button"
+                onClick={handleToggleVoiceInput}
+                disabled={isSendingChat || !sttSupported}
+                aria-label={isListening ? 'Stop voice input' : 'Start voice input'}
+                title={
+                  !sttSupported
+                    ? 'Speech-to-Text unavailable in this browser'
+                    : isListening
+                      ? 'Stop voice input'
+                      : 'Dictate question with microphone'
+                }
+                className={`absolute right-2 inline-flex h-7 w-7 items-center justify-center rounded-lg border transition disabled:cursor-not-allowed disabled:opacity-40 ${
+                  isListening
+                    ? 'border-teal-400/60 bg-teal-500/20 text-teal-800 animate-pulse'
+                    : 'border-[#D4BE9D] bg-[#FAEFDD] text-[#2D261E] hover:border-violet-500/50 hover:text-[#171411]'
+                }`}
+              >
+                {isListening ? (
+                  <FiMicOff className="h-3.5 w-3.5" aria-hidden="true" />
+                ) : (
+                  <FiMic className="h-3.5 w-3.5" aria-hidden="true" />
+                )}
+              </button>
+            </div>
           </div>
           <button
             type="submit"

@@ -612,12 +612,22 @@ export function DocumentAnalysis() {
   };
 
   // --- Studio Chat & Delete Handlers ---
-  const handleSendFollowup = async (content) => {
+  const handleSendFollowup = async (content, attachmentOptions = {}) => {
     if (!activeSession || isSendingChat) return false;
     setIsSendingChat(true);
     setChatError('');
     try {
-      const res = await sendStudioFollowupRequest(activeSession.id, { content });
+      const payload = { content };
+      if (typeof attachmentOptions?.includeSourceContext === 'boolean') {
+        payload.includeSourceContext = attachmentOptions.includeSourceContext;
+      }
+      if (attachmentOptions?.attachedSessionId) {
+        payload.attachedSessionId = attachmentOptions.attachedSessionId;
+      }
+      if (attachmentOptions?.attachedDocumentId) {
+        payload.attachedDocumentId = attachmentOptions.attachedDocumentId;
+      }
+      const res = await sendStudioFollowupRequest(activeSession.id, payload);
       if (res?.data?.session) {
         setActiveSession(res.data.session);
       }

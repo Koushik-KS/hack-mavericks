@@ -31,6 +31,10 @@ const { generateOrFetchInsights } = await import('../services/insightService.js'
 const { computeUserEvaluation, generateEvaluationAiBrief } = await import(
   '../services/evaluationService.js'
 );
+const {
+  attachSessionSource,
+  buildSessionSourceDescriptor,
+} = await import('../../frontend/src/components/studio/studioFollowupAttachment.js');
 
 const User = (await import('../models/User.js')).default;
 const Document = (await import('../models/Document.js')).default;
@@ -751,5 +755,164 @@ describe('KNOWORA PDF-Only Integration Across All Existing Learning Features', (
 
     const docsAfter = await Document.countDocuments({ userId: userA.id });
     assert.equal(docsAfter, docsBefore, 'Non-PDFs, spoofed PDFs, and blank PDFs must never create Document rows');
+  });
+
+  it('Supports follow-up source attachment selection, duplicate prevention, removal, isolation, and grounded submission', async () => {
+    const pdfBuf1 = buildValidPdfBuffer([
+      'Quantum tunneling lets particles pass through potential energy barriers with exponential decay.',
+    ]);
+    const pdfBuf2 = buildValidPdfBuffer([
+      'Hash tables resolve collisions using separate chaining or open addressing probing.',
+    ]);
+
+    const pdfFile1 = await writeTempFile('quantum-tunneling.pdf', pdfBuf1, 'application/pdf');
+    const pdfFile2 = await writeTempFile('hash-tables.pdf', pdfBuf2, 'application/pdf');
+
+    const session1 = await createStudioSessionFromUpload(
+      userA.id,
+      pdfFile1,
+      { title: 'Quantum Tunneling' },
+      makeDocAnalysisAi('Quantum Tunneling')
+    );
+    const session2 = await createStudioSessionFromUpload(
+      userA.id,
+      pdfFile2,
+      { title: 'Hash Tables' },
+      makeDocAnalysisAi('Hash Tables')
+    );
+
+    // 1. Session source descriptor reflects actual PDF & handles non-PDF / empty sessions honestly
+    const desc1 = buildSessionSourceDescriptor(session1);
+    assert.equal(desc1.isPdf, true);
+    assert.equal(desc1.sourceLabel, 'Analyzed PDF');
+    assert.equal(desc1.sessionId, session1.id);
+    assert.equal(desc1.documentId, String(session1.sourceMeta.existingDocumentId));
+    assert.equal(desc1.title, 'quantum-tunneling.pdf');
+
+    const docxDescriptor = buildSessionSourceDescriptor({
+      id: 'sess_docx_1',
+      title: 'OS Scheduling',
+      sourceType: 'document',
+      sourceMeta: {
+        originalName: 'os.docx',
+        fileExt: '.docx',
+        mimeType: 'application/vnd.openxmlformats-officedocument.wordprocessingml.document',
+      },
+      extractedContent: { charCount: 120, previewText: 'Scheduling notes' },
+    });
+    assert.equal(docxDescriptor.isPdf, false);
+    assert.equal(docxDescriptor.sourceLabel, 'Analyzed DOCX');
+
+    const emptyDescriptor = buildSessionSourceDescriptor({
+      id: 'sess_empty',
+      title: 'Empty',
+      sourceType: 'document',
+      sourceMeta: {},
+      extractedContent: { charCount: 0, previewText: '' },
+    });
+    assert.equal(emptyDescriptor, null);
+
+    // 2. Duplicate prevention & removal/reattach cycle
+    const firstAttach = attachSessionSource(null, session1);
+    assert.equal(firstAttach.alreadyAttached, false);
+    assert.equal(firstAttach.attachment.key, desc1.key);
+
+    const dupAttach = attachSessionSource(firstAttach.attachment, session1);
+    assert.equal(dupAttach.alreadyAttached, true);
+    assert.equal(dupAttach.attachment.key, desc1.key);
+
+    const removed = null;
+    const reattached = attachSessionSource(removed, session1);
+    assert.equal(reattached.alreadyAttached, false);
+    assert.equal(reattached.attachment.key, desc1.key);
+
+    // 3. Submit follow-up with attached source -> receives Session 1 PDF content, NOT Session 2
+    const withAttachment = await sendStudioFollowupMessage(
+      userA.id,
+      session1.id,
+      {
+        content: 'How do barriers affect quantum tunneling?',
+        includeSourceContext: true,
+        attachedSessionId: desc1.sessionId,
+        attachedDocumentId: desc1.documentId,
+      },
+      {
+        models: {
+          async generateContent({ contents }) {
+            const promptText = String(contents?.[0]?.text || contents || '');
+            assert.match(promptText, /Quantum tunneling lets particles pass/);
+            assert.doesNotMatch(promptText, /Hash tables resolve collisions/);
+            return {
+              text: JSON.stringify({
+                answer: 'Particles tunnel through potential energy barriers with exponential decay.',
+                groundingNote: 'Grounded in quantum-tunneling.pdf.',
+              }),
+            };
+          },
+        },
+      }
+    );
+    assert.equal(withAttachment.assistantMessage.groundingNote, 'Grounded in quantum-tunneling.pdf.');
+
+    // 4. Submit after removing attachment -> omits PDF source text cleanly
+    const withoutAttachment = await sendStudioFollowupMessage(
+      userA.id,
+      session1.id,
+      {
+        content: 'Give a general definition of tunneling.',
+        includeSourceContext: false,
+      },
+      {
+        models: {
+          async generateContent({ contents }) {
+            const promptText = String(contents?.[0]?.text || contents || '');
+            assert.doesNotMatch(promptText, /Quantum tunneling lets particles pass/);
+            assert.match(promptText, /\[No source attachment included for this message\.\]/);
+            return {
+              text: JSON.stringify({
+                answer: 'General explanation without attached source file.',
+                groundingNote: 'No source file was attached for this turn.',
+              }),
+            };
+          },
+        },
+      }
+    );
+    assert.equal(
+      withoutAttachment.assistantMessage.groundingNote,
+      'No source file was attached for this turn.'
+    );
+
+    // 5. Isolation: cannot attach another session's ID or document ID or cross-user session
+    await assert.rejects(
+      () =>
+        sendStudioFollowupMessage(userA.id, session1.id, {
+          content: 'Cross session injection attempt',
+          includeSourceContext: true,
+          attachedSessionId: session2.id,
+        }),
+      (err) => err.code === 'SOURCE_SESSION_MISMATCH'
+    );
+
+    await assert.rejects(
+      () =>
+        sendStudioFollowupMessage(userA.id, session1.id, {
+          content: 'Cross document injection attempt',
+          includeSourceContext: true,
+          attachedSessionId: session1.id,
+          attachedDocumentId: String(session2.sourceMeta.existingDocumentId),
+        }),
+      (err) => err.code === 'SOURCE_DOCUMENT_MISMATCH'
+    );
+
+    await assert.rejects(
+      () =>
+        sendStudioFollowupMessage(userB.id, session1.id, {
+          content: 'Cross user attempt',
+          includeSourceContext: true,
+          attachedSessionId: session1.id,
+        }),
+      (err) => err.code === 'STUDIO_SESSION_NOT_FOUND'
+    );
   });
 });
