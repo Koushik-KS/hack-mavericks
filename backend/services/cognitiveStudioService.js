@@ -4,7 +4,11 @@ import mongoose from 'mongoose';
 import StudioSession from '../models/StudioSession.js';
 import { AppError } from '../utils/AppError.js';
 import { deriveDocumentTitle, sanitizeDisplayFilename } from '../middleware/uploadMiddleware.js';
-import { cleanupTempFile } from './storageService.js';
+import { cleanupTempFile, hasPdfMagicBytes } from './storageService.js';
+import {
+  createCompletedDocumentFromVerifiedPdf,
+  deleteOwnedDocument,
+} from './documentService.js';
 import { requestGeminiJson } from './aiService.js';
 import {
   buildStructuredLearningContext,
@@ -149,46 +153,103 @@ export async function createStudioSessionFromUpload(
       extracted.suggestedTitle ||
       deriveDocumentTitle(cleanName);
 
-    const sourceUnderstanding = await analyzeStudioSourceUnderstanding(
-      {
-        title: baseTitle,
-        sourceType,
-        structuredText: extracted.structuredText,
-        limitations: extracted.limitations || [],
-        userId,
-      },
-      aiClientOverride
-    );
+    const isVerifiedPdf =
+      sourceType === 'document' &&
+      extracted?.isVerifiedPdf === true &&
+      extracted?.mimeType === 'application/pdf' &&
+      Boolean(extracted?.pdfExtraction?.pages?.length) &&
+      (await hasPdfMagicBytes(file.path));
 
-    const session = await StudioSession.create({
-      userId,
-      title: (typeof title === 'string' && title.trim()) || sourceUnderstanding.topicTitle || baseTitle,
-      sourceType,
-      sourceMeta: {
-        originalName: cleanName,
-        fileExt: extracted.fileExt || ext,
-        mimeType: extracted.mimeType || file.mimetype || '',
+    let linkedDocument = null;
+    let sourceUnderstanding;
+
+    if (isVerifiedPdf) {
+      linkedDocument = await createCompletedDocumentFromVerifiedPdf({
+        userId,
+        tempFilePath: file.path,
+        originalFilename: cleanName,
         fileSize: file.size,
-        pageCount: extracted.pageCount ?? null,
-        durationSeconds: extracted.durationSeconds ?? null,
-        extractionMethod: extracted.extractionMethod || '',
-        processingScope: extracted.processingScope || '',
-        limitations: extracted.limitations || [],
-        warnings: extracted.warnings || [],
-      },
-      extractedContent: {
-        previewText: extracted.structuredText.slice(0, 600),
-        structuredText: extracted.structuredText,
-        charCount: extracted.structuredText.length,
-        unitCount: extracted.unitCount || 1,
-      },
-      sourceUnderstanding,
-      activeMode: 'simple_explanation',
-      modeOutputs: {},
-      messages: [],
-      status: 'ready',
-      lastAccessedAt: new Date(),
-    });
+        customTitle: title,
+        pdfExtraction: extracted.pdfExtraction,
+        aiClientOverride,
+      });
+
+      sourceUnderstanding = linkedDocument.analysis?.summary
+        ? {
+            topicTitle:
+              (typeof title === 'string' && title.trim()) || linkedDocument.title || baseTitle,
+            subjectArea: linkedDocument.analysis.documentType || 'Analyzed Document',
+            summary: linkedDocument.analysis.overview || linkedDocument.analysis.summary,
+            conceptTags: (linkedDocument.analysis.keyConcepts || [])
+              .map((c) => c.name)
+              .slice(0, 8),
+            modelUsed: linkedDocument.analysis.modelUsed || 'gemini',
+          }
+        : await analyzeStudioSourceUnderstanding(
+            {
+              title: baseTitle,
+              sourceType,
+              structuredText: extracted.structuredText,
+              limitations: extracted.limitations || [],
+              userId,
+            },
+            aiClientOverride
+          );
+    } else {
+      sourceUnderstanding = await analyzeStudioSourceUnderstanding(
+        {
+          title: baseTitle,
+          sourceType,
+          structuredText: extracted.structuredText,
+          limitations: extracted.limitations || [],
+          userId,
+        },
+        aiClientOverride
+      );
+    }
+
+    let session;
+    try {
+      session = await StudioSession.create({
+        userId,
+        title:
+          (typeof title === 'string' && title.trim()) ||
+          linkedDocument?.title ||
+          sourceUnderstanding.topicTitle ||
+          baseTitle,
+        sourceType,
+        sourceMeta: {
+          originalName: cleanName,
+          fileExt: extracted.fileExt || ext,
+          mimeType: extracted.mimeType || file.mimetype || '',
+          fileSize: file.size,
+          pageCount: linkedDocument?.pageCount ?? extracted.pageCount ?? null,
+          durationSeconds: extracted.durationSeconds ?? null,
+          existingDocumentId: linkedDocument?._id ?? null,
+          extractionMethod: extracted.extractionMethod || '',
+          processingScope: extracted.processingScope || '',
+          limitations: extracted.limitations || [],
+          warnings: extracted.warnings || [],
+        },
+        extractedContent: {
+          previewText: extracted.structuredText.slice(0, 600),
+          structuredText: extracted.structuredText,
+          charCount: extracted.structuredText.length,
+          unitCount: extracted.unitCount || 1,
+        },
+        sourceUnderstanding,
+        activeMode: 'simple_explanation',
+        modeOutputs: {},
+        messages: [],
+        status: 'ready',
+        lastAccessedAt: new Date(),
+      });
+    } catch (err) {
+      if (linkedDocument?._id) {
+        await deleteOwnedDocument(userId, linkedDocument._id).catch(() => {});
+      }
+      throw err;
+    }
 
     return session.toJSON();
   } finally {

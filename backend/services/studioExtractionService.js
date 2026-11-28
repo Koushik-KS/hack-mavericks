@@ -365,11 +365,13 @@ export async function extractStudioDocumentFile({
       const pdfRes = await extractPdfContent(buffer);
       const text = pdfRes.pages.map((p) => `[Page ${p.pageNumber}]\n${p.text}`).join('\n\n').trim();
       return {
+        isVerifiedPdf: true,
         fileExt: '.pdf',
         mimeType: 'application/pdf',
         structuredText: text.slice(0, MAX_STORED_SOURCE_CHARS),
         unitCount: pdfRes.pageCount,
         pageCount: pdfRes.pageCount,
+        pdfExtraction: pdfRes,
         extractionMethod: 'pdfjs',
         processingScope: 'text_extraction',
         warnings: pdfRes.warnings || [],
@@ -413,15 +415,28 @@ Return ONE valid JSON object:
           );
         }
 
+        const estimatedPages = Math.max(1, Number(aiPdf.data?.pageCountEstimate) || 1);
+        const warnings = ['Scanned/image PDF extracted via multimodal AI reading.'];
+
         return {
+          isVerifiedPdf: true,
           fileExt: '.pdf',
           mimeType: 'application/pdf',
           structuredText: extractedText.slice(0, MAX_STORED_SOURCE_CHARS),
-          unitCount: Number(aiPdf.data?.pageCountEstimate) || 1,
-          pageCount: Number(aiPdf.data?.pageCountEstimate) || 1,
+          unitCount: estimatedPages,
+          pageCount: estimatedPages,
+          pdfExtraction: {
+            pageCount: estimatedPages,
+            extractedPagesCount: 1,
+            pages: [{ pageNumber: 1, text: extractedText }],
+            totalCharacters: extractedText.length,
+            isPartial: false,
+            warnings,
+            directOutline: [],
+          },
           extractionMethod: 'gemini_multimodal_pdf',
           processingScope: 'multimodal_pdf',
-          warnings: ['Scanned/image PDF extracted via multimodal AI reading.'],
+          warnings,
           limitations: Array.isArray(aiPdf.data?.limitations) ? aiPdf.data.limitations : [],
         };
       }

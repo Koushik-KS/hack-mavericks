@@ -53,6 +53,7 @@ const LESSON_STATUS_BADGE = {
 export function LearningPath() {
   const [searchParams, setSearchParams] = useSearchParams();
   const initialId = searchParams.get('id') || '';
+  const initialDocParam = searchParams.get('doc') || '';
 
   const [savedPaths, setSavedPaths] = useState([]);
   const [activePath, setActivePath] = useState(null);
@@ -60,7 +61,9 @@ export function LearningPath() {
   const [activeLessonId, setActiveLessonId] = useState('');
   const [revealedHints, setRevealedHints] = useState({});
 
-  const [selectedDocIds, setSelectedDocIds] = useState([]);
+  const [selectedDocIds, setSelectedDocIds] = useState(() =>
+    initialDocParam ? [initialDocParam] : []
+  );
   const [showBuilder, setShowBuilder] = useState(true);
   const [isLoadingList, setIsLoadingList] = useState(true);
   const [isLoadingPath, setIsLoadingPath] = useState(false);

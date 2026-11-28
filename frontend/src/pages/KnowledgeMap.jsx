@@ -31,10 +31,13 @@ import { formatDateTime } from '../components/documents/StatusBadge.jsx';
 export function KnowledgeMap() {
   const [searchParams, setSearchParams] = useSearchParams();
   const initialId = searchParams.get('id') || '';
+  const initialDocParam = searchParams.get('doc') || '';
 
   const [savedMaps, setSavedMaps] = useState([]);
   const [activeMap, setActiveMap] = useState(null);
-  const [selectedDocIds, setSelectedDocIds] = useState([]);
+  const [selectedDocIds, setSelectedDocIds] = useState(() =>
+    initialDocParam ? [initialDocParam] : []
+  );
   const [selectedNodeId, setSelectedNodeId] = useState('');
 
   const [isLoadingList, setIsLoadingList] = useState(true);

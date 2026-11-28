@@ -59,13 +59,13 @@ export function DocumentContextSelector({
 
   // Clean up deleted/non-existent IDs if documents list loaded
   useEffect(() => {
-    if (isLoading || documents.length === 0 || selectedIds.length === 0) return;
+    if (isLoading || selectedIds.length === 0) return;
     const validIds = new Set(eligibleDocs.map((d) => d.id));
     const filtered = selectedIds.filter((id) => validIds.has(id));
     if (filtered.length !== selectedIds.length && typeof onChange === 'function') {
       onChange(filtered);
     }
-  }, [isLoading, documents.length, eligibleDocs, selectedIds, onChange]);
+  }, [isLoading, eligibleDocs, selectedIds, onChange]);
 
   const toggleDocument = (docId) => {
     if (disabled || typeof onChange !== 'function') return;

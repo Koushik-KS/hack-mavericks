@@ -79,12 +79,15 @@ const INSIGHT_CATEGORIES = [
 export function KeyInsights() {
   const [searchParams, setSearchParams] = useSearchParams();
   const initialId = searchParams.get('id') || '';
+  const initialDocParam = searchParams.get('doc') || '';
 
   const [savedSessions, setSavedSessions] = useState([]);
   const [activeInsight, setActiveInsight] = useState(null);
   const [activeCategoryFilter, setActiveCategoryFilter] = useState('all');
 
-  const [selectedDocIds, setSelectedDocIds] = useState([]);
+  const [selectedDocIds, setSelectedDocIds] = useState(() =>
+    initialDocParam ? [initialDocParam] : []
+  );
   const [customTitle, setCustomTitle] = useState('');
   const [showBuilder, setShowBuilder] = useState(true);
 

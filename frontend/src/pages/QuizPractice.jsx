@@ -63,13 +63,16 @@ export function QuizPractice() {
   const [searchParams, setSearchParams] = useSearchParams();
   const initialQuizId = searchParams.get('quiz') || '';
   const initialAttemptId = searchParams.get('attempt') || '';
+  const initialDocParam = searchParams.get('doc') || '';
 
   const [savedQuizzes, setSavedQuizzes] = useState([]);
   const [attemptHistory, setAttemptHistory] = useState([]);
   const [quizAttempts, setQuizAttempts] = useState([]);
   const [listTab, setListTab] = useState('quizzes');
 
-  const [selectedDocIds, setSelectedDocIds] = useState([]);
+  const [selectedDocIds, setSelectedDocIds] = useState(() =>
+    initialDocParam ? [initialDocParam] : []
+  );
   const [difficulty, setDifficulty] = useState(
     () => user?.learningPreferences?.defaultQuizDifficulty || 'medium'
   );

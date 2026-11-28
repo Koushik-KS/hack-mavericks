@@ -44,13 +44,14 @@ const MAX_MESSAGE_CHARS = 4000;
 export function AiChat() {
   const [searchParams, setSearchParams] = useSearchParams();
   const initialSessionId = searchParams.get('session') || '';
+  const initialDocParam = searchParams.get('doc') || '';
   const messagesEndRef = useRef(null);
 
   const [sessions, setSessions] = useState([]);
   const [activeSession, setActiveSession] = useState(null);
-  const [isCreatingNew, setIsCreatingNew] = useState(false);
+  const [isCreatingNew, setIsCreatingNew] = useState(Boolean(initialDocParam && !initialSessionId));
 
-  const [newDocIds, setNewDocIds] = useState([]);
+  const [newDocIds, setNewDocIds] = useState(() => (initialDocParam ? [initialDocParam] : []));
   const [editingContext, setEditingContext] = useState(false);
   const [updatedDocIds, setUpdatedDocIds] = useState([]);
 
@@ -117,7 +118,9 @@ export function AiChat() {
       const targetId =
         initialSessionId && list.some((s) => s.id === initialSessionId)
           ? initialSessionId
-          : list[0]?.id;
+          : !initialDocParam
+            ? list[0]?.id
+            : '';
       if (targetId) {
         await openSession(targetId);
       } else {

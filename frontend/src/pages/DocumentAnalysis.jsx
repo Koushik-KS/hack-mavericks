@@ -589,7 +589,16 @@ export function DocumentAnalysis() {
         } else {
           setAutoSpeakSignal(null);
         }
-        await fetchSessionsAndLibrary();
+        await Promise.all([
+          fetchSessionsAndLibrary(),
+          created.sourceMeta?.existingDocumentId
+            ? (() => {
+                initialDocRef.current = created.sourceMeta.existingDocumentId;
+                setSelectedDocId(created.sourceMeta.existingDocumentId);
+                return fetchDocuments({ silent: true });
+              })()
+            : Promise.resolve(),
+        ]);
         await triggerModeGeneration(created, 'simple_explanation', false);
       }
     } catch (err) {
